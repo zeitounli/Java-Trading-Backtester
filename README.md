@@ -7,6 +7,7 @@ A simple, from-scratch backtesting engine for a moving average crossover strateg
 - **No Look-ahead Bias:** Decisions are made using only historical data (previous 3 candles).
 - **Realistic Position Sizing:** Uses full capital to buy assets instead of a fixed unit size.
 - **Open Position Handling:** Automatically closes any open position at the end of the data to reflect true portfolio value.
+- **Realistic Fees:** Simulates 0.1% trading fees on buy and sell orders.
 
 ## 🛠️ How to Run
 1. Clone the repository.
