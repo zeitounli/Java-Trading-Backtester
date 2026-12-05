@@ -14,11 +14,11 @@ class Candle {
 }
 
 public class Main {
-    // تعریف سرمایه اولیه به عنوان یک ثابت (بهتر از عدد جادویی 1000)
     static final double INITIAL_CAPITAL = 1000.0;
+    static final double FEE_PERCENTAGE = 0.001; // 0.1% کارمزد
 
     public static void main(String[] args) {
-        System.out.println("🚀 شروع موتور بک‌تست (نسخه نهایی)...");
+        System.out.println("🚀 شروع موتور بک‌تست (نسخه حرفه‌ای با کارمزد)...");
 
         List<Candle> candles = new ArrayList<>();
         candles.add(new Candle(1, 100));
@@ -28,11 +28,11 @@ public class Main {
         candles.add(new Candle(5, 115));
         candles.add(new Candle(6, 120));
         candles.add(new Candle(7, 112));
-        // بیایید یک کندل جدید اضافه کنیم که آخرش سیگنال خرید باشد تا ایراد را ببینیم!
         candles.add(new Candle(8, 130)); 
 
         double balance = INITIAL_CAPITAL;
         double quantity = 0; 
+        int totalTrades = 0; // تعداد کل معاملات (خرید و فروش)
 
         for (int i = 3; i < candles.size(); i++) {
             double sum = 0;
@@ -42,38 +42,50 @@ public class Main {
             double avg3 = sum / 3.0;
             double currentPrice = candles.get(i).getClose();
 
-            System.out.println("زمان " + candles.get(i).getTimestamp() + 
-                               " | قیمت: " + currentPrice + 
-                               " | میانگین: " + String.format("%.2f", avg3));
-
             // --- منطق خرید ---
             if (quantity == 0 && currentPrice > avg3) {
-                quantity = balance / currentPrice; 
+                // محاسبه کارمزد خرید
+                double fee = balance * FEE_PERCENTAGE;
+                double availableCapital = balance - fee;
+                
+                quantity = availableCapital / currentPrice; 
                 balance = 0; 
-                System.out.println("🟢 خرید! تعداد واحد: " + String.format("%.4f", quantity) + 
-                                   " | قیمت: " + currentPrice);
+                totalTrades++;
+                
+                System.out.println("🟢 خرید در قیمت " + currentPrice + 
+                                   " | تعداد: " + String.format("%.4f", quantity) + 
+                                   " | کارمزد: " + String.format("%.2f", fee));
             } 
             // --- منطق فروش ---
             else if (quantity > 0 && currentPrice < avg3) {
-                balance = quantity * currentPrice; 
-                System.out.println("🔴 فروش! قیمت: " + currentPrice + 
-                                   " | موجودی جدید: " + String.format("%.2f", balance));
+                double grossValue = quantity * currentPrice;
+                double fee = grossValue * FEE_PERCENTAGE;
+                balance = grossValue - fee;
+                totalTrades++;
+
+                System.out.println("🔴 فروش در قیمت " + currentPrice + 
+                                   " | کارمزد: " + String.format("%.2f", fee) + 
+                                   " | موجودی: " + String.format("%.2f", balance));
                 quantity = 0;
             }
         }
 
-        // 🛠️ اصلاح مهم: اگر در پایان روز، هنوز دارایی داریم، آن را بفروشیم
+        // بستن پوزیشن باز در پایان
         if (quantity > 0) {
             double lastPrice = candles.get(candles.size() - 1).getClose();
-            balance = quantity * lastPrice;
-            System.out.println("⚠️ پوزیشن باز در پایان داده‌ها بسته شد. قیمت فروش: " + lastPrice);
+            double grossValue = quantity * lastPrice;
+            double fee = grossValue * FEE_PERCENTAGE;
+            balance = grossValue - fee;
+            totalTrades++;
+            System.out.println("⚠️ بستن پوزیشن باز در پایان. کارمزد: " + String.format("%.2f", fee));
             quantity = 0;
         }
 
         System.out.println("---------------------------------");
+        System.out.println("📊 تعداد کل معاملات: " + totalTrades);
         System.out.println("💰 سرمایه نهایی: " + String.format("%.2f", balance) + " دلار");
         
         double totalProfit = balance - INITIAL_CAPITAL;
-        System.out.println("📊 سود کل: " + String.format("%.2f", totalProfit) + " دلار");
+        System.out.println("📈 سود/ضرر کل: " + String.format("%.2f", totalProfit) + " دلار");
     }
 }
