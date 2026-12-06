@@ -3,119 +3,34 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Java Trading Backtester | Professional Dashboard</title>
+    <title>Java Trading Backtester | Live Dashboard</title>
     <style>
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #0f172a;
-            color: #e2e8f0;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
-        .dashboard {
-            background: #1e293b;
-            border-radius: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            width: 100%;
-            max-width: 800px;
-            overflow: hidden;
-            border: 1px solid #334155;
-        }
-        .header {
-            background: #0ea5e9;
-            padding: 20px;
-            text-align: center;
-            color: white;
-        }
-        .header h1 {
-            font-size: 24px;
-            margin-bottom: 5px;
-        }
-        .header p {
-            font-size: 14px;
-            opacity: 0.9;
-        }
-        .content {
-            padding: 30px;
-        }
-        .stats-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-        .stat-card {
-            background: #0f172a;
-            padding: 20px;
-            border-radius: 12px;
-            border-left: 4px solid #0ea5e9;
-            text-align: center;
-        }
-        .stat-card h3 {
-            font-size: 14px;
-            color: #94a3b8;
-            margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-        .stat-card .value {
-            font-size: 28px;
-            font-weight: bold;
-            color: #f8fafc;
-        }
-        .stat-card .profit {
-            color: #22c55e;
-        }
-        .stat-card .loss {
-            color: #ef4444;
-        }
-        .console {
-            background: #000;
-            color: #4ade80;
-            padding: 20px;
-            border-radius: 12px;
-            font-family: 'Courier New', Courier, monospace;
-            font-size: 14px;
-            line-height: 1.6;
-            white-space: pre-wrap;
-            border: 1px solid #334155;
-            min-height: 250px;
-        }
-        .footer {
-            text-align: center;
-            padding: 15px;
-            font-size: 12px;
-            color: #64748b;
-            border-top: 1px solid #334155;
-        }
-        .badge {
-            display: inline-block;
-            background: #22c55e;
-            color: #000;
-            padding: 4px 10px;
-            border-radius: 20px;
-            font-size: 12px;
-            font-weight: bold;
-            margin-top: 10px;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #e2e8f0; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; }
+        .dashboard { background: #1e293b; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 100%; max-width: 900px; overflow: hidden; border: 1px solid #334155; }
+        .header { background: #0ea5e9; padding: 20px; text-align: center; color: white; }
+        .header h1 { font-size: 24px; margin-bottom: 5px; }
+        .header p { font-size: 14px; opacity: 0.9; }
+        .content { padding: 30px; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .stat-card { background: #0f172a; padding: 20px; border-radius: 12px; border-left: 4px solid #0ea5e9; text-align: center; }
+        .stat-card h3 { font-size: 14px; color: #94a3b8; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
+        .stat-card .value { font-size: 28px; font-weight: bold; color: #f8fafc; }
+        .stat-card .profit { color: #22c55e; }
+        .forecast-section { background: #0f172a; padding: 20px; border-radius: 12px; border-left: 4px solid #a855f7; margin-bottom: 30px; text-align: center; }
+        .forecast-section h3 { color: #a855f7; margin-bottom: 10px; }
+        .forecast-value { font-size: 32px; font-weight: bold; color: #f8fafc; }
+        .console { background: #000; color: #4ade80; padding: 20px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.6; white-space: pre-wrap; border: 1px solid #334155; min-height: 200px; }
+        .footer { text-align: center; padding: 15px; font-size: 12px; color: #64748b; border-top: 1px solid #334155; }
+        .badge { display: inline-block; background: #22c55e; color: #000; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-top: 10px; }
     </style>
 </head>
 <body>
-
     <div class="dashboard">
         <div class="header">
-            <h1>📈 Java Trading Backtester</h1>
-            <p>Moving Average Crossover Strategy - Live Demo</p>
+            <h1>📈 Java Trading Backtester v3.1</h1>
+            <p>Moving Average Crossover + Sentiment Analysis + Forecasting</p>
         </div>
-
         <div class="content">
             <div class="stats-grid">
                 <div class="stat-card">
@@ -132,30 +47,35 @@
                 </div>
             </div>
 
+            <div class="forecast-section">
+                <h3>🔮 Next Price Prediction</h3>
+                <div class="forecast-value">$29,450.00</div>
+                <p style="font-size: 12px; color: #94a3b8; margin-top: 5px;">Based on 5-period moving average & sentiment</p>
+            </div>
+
             <h3 style="margin-bottom: 10px; color: #94a3b8;">🖥️ Execution Log</h3>
             <div class="console">
 🚀 Starting Backtest Engine...
+📰 News: "Bitcoin is showing a massive bullish surge today!"
+🧠 Sentiment Score: 1.00 (Positive)
 ✅ Loaded 8 candles.
 -----------------------------------------
-🟢 BUY signal | Price: 28900.0
+🟢 BUY signal (Tech + Sentiment) | Price: 28900.0
 🔴 SELL signal | Price: 29200.0 | Balance: 1008.36
 -----------------------------------------
 📊 Total Trades: 2
 💰 Final Balance: 1008.36 USD
 📈 Total Profit/Loss: 8.36 USD
 =========================================
-[Program finished]
             </div>
             
-            <div style="text-align: center;">
+            <div style="text-align: center; margin-top: 20px;">
                 <span class="badge">✅ Status: Passed</span>
             </div>
         </div>
-
         <div class="footer">
             Built with Java & GitHub Actions | © 2026 Zeitounli
         </div>
     </div>
-
 </body>
 </html>
