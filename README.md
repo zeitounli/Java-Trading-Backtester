@@ -23,6 +23,8 @@ A from-scratch Java backtesting engine for a Moving Average Crossover strategy, 
   *پیش‌بینی قیمت (نسخه ۳.۱): از میانگین متحرک ۵ دوره‌ای برای پیش‌بینی حرکت قیمتی بعدی استفاده می‌کند.*
 - **Smart Stop-Loss (v4.0):** Automatically sells an asset if the price drops by 5% from the buy price to protect capital.
   *حد ضرر هوشمند (نسخه ۴.۰): اگر قیمت ۵٪ از قیمت خرید کاهش یابد، دارایی را به طور خودکار می‌فروشد تا از سرمایه محافظت کند.*
+  - **Trade Logging (v4.5):** Automatically saves every buy, sell, and stop-loss decision into a `trade_log.txt` file for later analysis.
+  *ثبت لاگ معاملات (نسخه ۴.۵): به طور خودکار هر تصمیم خرید، فروش و حد ضرر را در یک فایل `trade_log.txt` برای تحلیل‌های بعدی ذخیره می‌کند.*
 
 ## 🛠️ How to Run (نحوه اجرا)
 
