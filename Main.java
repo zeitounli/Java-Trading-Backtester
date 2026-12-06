@@ -74,16 +74,17 @@ public class Main {
         boolean running = true;
 
         System.out.println("=========================================");
-        System.out.println("🌟 Java Trading Backtester v3.0 🌟");
-        System.out.println("🌟 Now with Sentiment Analysis! 🌟");
+        System.out.println("🌟 Java Trading Backtester v3.1 🌟");
+        System.out.println("🌟 Now with Price Forecasting! 🌟");
         System.out.println("=========================================");
 
         while (running) {
             System.out.println("\nPlease select an option:");
             System.out.println("1. Run Backtest (with Positive News)");
             System.out.println("2. Run Backtest (with Negative News)");
-            System.out.println("3. Exit");
-            System.out.print("Enter your choice (1, 2, or 3): ");
+            System.out.println("3. Predict Next Price (Forecast)");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice (1, 2, 3, or 4): ");
 
             String choice = scanner.nextLine();
 
@@ -92,13 +93,40 @@ public class Main {
             } else if (choice.equals("2")) {
                 runBacktest("Market crash! Huge drop in prices, investors fear.");
             } else if (choice.equals("3")) {
+                predictNextPrice();
+            } else if (choice.equals("4")) {
                 System.out.println("Exiting... Goodbye! 👋");
                 running = false;
             } else {
-                System.out.println("❌ Invalid choice. Please enter 1, 2, or 3.");
+                System.out.println("❌ Invalid choice.");
             }
         }
         scanner.close();
+    }
+
+    private static void predictNextPrice() {
+        System.out.println("\n🔮 Forecasting Next Price...");
+        List<Candle> candles = loadCandles("btc_data.csv");
+
+        if (candles.size() < 5) {
+            System.out.println("❌ Not enough data to predict.");
+            return;
+        }
+
+        // محاسبه میانگین ۵ کندل آخر برای پیش‌بینی
+        double sum = 0;
+        for (int i = candles.size() - 5; i < candles.size(); i++) {
+            sum += candles.get(i).getClose();
+        }
+        double average = sum / 5.0;
+        
+        double lastPrice = candles.get(candles.size() - 1).getClose();
+        double predictedPrice = (lastPrice + average) / 2.0;
+
+        System.out.println("📉 Last Price: $" + lastPrice);
+        System.out.println("📊 5-Candle Average: $" + String.format("%.2f", average));
+        System.out.println("🔮 Predicted Next Price: $" + String.format("%.2f", predictedPrice));
+        System.out.println("-----------------------------------------");
     }
 
     private static void runBacktest(String newsHeadline) {
@@ -186,4 +214,4 @@ public class Main {
         }
         return candles;
     }
-                                      }
+}
