@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Trading Backtester</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            text-align: center;
+            padding: 50px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #2c3e50;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 18px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        #output {
+            margin-top: 20px;
+            text-align: left;
+            background: #ecf0f1;
+            padding: 20px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+            font-family: monospace;
+            min-height: 200px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📈 Java Trading Backtester</h1>
+        <p>Welcome to the web interface of our trading bot!</p>
+        <button onclick="runBacktest()">Run Backtest</button>
+        <div id="output">Click the button above to start the backtest.</div>
+    </div>
+
+    <script>
+        function runBacktest() {
+            const output = document.getElementById('output');
+            output.innerHTML = "⏳ Running backtest... (This is a simulated output)";
+            
+            // شبیه‌سازی فراخوانی بک‌اند (در آینده اینجا به API متصل می‌شود)
+            setTimeout(() => {
+                output.innerHTML = `🚀 Starting Backtest...<br>
+✅ Loaded 8 candles.<br>
+-----------------------------------------<br>
+🟢 BUY signal | Price: 28900.0<br>
+🔴 SELL signal | Price: 29200.0 | Balance: 1008.36<br>
+-----------------------------------------<br>
+📊 Total Trades: 2<br>
+💰 Final Balance: 1008.36 USD<br>
+📈 Total Profit/Loss: 8.36 USD<br>
+=========================================`;
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
