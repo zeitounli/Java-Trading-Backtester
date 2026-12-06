@@ -3,6 +3,9 @@
 A from-scratch Java backtesting engine for a Moving Average Crossover strategy, featuring realistic position sizing, fees, and CSV data loading.
 *یک موتور بک‌تست جاوا از صفر برای استراتژی تقاطع میانگین‌های متحرک، با قابلیت مدیریت حجم معامله، کارمزد و بارگذاری داده از فایل CSV.*
 
+> 🧠 **New to the project?** [Click here to see how it works step-by-step!](HOW_IT_WORKS.md)
+> *تازه وارد هستید؟ [اینجا کلیک کنید تا قدم‌به‌قدم نحوه کار را ببینید!](HOW_IT_WORKS.md)*
+
 ## 🚀 Features (ویژگی‌ها)
 - **CSV Data Loader:** Reads historical price data from a `btc_data.csv` file.
   *بارگذاری داده CSV: داده‌های تاریخی قیمت را از فایل `btc_data.csv` می‌خواند.*
