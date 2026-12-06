@@ -1,3 +1,6 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -15,24 +18,24 @@ class Candle {
 
 public class Main {
     static final double INITIAL_CAPITAL = 1000.0;
-    static final double FEE_PERCENTAGE = 0.001; // 0.1% کارمزد
+    static final double FEE_PERCENTAGE = 0.001;
 
     public static void main(String[] args) {
-        System.out.println("🚀 شروع موتور بک‌تست (نسخه حرفه‌ای با کارمزد)...");
+        System.out.println("🚀 شروع موتور بک‌تست (نسخه فایل CSV)...");
 
-        List<Candle> candles = new ArrayList<>();
-        candles.add(new Candle(1, 100));
-        candles.add(new Candle(2, 105));
-        candles.add(new Candle(3, 110));
-        candles.add(new Candle(4, 108));
-        candles.add(new Candle(5, 115));
-        candles.add(new Candle(6, 120));
-        candles.add(new Candle(7, 112));
-        candles.add(new Candle(8, 130)); 
+        List<Candle> candles = loadCandles("btc_data.csv");
+
+        if (candles.isEmpty()) {
+            System.out.println("❌ خطا: فایل داده خالی است یا پیدا نشد.");
+            return;
+        }
+
+        System.out.println("✅ تعداد کندل‌های خوانده شده: " + candles.size());
+        System.out.println("---------------------------------");
 
         double balance = INITIAL_CAPITAL;
-        double quantity = 0; 
-        int totalTrades = 0; // تعداد کل معاملات (خرید و فروش)
+        double quantity = 0;
+        int totalTrades = 0;
 
         for (int i = 3; i < candles.size(); i++) {
             double sum = 0;
@@ -42,30 +45,22 @@ public class Main {
             double avg3 = sum / 3.0;
             double currentPrice = candles.get(i).getClose();
 
-            // --- منطق خرید ---
+            // منطق خرید
             if (quantity == 0 && currentPrice > avg3) {
-                // محاسبه کارمزد خرید
                 double fee = balance * FEE_PERCENTAGE;
                 double availableCapital = balance - fee;
-                
-                quantity = availableCapital / currentPrice; 
-                balance = 0; 
+                quantity = availableCapital / currentPrice;
+                balance = 0;
                 totalTrades++;
-                
-                System.out.println("🟢 خرید در قیمت " + currentPrice + 
-                                   " | تعداد: " + String.format("%.4f", quantity) + 
-                                   " | کارمزد: " + String.format("%.2f", fee));
-            } 
-            // --- منطق فروش ---
+                System.out.println("🟢 خرید در قیمت " + currentPrice + " | تعداد: " + String.format("%.4f", quantity));
+            }
+            // منطق فروش
             else if (quantity > 0 && currentPrice < avg3) {
                 double grossValue = quantity * currentPrice;
                 double fee = grossValue * FEE_PERCENTAGE;
                 balance = grossValue - fee;
                 totalTrades++;
-
-                System.out.println("🔴 فروش در قیمت " + currentPrice + 
-                                   " | کارمزد: " + String.format("%.2f", fee) + 
-                                   " | موجودی: " + String.format("%.2f", balance));
+                System.out.println("🔴 فروش در قیمت " + currentPrice + " | موجودی: " + String.format("%.2f", balance));
                 quantity = 0;
             }
         }
@@ -77,7 +72,7 @@ public class Main {
             double fee = grossValue * FEE_PERCENTAGE;
             balance = grossValue - fee;
             totalTrades++;
-            System.out.println("⚠️ بستن پوزیشن باز در پایان. کارمزد: " + String.format("%.2f", fee));
+            System.out.println("⚠️ بستن پوزیشن باز در پایان. قیمت فروش: " + lastPrice);
             quantity = 0;
         }
 
@@ -87,5 +82,29 @@ public class Main {
         
         double totalProfit = balance - INITIAL_CAPITAL;
         System.out.println("📈 سود/ضرر کل: " + String.format("%.2f", totalProfit) + " دلار");
+    }
+
+    // متد جدید برای خواندن فایل CSV
+    private static List<Candle> loadCandles(String filePath) {
+        List<Candle> candles = new ArrayList<>();
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            boolean isFirstLine = true;
+            while ((line = br.readLine()) != null) {
+                if (isFirstLine) {
+                    isFirstLine = false;
+                    continue;
+                }
+                String[] values = line.split(",");
+                if (values.length >= 5) {
+                    long timestamp = Long.parseLong(values[0].trim());
+                    double close = Double.parseDouble(values[4].trim());
+                    candles.add(new Candle(timestamp, close));
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("خطا در خواندن فایل: " + e.getMessage());
+        }
+        return candles;
     }
 }
