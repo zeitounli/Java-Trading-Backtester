@@ -42,3 +42,8 @@ For detailed API documentation (bilingual: English/Farsi), including class descr
 📊 تعداد کل معاملات: 2
 💰 سرمایه نهایی: 1008.36 دلار
 📈 سود/ضرر کل: 8.36 دلار
+
+
+## 📄 License (لایسنس)
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+*این پروژه تحت لایسنس MIT منتشر شده است - برای جزئیات فایل [LICENSE](LICENSE) را ببینید.*
