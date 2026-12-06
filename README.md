@@ -19,6 +19,8 @@ A from-scratch Java backtesting engine for a Moving Average Crossover strategy, 
   *مدیریت پوزیشن باز: هر پوزیشن بازی را در پایان داده‌ها به طور خودکار می‌بندد.*
   - **Sentiment Analysis (v3.0):** The bot reads news headlines. It only buys if the technical signal is present AND the market sentiment is positive (e.g., ignores "Market crash" news).
   *تحلیل احساسات (نسخه ۳.۰): ربات عناوین خبری را می‌خواند. فقط زمانی می‌خرد که سیگنال تکنیکال وجود داشته باشد و احساسات بازار مثبت باشد (مثلاً اخبار "سقوط بازار" را نادیده می‌گیرد).*
+- **Price Forecasting (v3.1):** Uses a 5-period moving average to predict the next likely price movement.
+  *پیش‌بینی قیمت (نسخه ۳.۱): از میانگین متحرک ۵ دوره‌ای برای پیش‌بینی حرکت قیمتی بعدی استفاده می‌کند.*
 
 
 ## 🛠️ How to Run (نحوه اجرا)
