@@ -1,20 +1,37 @@
 # Java Trading Backtester 📈
 
 A from-scratch Java backtesting engine for a Moving Average Crossover strategy, featuring realistic position sizing, fees, and CSV data loading.
+*یک موتور بک‌تست جاوا از صفر برای استراتژی تقاطع میانگین‌های متحرک، با قابلیت مدیریت حجم معامله، کارمزد و بارگذاری داده از فایل CSV.*
 
-## 🚀 Features
+## 🚀 Features (ویژگی‌ها)
 - **CSV Data Loader:** Reads historical price data from a `btc_data.csv` file.
+  *بارگذاری داده CSV: داده‌های تاریخی قیمت را از فایل `btc_data.csv` می‌خواند.*
 - **Moving Average Crossover:** Implements a classic trading strategy using Fast (3-period) and Slow (5-period) moving averages.
+  *تقاطع میانگین‌های متحرک: یک استراتژی کلاسیک معاملاتی با استفاده از میانگین سریع (۳ دوره) و کند (۵ دوره) پیاده‌سازی می‌کند.*
 - **Realistic Position Sizing:** Uses full capital to buy assets instead of a fixed unit size.
+  *مدیریت واقعی حجم: از کل سرمایه برای خرید دارایی استفاده می‌کند.*
 - **Realistic Fees:** Simulates 0.1% trading fees on buy and sell orders.
+  *کارمزد واقعی: ۰.۱٪ کارمزد معاملاتی را روی سفارش‌های خرید و فروش شبیه‌سازی می‌کند.*
 - **Open Position Handling:** Automatically closes any open position at the end of the data.
+  *مدیریت پوزیشن باز: هر پوزیشن بازی را در پایان داده‌ها به طور خودکار می‌بندد.*
 
-## 🛠️ How to Run
-1. Clone the repository.
-2. Compile the Java files: `javac Main.java`
-3. Run the engine: `java Main`
+## 🛠️ How to Run (نحوه اجرا)
 
-## 📊 Sample Output
+### Using Command Line (Simple) - استفاده از خط فرمان (ساده)
+1. Clone the repository. *(مخزن را کلون کنید)*
+2. Compile the Java files: `javac Main.java` *(فایل‌های جاوا را کامپایل کنید)*
+3. Run the engine: `java Main` *(موتور را اجرا کنید)*
+
+### Using Maven (Professional) - استفاده از Maven (حرفه‌ای)
+1. Clone the repository. *(مخزن را کلون کنید)*
+2. Build the project: `mvn clean package` *(پروژه را بسازید)*
+3. Run the generated JAR: `java -cp target/java-trading-backtester-2.1.0.jar Main` *(فایل JAR تولید شده را اجرا کنید)*
+
+## 📚 Documentation (مستندات)
+For detailed API documentation (bilingual: English/Farsi), including class descriptions and method signatures, please see the [API.md](API.md) file.
+*برای مشاهده مستندات کامل API (دوزبانه: انگلیسی/فارسی)، شامل توضیحات کلاس‌ها و امضای متدها، لطفاً فایل [API.md](API.md) را ببینید.*
+
+## 📊 Sample Output (خروجی نمونه)
 ```text
 🚀 شروع موتور بک‌تست (استراتژی تقاطع میانگین‌ها)...
 ✅ تعداد کندل‌های خوانده شده: 8
