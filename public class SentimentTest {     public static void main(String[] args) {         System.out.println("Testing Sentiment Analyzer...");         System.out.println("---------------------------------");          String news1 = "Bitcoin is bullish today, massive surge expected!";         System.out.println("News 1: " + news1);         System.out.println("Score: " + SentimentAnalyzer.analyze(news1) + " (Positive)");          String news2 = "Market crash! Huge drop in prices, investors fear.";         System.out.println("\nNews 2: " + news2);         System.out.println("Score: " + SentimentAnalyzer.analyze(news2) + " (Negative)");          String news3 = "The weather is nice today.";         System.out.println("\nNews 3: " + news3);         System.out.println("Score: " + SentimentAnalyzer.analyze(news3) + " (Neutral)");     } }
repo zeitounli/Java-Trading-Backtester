@@ -1,0 +1,18 @@
+public class SentimentTest {
+    public static void main(String[] args) {
+        System.out.println("Testing Sentiment Analyzer...");
+        System.out.println("---------------------------------");
+
+        String news1 = "Bitcoin is bullish today, massive surge expected!";
+        System.out.println("News 1: " + news1);
+        System.out.println("Score: " + SentimentAnalyzer.analyze(news1) + " (Positive)");
+
+        String news2 = "Market crash! Huge drop in prices, investors fear.";
+        System.out.println("\nNews 2: " + news2);
+        System.out.println("Score: " + SentimentAnalyzer.analyze(news2) + " (Negative)");
+
+        String news3 = "The weather is nice today.";
+        System.out.println("\nNews 3: " + news3);
+        System.out.println("Score: " + SentimentAnalyzer.analyze(news3) + " (Neutral)");
+    }
+}
