@@ -51,6 +51,66 @@ class SentimentAnalyzer {
 }
 
 // ==========================================
+// رابط استراتژی (Strategy Interface)
+// ==========================================
+interface TradingStrategy {
+    String getName();
+    boolean shouldBuy(List<Candle> candles, int index, double sentimentScore);
+    boolean shouldSell(List<Candle> candles, int index);
+}
+
+// ==========================================
+// استراتژی ۱: تقاطع میانگین‌ها (MA Crossover)
+// ==========================================
+class MovingAverageStrategy implements TradingStrategy {
+    @Override
+    public String getName() { return "Moving Average Crossover"; }
+
+    @Override
+    public boolean shouldBuy(List<Candle> candles, int index, double sentimentScore) {
+        if (index < 5) return false;
+        double sumFast = 0, sumSlow = 0;
+        for (int j = index - 3; j < index; j++) sumFast += candles.get(j).getClose();
+        for (int j = index - 5; j < index; j++) sumSlow += candles.get(j).getClose();
+        return (sumFast / 3.0) > (sumSlow / 5.0) && sentimentScore > 0;
+    }
+
+    @Override
+    public boolean shouldSell(List<Candle> candles, int index) {
+        if (index < 5) return false;
+        double sumFast = 0, sumSlow = 0;
+        for (int j = index - 3; j < index; j++) sumFast += candles.get(j).getClose();
+        for (int j = index - 5; j < index; j++) sumSlow += candles.get(j).getClose();
+        return (sumFast / 3.0) < (sumSlow / 5.0);
+    }
+}
+
+// ==========================================
+// استراتژی ۲: RSI ساده (Simple RSI)
+// ==========================================
+class SimpleRSIStrategy implements TradingStrategy {
+    @Override
+    public String getName() { return "Simple RSI (Oversold/Overbought)"; }
+
+    @Override
+    public boolean shouldBuy(List<Candle> candles, int index, double sentimentScore) {
+        if (index < 5) return false;
+        // اگر قیمت ۳ کندل اخیر از ۵ کندل قبلی کمتر باشد (اشباع فروش)
+        double currentPrice = candles.get(index).getClose();
+        double oldPrice = candles.get(index - 3).getClose();
+        return currentPrice < oldPrice && sentimentScore > 0;
+    }
+
+    @Override
+    public boolean shouldSell(List<Candle> candles, int index) {
+        if (index < 5) return false;
+        double currentPrice = candles.get(index).getClose();
+        double oldPrice = candles.get(index - 3).getClose();
+        return currentPrice > oldPrice;
+    }
+}
+
+// ==========================================
 // کلاس Main (برنامه اصلی)
 // ==========================================
 public class Main {
@@ -63,47 +123,29 @@ public class Main {
         boolean running = true;
 
         System.out.println("=========================================");
-        System.out.println("🌟 Java Trading Backtester v4.5 🌟");
-        System.out.println("🌟 Now with Console Logging! 🌟");
+        System.out.println("🌟 Java Trading Backtester v5.0 🌟");
+        System.out.println("🌟 Now with Multiple Strategies! 🌟");
         System.out.println("=========================================");
 
         while (running) {
             System.out.println("\nPlease select an option:");
-            System.out.println("1. Run Backtest (Positive News)");
-            System.out.println("2. Run Backtest (Negative News)");
-            System.out.println("3. Predict Next Price");
-            System.out.println("4. Exit");
-            System.out.print("Enter your choice (1, 2, 3, or 4): ");
+            System.out.println("1. Run Backtest (Moving Average)");
+            System.out.println("2. Run Backtest (Simple RSI)");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice (1, 2, or 3): ");
 
             String choice = scanner.nextLine();
 
-            if (choice.equals("1")) runBacktest("Bitcoin is showing a massive bullish surge today!");
-            else if (choice.equals("2")) runBacktest("Market crash! Huge drop in prices, investors fear.");
-            else if (choice.equals("3")) predictNextPrice();
-            else if (choice.equals("4")) { System.out.println("Exiting... Goodbye! 👋"); running = false; }
+            if (choice.equals("1")) runBacktest(new MovingAverageStrategy(), "Bitcoin is showing a massive bullish surge today!");
+            else if (choice.equals("2")) runBacktest(new SimpleRSIStrategy(), "Market is looking bullish today!");
+            else if (choice.equals("3")) { System.out.println("Exiting... Goodbye! 👋"); running = false; }
             else System.out.println("❌ Invalid choice.");
         }
         scanner.close();
     }
 
-    private static void predictNextPrice() {
-        System.out.println("\n🔮 Forecasting Next Price...");
-        List<Candle> candles = loadCandles("btc_data.csv");
-        if (candles.size() < 5) { System.out.println("❌ Not enough data."); return; }
-        
-        double sum = 0;
-        for (int i = candles.size() - 5; i < candles.size(); i++) sum += candles.get(i).getClose();
-        double average = sum / 5.0;
-        double lastPrice = candles.get(candles.size() - 1).getClose();
-        double predictedPrice = (lastPrice + average) / 2.0;
-
-        System.out.println("📉 Last Price: $" + lastPrice);
-        System.out.println("🔮 Predicted Next Price: $" + String.format("%.2f", predictedPrice));
-        System.out.println("-----------------------------------------");
-    }
-
-    private static void runBacktest(String newsHeadline) {
-        System.out.println("\n🚀 Starting Backtest Engine...");
+    private static void runBacktest(TradingStrategy strategy, String newsHeadline) {
+        System.out.println("\n🚀 Starting Backtest with Strategy: " + strategy.getName());
         double sentimentScore = SentimentAnalyzer.analyze(newsHeadline);
         System.out.println("📰 News: \"" + newsHeadline + "\"");
         System.out.println("🧠 Sentiment Score: " + String.format("%.2f", sentimentScore));
@@ -118,65 +160,48 @@ public class Main {
         double quantity = 0;
         double buyPrice = 0;
         int totalTrades = 0;
-        StringBuilder logBuilder = new StringBuilder();
-
-        logBuilder.append("=== TRADE LOG START ===\n");
-        logBuilder.append("News: ").append(newsHeadline).append("\n");
-        logBuilder.append("Sentiment Score: ").append(String.format("%.2f", sentimentScore)).append("\n\n");
 
         for (int i = 5; i < candles.size(); i++) {
-            double sumFast = 0, sumSlow = 0;
-            for (int j = i - 3; j < i; j++) sumFast += candles.get(j).getClose();
-            for (int j = i - 5; j < i; j++) sumSlow += candles.get(j).getClose();
-            double fastMA = sumFast / 3.0;
-            double slowMA = sumSlow / 5.0;
             double currentPrice = candles.get(i).getClose();
 
+            // حد ضرر
             if (quantity > 0 && currentPrice < buyPrice * (1 - STOP_LOSS_PERCENTAGE)) {
-                double grossValue = quantity * currentPrice;
-                double fee = grossValue * FEE_PERCENTAGE;
-                balance = grossValue - fee;
+                double fee = (quantity * currentPrice) * FEE_PERCENTAGE;
+                balance = (quantity * currentPrice) - fee;
                 totalTrades++;
-                logBuilder.append("🛑 STOP-LOSS | Sold at: ").append(currentPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
+                System.out.println("🛑 STOP-LOSS | Sold at: " + currentPrice);
                 quantity = 0;
                 continue;
             }
 
-            if (quantity == 0 && fastMA > slowMA && sentimentScore > 0) {
+            // خرید
+            if (quantity == 0 && strategy.shouldBuy(candles, i, sentimentScore)) {
                 double fee = balance * FEE_PERCENTAGE;
-                double availableCapital = balance - fee;
-                quantity = availableCapital / currentPrice;
+                quantity = (balance - fee) / currentPrice;
                 buyPrice = currentPrice;
                 balance = 0;
                 totalTrades++;
-                logBuilder.append("🟢 BUY | Price: ").append(currentPrice).append("\n");
+                System.out.println("🟢 BUY | Price: " + currentPrice);
             } 
-            else if (quantity > 0 && fastMA < slowMA) {
-                double grossValue = quantity * currentPrice;
-                double fee = grossValue * FEE_PERCENTAGE;
-                balance = grossValue - fee;
+            // فروش
+            else if (quantity > 0 && strategy.shouldSell(candles, i)) {
+                double fee = (quantity * currentPrice) * FEE_PERCENTAGE;
+                balance = (quantity * currentPrice) - fee;
                 totalTrades++;
-                logBuilder.append("🔴 SELL | Price: ").append(currentPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
+                System.out.println("🔴 SELL | Price: " + currentPrice + " | Balance: " + String.format("%.2f", balance));
                 quantity = 0;
             }
         }
 
         if (quantity > 0) {
             double lastPrice = candles.get(candles.size() - 1).getClose();
-            double grossValue = quantity * lastPrice;
-            double fee = grossValue * FEE_PERCENTAGE;
-            balance = grossValue - fee;
+            double fee = (quantity * lastPrice) * FEE_PERCENTAGE;
+            balance = (quantity * lastPrice) - fee;
             totalTrades++;
-            logBuilder.append("⚠️ CLOSE | Price: ").append(lastPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
+            System.out.println("⚠️ Closed position at end. Price: " + lastPrice);
         }
 
-        logBuilder.append("\nFinal Balance: ").append(String.format("%.2f", balance)).append(" USD\n");
-        logBuilder.append("Total Profit/Loss: ").append(String.format("%.2f", (balance - INITIAL_CAPITAL))).append(" USD\n");
-        logBuilder.append("=== TRADE LOG END ===\n");
-
-        System.out.println("\n--- TRADE LOG ---");
-        System.out.println(logBuilder.toString());
-        System.out.println("-----------------");
+        System.out.println("-----------------------------------------");
         System.out.println("📊 Total Trades: " + totalTrades);
         System.out.println("💰 Final Balance: " + String.format("%.2f", balance) + " USD");
         double totalProfit = balance - INITIAL_CAPITAL;
@@ -198,4 +223,4 @@ public class Main {
         } catch (IOException e) { System.err.println("Error: " + e.getMessage()); }
         return candles;
     }
-    }
+                }
