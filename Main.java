@@ -21,7 +21,7 @@ public class Main {
     static final double FEE_PERCENTAGE = 0.001;
 
     public static void main(String[] args) {
-        System.out.println("🚀 شروع موتور بک‌تست (نسخه فایل CSV)...");
+        System.out.println("🚀 شروع موتور بک‌تست (استراتژی تقاطع میانگین‌ها)...");
 
         List<Candle> candles = loadCandles("btc_data.csv");
 
@@ -37,42 +37,45 @@ public class Main {
         double quantity = 0;
         int totalTrades = 0;
 
-        for (int i = 3; i < candles.size(); i++) {
-            double sum = 0;
+        for (int i = 5; i < candles.size(); i++) {
+            double sumFast = 0;
             for (int j = i - 3; j < i; j++) {
-                sum += candles.get(j).getClose();
+                sumFast += candles.get(j).getClose();
             }
-            double avg3 = sum / 3.0;
+            double fastMA = sumFast / 3.0;
+
+            double sumSlow = 0;
+            for (int j = i - 5; j < i; j++) {
+                sumSlow += candles.get(j).getClose();
+            }
+            double slowMA = sumSlow / 5.0;
+
             double currentPrice = candles.get(i).getClose();
 
-            // منطق خرید
-            if (quantity == 0 && currentPrice > avg3) {
+            if (quantity == 0 && fastMA > slowMA) {
                 double fee = balance * FEE_PERCENTAGE;
                 double availableCapital = balance - fee;
                 quantity = availableCapital / currentPrice;
                 balance = 0;
                 totalTrades++;
-                System.out.println("🟢 خرید در قیمت " + currentPrice + " | تعداد: " + String.format("%.4f", quantity));
-            }
-            // منطق فروش
-            else if (quantity > 0 && currentPrice < avg3) {
+                System.out.println("🟢 سیگنال خرید (FastMA > SlowMA) | قیمت: " + currentPrice);
+            } else if (quantity > 0 && fastMA < slowMA) {
                 double grossValue = quantity * currentPrice;
                 double fee = grossValue * FEE_PERCENTAGE;
                 balance = grossValue - fee;
                 totalTrades++;
-                System.out.println("🔴 فروش در قیمت " + currentPrice + " | موجودی: " + String.format("%.2f", balance));
+                System.out.println("🔴 سیگنال فروش (FastMA < SlowMA) | قیمت: " + currentPrice + " | موجودی: " + String.format("%.2f", balance));
                 quantity = 0;
             }
         }
 
-        // بستن پوزیشن باز در پایان
         if (quantity > 0) {
             double lastPrice = candles.get(candles.size() - 1).getClose();
             double grossValue = quantity * lastPrice;
             double fee = grossValue * FEE_PERCENTAGE;
             balance = grossValue - fee;
             totalTrades++;
-            System.out.println("⚠️ بستن پوزیشن باز در پایان. قیمت فروش: " + lastPrice);
+            System.out.println("⚠️ بستن پوزیشن باز در پایان. قیمت: " + lastPrice);
             quantity = 0;
         }
 
@@ -84,7 +87,6 @@ public class Main {
         System.out.println("📈 سود/ضرر کل: " + String.format("%.2f", totalProfit) + " دلار");
     }
 
-    // متد جدید برای خواندن فایل CSV
     private static List<Candle> loadCandles(String filePath) {
         List<Candle> candles = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
