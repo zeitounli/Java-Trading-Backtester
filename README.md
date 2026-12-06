@@ -56,6 +56,13 @@ For detailed API documentation (bilingual: English/Farsi), including class descr
 💰 سرمایه نهایی: 1008.36 دلار
 📈 سود/ضرر کل: 8.36 دلار
 
+## 📊 Live Dashboard (داشبورد زنده)
+
+View the live comparison of different trading strategies on our web dashboard:
+*مشاهده مقایسه زنده استراتژی‌های مختلف معاملاتی در داشبورد وب ما:*
+
+🔗 [View Live Dashboard](https://zeitounli.github.io/Java-Trading-Backtester/)
+
 
 ## 📄 License (لایسنس)
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
