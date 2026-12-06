@@ -137,4 +137,4 @@ class Candle {
     }
     public long getTimestamp() { return timestamp; }
     public double getClose() { return close; }
-    }
+}
