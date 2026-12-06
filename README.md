@@ -50,3 +50,16 @@ For detailed API documentation (bilingual: English/Farsi), including class descr
 ## 📄 License (لایسنس)
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 *این پروژه تحت لایسنس MIT منتشر شده است - برای جزئیات فایل [LICENSE](LICENSE) را ببینید.*
+
+
+## ☕ Using as a Maven Dependency (استفاده به عنوان وابستگی Maven)
+
+If you want to use this engine in your own Java project, you can add it to your `pom.xml`:
+*اگر می‌خواهید از این موتور در پروژه جاوا خود استفاده کنید، می‌توانید آن را به فایل `pom.xml` خود اضافه کنید:*
+
+```xml
+<dependency>
+    <groupId>com.zeitounli</groupId>
+    <artifactId>java-trading-backtester</artifactId>
+    <version>2.1.0</version>
+</dependency>
