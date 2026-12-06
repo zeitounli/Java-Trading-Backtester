@@ -2,9 +2,14 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Scanner;
 
+// ==========================================
+// کلاس Candle (مدل داده)
+// ==========================================
 class Candle {
     private final long timestamp;
     private final double close;
@@ -17,6 +22,49 @@ class Candle {
     public double getClose() { return close; }
 }
 
+// ==========================================
+// کلاس SentimentAnalyzer (تحلیل احساسات)
+// ==========================================
+class SentimentAnalyzer {
+    private static final Map<String, Integer> SENTIMENT_WORDS = new HashMap<>();
+
+    static {
+        SENTIMENT_WORDS.put("bullish", 1);
+        SENTIMENT_WORDS.put("surge", 1);
+        SENTIMENT_WORDS.put("rally", 1);
+        SENTIMENT_WORDS.put("gain", 1);
+        SENTIMENT_WORDS.put("profit", 1);
+        SENTIMENT_WORDS.put("up", 1);
+
+        SENTIMENT_WORDS.put("bearish", -1);
+        SENTIMENT_WORDS.put("crash", -1);
+        SENTIMENT_WORDS.put("drop", -1);
+        SENTIMENT_WORDS.put("loss", -1);
+        SENTIMENT_WORDS.put("down", -1);
+        SENTIMENT_WORDS.put("fear", -1);
+    }
+
+    public static double analyze(String newsText) {
+        if (newsText == null || newsText.isEmpty()) return 0.0;
+        String lowerText = newsText.toLowerCase();
+        int score = 0;
+        int wordCount = 0;
+        String[] words = lowerText.split("\\W+");
+        for (String word : words) {
+            if (SENTIMENT_WORDS.containsKey(word)) {
+                score += SENTIMENT_WORDS.get(word);
+                wordCount++;
+            }
+        }
+        if (wordCount == 0) return 0.0;
+        double normalizedScore = (double) score / wordCount;
+        return Math.max(-1.0, Math.min(1.0, normalizedScore));
+    }
+}
+
+// ==========================================
+// کلاس Main (برنامه اصلی)
+// ==========================================
 public class Main {
     static final double INITIAL_CAPITAL = 1000.0;
     static final double FEE_PERCENTAGE = 0.001;
@@ -26,31 +74,40 @@ public class Main {
         boolean running = true;
 
         System.out.println("=========================================");
-        System.out.println("🌟 Welcome to Java Trading Backtester v2.1 🌟");
+        System.out.println("🌟 Java Trading Backtester v3.0 🌟");
+        System.out.println("🌟 Now with Sentiment Analysis! 🌟");
         System.out.println("=========================================");
 
         while (running) {
             System.out.println("\nPlease select an option:");
-            System.out.println("1. Run Backtest (Moving Average Crossover)");
-            System.out.println("2. Exit");
-            System.out.print("Enter your choice (1 or 2): ");
+            System.out.println("1. Run Backtest (with Positive News)");
+            System.out.println("2. Run Backtest (with Negative News)");
+            System.out.println("3. Exit");
+            System.out.print("Enter your choice (1, 2, or 3): ");
 
             String choice = scanner.nextLine();
 
             if (choice.equals("1")) {
-                runBacktest();
+                runBacktest("Bitcoin is showing a massive bullish surge today!");
             } else if (choice.equals("2")) {
+                runBacktest("Market crash! Huge drop in prices, investors fear.");
+            } else if (choice.equals("3")) {
                 System.out.println("Exiting... Goodbye! 👋");
                 running = false;
             } else {
-                System.out.println("❌ Invalid choice. Please enter 1 or 2.");
+                System.out.println("❌ Invalid choice. Please enter 1, 2, or 3.");
             }
         }
         scanner.close();
     }
 
-    private static void runBacktest() {
+    private static void runBacktest(String newsHeadline) {
         System.out.println("\n🚀 Starting Backtest Engine...");
+        
+        double sentimentScore = SentimentAnalyzer.analyze(newsHeadline);
+        System.out.println("📰 News: \"" + newsHeadline + "\"");
+        System.out.println("🧠 Sentiment Score: " + String.format("%.2f", sentimentScore));
+        
         List<Candle> candles = loadCandles("btc_data.csv");
 
         if (candles.isEmpty()) {
@@ -76,13 +133,13 @@ public class Main {
 
             double currentPrice = candles.get(i).getClose();
 
-            if (quantity == 0 && fastMA > slowMA) {
+            if (quantity == 0 && fastMA > slowMA && sentimentScore > 0) {
                 double fee = balance * FEE_PERCENTAGE;
                 double availableCapital = balance - fee;
                 quantity = availableCapital / currentPrice;
                 balance = 0;
                 totalTrades++;
-                System.out.println("🟢 BUY signal | Price: " + currentPrice);
+                System.out.println("🟢 BUY signal (Tech + Sentiment) | Price: " + currentPrice);
             } else if (quantity > 0 && fastMA < slowMA) {
                 double grossValue = quantity * currentPrice;
                 double fee = grossValue * FEE_PERCENTAGE;
@@ -129,4 +186,4 @@ public class Main {
         }
         return candles;
     }
-                }
+                                      }
