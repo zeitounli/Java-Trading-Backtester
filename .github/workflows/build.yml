@@ -23,4 +23,4 @@ jobs:
       run: javac Main.java
       
     - name: Run Backtester (Test)
-      run: echo "1" | java Main
+      run: printf "1\n2\n" | java Main
