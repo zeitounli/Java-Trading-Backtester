@@ -25,6 +25,8 @@ A from-scratch Java backtesting engine for a Moving Average Crossover strategy, 
   *حد ضرر هوشمند (نسخه ۴.۰): اگر قیمت ۵٪ از قیمت خرید کاهش یابد، دارایی را به طور خودکار می‌فروشد تا از سرمایه محافظت کند.*
   - **Trade Logging (v4.5):** Automatically saves every buy, sell, and stop-loss decision into a `trade_log.txt` file for later analysis.
   *ثبت لاگ معاملات (نسخه ۴.۵): به طور خودکار هر تصمیم خرید، فروش و حد ضرر را در یک فایل `trade_log.txt` برای تحلیل‌های بعدی ذخیره می‌کند.*
+- **Multiple Strategies (v5.0):** Choose between Moving Average Crossover and Simple RSI strategies.
+  *چند استراتژی (نسخه ۵.۰): انتخاب بین استراتژی تقاطع میانگین‌ها و RSI ساده.*
 
 ## 🛠️ How to Run (نحوه اجرا)
 
