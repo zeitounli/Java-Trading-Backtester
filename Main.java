@@ -1,5 +1,7 @@
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -56,15 +58,15 @@ class SentimentAnalyzer {
 public class Main {
     static final double INITIAL_CAPITAL = 1000.0;
     static final double FEE_PERCENTAGE = 0.001;
-    static final double STOP_LOSS_PERCENTAGE = 0.05; // ۵٪ حد ضرر
+    static final double STOP_LOSS_PERCENTAGE = 0.05;
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
         System.out.println("=========================================");
-        System.out.println("🌟 Java Trading Backtester v4.0 🌟");
-        System.out.println("🌟 Now with Smart Stop-Loss! 🌟");
+        System.out.println("🌟 Java Trading Backtester v4.5 🌟");
+        System.out.println("🌟 Now with Logging & Stop-Loss! 🌟");
         System.out.println("=========================================");
 
         while (running) {
@@ -118,6 +120,11 @@ public class Main {
         double quantity = 0;
         double buyPrice = 0;
         int totalTrades = 0;
+        StringBuilder logBuilder = new StringBuilder();
+
+        logBuilder.append("=== TRADE LOG START ===\n");
+        logBuilder.append("News: ").append(newsHeadline).append("\n");
+        logBuilder.append("Sentiment Score: ").append(String.format("%.2f", sentimentScore)).append("\n\n");
 
         for (int i = 5; i < candles.size(); i++) {
             double sumFast = 0, sumSlow = 0;
@@ -133,9 +140,10 @@ public class Main {
                 double fee = grossValue * FEE_PERCENTAGE;
                 balance = grossValue - fee;
                 totalTrades++;
-                System.out.println("🛑 STOP-LOSS Triggered! Sold at: " + currentPrice + " | Balance: " + String.format("%.2f", balance));
+                System.out.println("🛑 STOP-LOSS Triggered! Sold at: " + currentPrice);
+                logBuilder.append("STOP-LOSS | Sold at: ").append(currentPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
                 quantity = 0;
-                continue; // برو به کندل بعدی
+                continue;
             }
 
             // ۲. منطق خرید
@@ -147,6 +155,7 @@ public class Main {
                 balance = 0;
                 totalTrades++;
                 System.out.println("🟢 BUY | Price: " + currentPrice);
+                logBuilder.append("BUY | Price: ").append(currentPrice).append("\n");
             } 
             // ۳. منطق فروش عادی
             else if (quantity > 0 && fastMA < slowMA) {
@@ -155,6 +164,7 @@ public class Main {
                 balance = grossValue - fee;
                 totalTrades++;
                 System.out.println("🔴 SELL | Price: " + currentPrice + " | Balance: " + String.format("%.2f", balance));
+                logBuilder.append("SELL | Price: ").append(currentPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
                 quantity = 0;
             }
         }
@@ -166,7 +176,12 @@ public class Main {
             balance = grossValue - fee;
             totalTrades++;
             System.out.println("⚠️ Closed open position at the end. Price: " + lastPrice);
+            logBuilder.append("CLOSE | Price: ").append(lastPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
         }
+
+        logBuilder.append("\nFinal Balance: ").append(String.format("%.2f", balance)).append(" USD\n");
+        logBuilder.append("Total Profit/Loss: ").append(String.format("%.2f", (balance - INITIAL_CAPITAL))).append(" USD\n");
+        logBuilder.append("=== TRADE LOG END ===\n");
 
         System.out.println("-----------------------------------------");
         System.out.println("📊 Total Trades: " + totalTrades);
@@ -174,6 +189,14 @@ public class Main {
         double totalProfit = balance - INITIAL_CAPITAL;
         System.out.println("📈 Total Profit/Loss: " + String.format("%.2f", totalProfit) + " USD");
         System.out.println("=========================================");
+
+        // ذخیره لاگ در فایل
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("trade_log.txt"))) {
+            writer.write(logBuilder.toString());
+            System.out.println("📝 Trade log saved to 'trade_log.txt'");
+        } catch (IOException e) {
+            System.err.println("❌ Error saving log: " + e.getMessage());
+        }
     }
 
     private static List<Candle> loadCandles(String filePath) {
@@ -190,4 +213,4 @@ public class Main {
         } catch (IOException e) { System.err.println("Error: " + e.getMessage()); }
         return candles;
     }
-             }
+                }
