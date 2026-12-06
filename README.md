@@ -21,7 +21,8 @@ A from-scratch Java backtesting engine for a Moving Average Crossover strategy, 
   *تحلیل احساسات (نسخه ۳.۰): ربات عناوین خبری را می‌خواند. فقط زمانی می‌خرد که سیگنال تکنیکال وجود داشته باشد و احساسات بازار مثبت باشد (مثلاً اخبار "سقوط بازار" را نادیده می‌گیرد).*
 - **Price Forecasting (v3.1):** Uses a 5-period moving average to predict the next likely price movement.
   *پیش‌بینی قیمت (نسخه ۳.۱): از میانگین متحرک ۵ دوره‌ای برای پیش‌بینی حرکت قیمتی بعدی استفاده می‌کند.*
-
+- **Smart Stop-Loss (v4.0):** Automatically sells an asset if the price drops by 5% from the buy price to protect capital.
+  *حد ضرر هوشمند (نسخه ۴.۰): اگر قیمت ۵٪ از قیمت خرید کاهش یابد، دارایی را به طور خودکار می‌فروشد تا از سرمایه محافظت کند.*
 
 ## 🛠️ How to Run (نحوه اجرا)
 
