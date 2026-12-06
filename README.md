@@ -1,13 +1,13 @@
 # Java Trading Backtester 📈
 
-A simple, from-scratch backtesting engine for a moving average crossover strategy, built entirely in Java.
+A from-scratch Java backtesting engine for a Moving Average Crossover strategy, featuring realistic position sizing, fees, and CSV data loading.
 
 ## 🚀 Features
-- **Immutability:** Uses immutable `Candle` objects for safe data handling.
-- **No Look-ahead Bias:** Decisions are made using only historical data (previous 3 candles).
+- **CSV Data Loader:** Reads historical price data from a `btc_data.csv` file.
+- **Moving Average Crossover:** Implements a classic trading strategy using Fast (3-period) and Slow (5-period) moving averages.
 - **Realistic Position Sizing:** Uses full capital to buy assets instead of a fixed unit size.
-- **Open Position Handling:** Automatically closes any open position at the end of the data to reflect true portfolio value.
 - **Realistic Fees:** Simulates 0.1% trading fees on buy and sell orders.
+- **Open Position Handling:** Automatically closes any open position at the end of the data.
 
 ## 🛠️ How to Run
 1. Clone the repository.
@@ -16,12 +16,12 @@ A simple, from-scratch backtesting engine for a moving average crossover strateg
 
 ## 📊 Sample Output
 ```text
-🚀 شروع موتور بک‌تست (نسخه حرفه‌ای با کارمزد)...
-🟢 خرید در قیمت 108.0 | تعداد: 9.2500 | کارمزد: 1.00
-🔴 فروش در قیمت 112.0 | کارمزد: 1.04 | موجودی: 1034.96
-🟢 خرید در قیمت 130.0 | تعداد: 7.9533 | کارمزد: 1.03
-⚠️ بستن پوزیشن باز در پایان. کارمزد: 1.03
+🚀 شروع موتور بک‌تست (استراتژی تقاطع میانگین‌ها)...
+✅ تعداد کندل‌های خوانده شده: 8
 ---------------------------------
-📊 تعداد کل معاملات: 4
-💰 سرمایه نهایی: 1032.90 دلار
-📈 سود/ضرر کل: 32.90 دلار
+🟢 سیگنال خرید (FastMA > SlowMA) | قیمت: 28900.0
+🔴 سیگنال فروش (FastMA < SlowMA) | قیمت: 29200.0 | موجودی: 1008.36
+---------------------------------
+📊 تعداد کل معاملات: 2
+💰 سرمایه نهایی: 1008.36 دلار
+📈 سود/ضرر کل: 8.36 دلار
