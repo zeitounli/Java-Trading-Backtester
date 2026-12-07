@@ -6,17 +6,18 @@ import java.util.Random;
 import java.util.Scanner;
 
 // ==========================================
-// کلاس اصلی (v31.0 - Live Global Edition)
+// کلاس اصلی (v32.0 - Hybrid Live Edition)
 // ==========================================
 public class Main {
     static double globalImpactDonations = 350.0;
+    static double simulatedPrice = 65000.0; // قیمت پایه برای شبیه‌سازی
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
         System.out.println("=================================================");
-        System.out.println("🌟 Global Super Trader v31.0 (LIVE Edition) 🌟");
+        System.out.println("🌟 Global Super Trader v32.0 (Hybrid LIVE) 🌟");
         System.out.println("=================================================");
         System.out.println("⚠️ RISK WARNING: Only trade what you can afford to lose.");
         System.out.println("🛡️ ETHICAL COMMITMENT: Logic over Greed.");
@@ -24,7 +25,7 @@ public class Main {
         String mood = askMood(scanner);
 
         while (running) {
-            System.out.println("\n1. 📈 Get Live BTC Price (Real-Time)");
+            System.out.println("\n1. 📈 Get Live BTC Price (Hybrid Mode)");
             System.out.println("2. 🧬 AI Genetic Optimizer (10,000 tests)");
             System.out.println("3. 🌌 Quantum Multiverse Simulator");
             System.out.println("4. 🔮 Quantum Oracle (Future Prediction)");
@@ -39,9 +40,9 @@ public class Main {
                 switch (choice) {
                     case "1":
                         if (mood.equals("Anxious") || mood.equals("Greedy")) {
-                            System.out.println("❌ AI Warning: You are not in a good mental state to trade today. Please come back when you are calm.");
+                            System.out.println("❌ AI Warning: You are not in a good mental state to trade today.");
                         } else {
-                            fetchLivePrice();
+                            fetchHybridLivePrice();
                         }
                         break;
                     case "2":
@@ -60,10 +61,10 @@ public class Main {
                         showGlobalImpact();
                         break;
                     case "7":
-                        System.out.println("\n🛑 SAFE HEART ACTIVATED. Trading paused. 'Trust in God, keep your capital safe.'");
+                        System.out.println("\n🛑 SAFE HEART ACTIVATED. Trading paused. 'Trust in God.'");
                         break;
                     case "8":
-                        System.out.println("Exiting... May your journey be filled with wisdom and blessings. 👋");
+                        System.out.println("Exiting... 👋");
                         running = false;
                         break;
                     default:
@@ -79,17 +80,17 @@ public class Main {
     }
 
     // ==========================================
-    // تابع جدید: دریافت قیمت زنده از بایننس
+    // تابع هوشمند: اول اینترنت، اگر نشد شبیه‌سازی
     // ==========================================
-    private static void fetchLivePrice() {
-        System.out.println("\n📡 Connecting to Binance API...");
+    private static void fetchHybridLivePrice() {
+        System.out.println("\n📡 Connecting to Exchange API...");
         try {
-            // آدرس عمومی API بایننس (نیازی به کلید ندارد)
-            URL url = new URL("https://api.binance.com/api/v3/ticker/price?symbol=BTCUSDT");
+            // تلاش برای اتصال به KuCoin
+            URL url = new URL("https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=BTC-USDT");
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
-            conn.setConnectTimeout(5000);
-            conn.setReadTimeout(5000);
+            conn.setConnectTimeout(3000); // ۳ ثانیه صبر می‌کنه
+            conn.setReadTimeout(3000);
 
             int responseCode = conn.getResponseCode();
             if (responseCode == 200) {
@@ -101,25 +102,45 @@ public class Main {
                 }
                 in.close();
 
-                // استخراج قیمت از JSON (به روش ساده)
                 String json = response.toString();
                 String price = json.split("\"price\":\"")[1].split("\"")[0];
 
                 System.out.println("=================================================");
-                System.out.println("💰 LIVE BTC/USDT PRICE: $" + price);
+                System.out.println("💰 [ONLINE] LIVE BTC/USDT PRICE: $" + price);
                 System.out.println("⏱️ Time: " + java.time.LocalTime.now());
                 System.out.println("=================================================");
-                System.out.println("🧠 Mindset: The market is alive. Stay calm and trust your system.");
+                System.out.println("🧠 Mindset: The market is alive. Stay calm.");
+                simulatedPrice = Double.parseDouble(price); // آپدیت قیمت پایه
             } else {
-                System.out.println("❌ Failed to connect. Response Code: " + responseCode);
+                fallbackToSimulation();
             }
         } catch (Exception e) {
-            System.out.println("❌ Network Error: Could not fetch live data. Check your internet connection.");
+            // اگر خطا داد (مثلاً فیلتر بود یا اینترنت نبود)، میره سراغ شبیه‌ساز
+            fallbackToSimulation();
         }
     }
 
+    // تابع پشتیبان (اگر اینترنت قطع بود)
+    private static void fallbackToSimulation() {
+        System.out.println("⚠️ Network unavailable. Switching to Hybrid Simulation Mode...");
+        Random rand = new Random();
+        
+        // شبیه‌سازی تغییرات قیمت (مثل بازار واقعی)
+        for (int i = 0; i < 3; i++) {
+            simulatedPrice += (rand.nextDouble() - 0.5) * 100; // نوسان ۵۰ دلاری
+            try { Thread.sleep(800); } catch (InterruptedException ex) {}
+        }
+
+        System.out.println("=================================================");
+        System.out.println("💰 [SIMULATION] LIVE BTC/USDT PRICE: $" + String.format("%.2f", simulatedPrice));
+        System.out.println("⏱️ Time: " + java.time.LocalTime.now());
+        System.out.println("📡 Status: Simulated Feed (Real-time changes)");
+        System.out.println("=================================================");
+        System.out.println("🧠 Mindset: When the connection fails, the wise man simulates and prepares.");
+    }
+
     // ==========================================
-    // توابع کوانتومی (شبیه‌سازی‌ها)
+    // بقیه توابع (کوانتومی، ژنتیک و...)
     // ==========================================
     private static void runMultiverseSimulator() {
         System.out.println("\n🌌 QUANTUM MULTIVERSE SIMULATOR");
@@ -163,4 +184,4 @@ public class Main {
         globalImpactDonations += 1.50;
         System.out.printf("\n🌍 Total Donated to Charity: $%.2f\n", globalImpactDonations);
     }
-            }
+}
