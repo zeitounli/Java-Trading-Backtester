@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Java Trading Backtester | Pro Dashboard</title>
+    <title>Java Trading Backtester | Ultimate Dashboard</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background: #0f172a; color: #e2e8f0; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 40px 20px; }
@@ -13,19 +13,27 @@
         .header p { font-size: 14px; opacity: 0.9; }
         .content { padding: 30px; }
         
-        /* بخش شروع سریع (بری شوارتز) */
-        .start-here-banner { background: linear-gradient(90deg, #10b981 0%, #059669 100%); padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 30px; box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3); }
-        .start-here-banner h2 { color: #fff; margin-bottom: 10px; font-size: 1.5rem; }
-        .start-here-banner p { color: #d1fae5; margin-bottom: 15px; font-size: 0.95rem; }
-        .start-btn { background: #fff; color: #059669; padding: 10px 25px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: 0.3s; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        /* دکمه ژورنال (کنفوسیوس) */
+        .journal-btn { position: fixed; bottom: 30px; right: 30px; background: #a855f7; color: #fff; padding: 15px 25px; border: none; border-radius: 50px; font-size: 1.1rem; font-weight: bold; cursor: pointer; box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4); transition: 0.3s; z-index: 1000; }
+        .journal-btn:hover { background: #9333ea; transform: translateY(-5px); }
+
+        /* بخش شروع سریع */
+        .start-here-banner { background: linear-gradient(90deg, #10b981 0%, #059669 100%); padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 30px; }
+        .start-here-banner h2 { color: #fff; margin-bottom: 10px; }
+        .start-btn { background: #fff; color: #059669; padding: 10px 25px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; }
         .start-btn:hover { background: #ecfdf5; transform: scale(1.05); }
 
-        /* بخش آپلود فایل */
+        /* بخش آپلود */
         .upload-section { background: #0f172a; padding: 20px; border-radius: 12px; border: 1px dashed #4facfe; text-align: center; margin-bottom: 30px; }
-        .upload-section h3 { color: #4facfe; margin-bottom: 10px; font-size: 1.2rem; }
-        .upload-section p { color: #888; font-size: 0.9rem; margin-bottom: 15px; }
-        .upload-btn { background: #4facfe; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-        .upload-btn:hover { background: #00f2fe; }
+        .upload-btn { background: #4facfe; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
+        
+        /* استراتژی اختصاصی (نیچه) */
+        .custom-strategy-section { background: #2e1065; padding: 20px; border-radius: 12px; border-left: 4px solid #a855f7; margin-bottom: 30px; }
+        .custom-strategy-section h3 { color: #c084fc; margin-bottom: 15px; }
+        .input-group { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+        .input-group label { color: #e9d5ff; }
+        .custom-input { padding: 8px; border-radius: 6px; border: 1px solid #6b21a8; background: #1e1b4b; color: #fff; width: 70px; text-align: center; }
+        .custom-btn { background: #a855f7; color: #fff; padding: 8px 15px; border: none; border-radius: 6px; cursor: pointer; font-weight: bold; }
 
         .strategies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 30px; }
         .strategy-card { background: #0f172a; padding: 20px; border-radius: 12px; border-left: 4px solid #0ea5e9; }
@@ -34,266 +42,66 @@
         .stat-row .value { font-weight: bold; color: #e2e8f0; }
         .profit { color: #22c55e; }
         
-        /* بخش معیارهای کلیدی */
+        /* معیارهای کلیدی */
         .key-metrics-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 30px; }
         .metric-card { background: #0f172a; padding: 15px; border-radius: 10px; text-align: center; border-top: 3px solid #0ea5e9; }
         .metric-card h4 { color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 5px; }
         .metric-card .metric-value { font-size: 1.5rem; font-weight: bold; color: #38bdf8; }
 
-        /* بخش پیش‌بینی هوشمند */
-        .ai-forecast-section { background: #022c22; padding: 25px; border-radius: 12px; border-left: 4px solid #10b981; margin-top: 20px; margin-bottom: 20px; }
-        .ai-forecast-section h3 { color: #34d399; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
-        .ai-btn { background: #10b981; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-        .ai-btn:hover { background: #059669; }
+        /* پیش‌بینی هوشمند */
+        .ai-forecast-section { background: #022c22; padding: 25px; border-radius: 12px; border-left: 4px solid #10b981; margin-bottom: 20px; }
+        .ai-forecast-section h3 { color: #34d399; margin-bottom: 15px; }
+        .ai-btn { background: #10b981; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; }
         .ai-result { margin-top: 15px; padding: 15px; background: #064e3b; border-radius: 8px; border: 1px dashed #10b981; color: #d1fae5; display: none; }
 
-        .console { background: #000; color: #4ade80; padding: 20px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.6; white-space: pre-wrap; border: 1px solid #334155; min-height: 150px; }
+        /* لاگ (با توضیح تصمیم - سقراط) */
+        .console { background: #000; color: #4ade80; padding: 20px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 13px; line-height: 1.6; white-space: pre-wrap; border: 1px solid #334155; margin-bottom: 20px; }
         
-        /* بخش روانشناسی */
-        .mindset-section { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); padding: 25px; border-radius: 12px; border-left: 4px solid #a855f7; margin-top: 20px; margin-bottom: 20px; }
-        .mindset-section h3 { color: #a855f7; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
-        .mindset-section p { color: #cbd5e1; font-style: italic; font-size: 0.95rem; line-height: 1.5; }
+        /* روانشناسی */
+        .mindset-section { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); padding: 25px; border-radius: 12px; border-left: 4px solid #a855f7; margin-bottom: 20px; }
+        .mindset-section h3 { color: #a855f7; margin-bottom: 10px; }
+        .mindset-section p { color: #cbd5e1; font-style: italic; }
 
-        /* بخش شبیه‌سازی بحران */
-        .stress-test-section { background: #1c1917; padding: 25px; border-radius: 12px; border-left: 4px solid #ef4444; margin-top: 20px; margin-bottom: 20px; }
-        .stress-test-section h3 { color: #ef4444; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
-        .stress-test-controls { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; margin-bottom: 15px; }
-        .stress-test-controls label { color: #a8a29e; font-size: 0.9rem; }
-        .stress-input { padding: 8px; border-radius: 8px; border: 1px solid #44403c; background: #292524; color: #fff; width: 80px; text-align: center; }
-        .stress-btn { background: #ef4444; color: #fff; padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-        .stress-btn:hover { background: #dc2626; }
+        /* بحران و پورتفولیو */
+        .stress-test-section { background: #1c1917; padding: 25px; border-radius: 12px; border-left: 4px solid #ef4444; margin-bottom: 20px; }
+        .stress-test-section h3 { color: #ef4444; margin-bottom: 15px; }
+        .stress-input { padding: 8px; border-radius: 8px; border: 1px solid #44403c; background: #292524; color: #fff; width: 80px; }
+        .stress-btn { background: #ef4444; color: #fff; padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; }
         .stress-result { margin-top: 15px; padding: 15px; background: #292524; border-radius: 8px; border: 1px dashed #ef4444; color: #fca5a5; display: none; }
 
-        /* بخش پورتفولیو */
-        .portfolio-section { background: #0c4a6e; padding: 25px; border-radius: 12px; border-left: 4px solid #38bdf8; margin-top: 20px; margin-bottom: 20px; }
-        .portfolio-section h3 { color: #38bdf8; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
-        .portfolio-controls { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; margin-bottom: 15px; }
-        .portfolio-controls label { color: #e0f2fe; font-size: 0.9rem; }
-        .portfolio-input { padding: 8px; border-radius: 8px; border: 1px solid #0284c7; background: #082f49; color: #fff; width: 80px; text-align: center; }
-        .portfolio-btn { background: #38bdf8; color: #fff; padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
-        .portfolio-btn:hover { background: #0ea5e9; }
+        .portfolio-section { background: #0c4a6e; padding: 25px; border-radius: 12px; border-left: 4px solid #38bdf8; margin-bottom: 20px; }
+        .portfolio-section h3 { color: #38bdf8; margin-bottom: 15px; }
+        .portfolio-input { padding: 8px; border-radius: 8px; border: 1px solid #0284c7; background: #082f49; color: #fff; width: 80px; }
+        .portfolio-btn { background: #38bdf8; color: #fff; padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; }
         .portfolio-result { margin-top: 15px; padding: 15px; background: #082f49; border-radius: 8px; border: 1px dashed #38bdf8; color: #e0f2fe; display: none; }
 
-        .footer { text-align: center; padding: 15px; font-size: 12px; color: #64748b; border-top: 1px solid #334155; }
-        .badge { display: inline-block; background: #22c55e; color: #000; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-top: 10px; }
-        
         .action-buttons { text-align: center; margin-top: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
-        .btn { padding: 12px 25px; font-size: 1rem; font-weight: bold; border-radius: 50px; text-decoration: none; transition: all 0.3s ease; display: inline-block; }
+        .btn { padding: 12px 25px; font-size: 1rem; font-weight: bold; border-radius: 50px; text-decoration: none; transition: 0.3s; display: inline-block; }
         .btn-report { background: #f59e0b; color: #fff; }
-        .btn-report:hover { background: #d97706; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4); }
         .btn-back { border: 2px solid #4facfe; color: #4facfe; background: transparent; }
-        .btn-back:hover { background: #4facfe; color: #fff; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4); }
 
-        .product-hunt-badge { text-align: center; padding: 20px; margin-top: 10px; }
+        .footer { text-align: center; padding: 15px; font-size: 12px; color: #64748b; border-top: 1px solid #334155; }
+        .product-hunt-badge { text-align: center; padding: 20px; }
     </style>
 </head>
 <body>
     <div class="dashboard">
         <div class="header">
-            <h1>📈 Java Trading Backtester v12.0</h1>
-            <p>Advanced Strategies, Mindset & Guided Experience</p>
+            <h1>📈 Java Trading Backtester v13.0</h1>
+            <p>The Ultimate Edition (Inspired by 22 Global Experts)</p>
         </div>
         <div class="content">
             
-            <!-- بخش شروع سریع (بری شوارتز) -->
+            <!-- ژورنال شناور (کنفوسیوس) -->
+            <button class="journal-btn" onclick="openJournal()">📖 Trading Journal</button>
+
             <div class="start-here-banner">
-                <h2>👋 New to Trading?</h2>
-                <p>Don't worry, we'll guide you step-by-step to your first backtest.</p>
-                <button class="start-btn" onclick="startTour()">Start Here</button>
+                <h2>👋 Welcome to the Ultimate Backtester</h2>
+                <p>Click below for a guided tour of your new trading arsenal.</p>
+                <button class="start-btn" onclick="startTour()">Start Guided Tour</button>
             </div>
 
-            <!-- بخش آپلود فایل -->
             <div class="upload-section">
                 <h3>📂 Upload Your Own Data</h3>
-                <p>Select a CSV file to run a live backtest on your own historical data.</p>
                 <input type="file" id="csvFile" accept=".csv" style="display:none;" onchange="handleFileUpload(event)">
-                <button class="upload-btn" onclick="document.getElementById('csvFile').click();">Choose CSV File</button>
-                <p id="fileName" style="margin-top: 10px; color: #4ade80; font-weight: bold;"></p>
-            </div>
-
-            <!-- کارت‌های استراتژی -->
-            <div class="strategies-grid">
-                <div class="strategy-card">
-                    <h3>Moving Average Crossover</h3>
-                    <div class="stat-row"><span>Final Balance:</span> <span class="value">$1008.36</span></div>
-                    <div class="stat-row"><span>Total Profit:</span> <span class="value profit">+$8.36</span></div>
-                    <div class="stat-row"><span>Total Trades:</span> <span class="value">2</span></div>
-                </div>
-                <div class="strategy-card" style="border-left-color: #a855f7;">
-                    <h3>Simple RSI Strategy</h3>
-                    <div class="stat-row"><span>Final Balance:</span> <span class="value">$1098.15</span></div>
-                    <div class="stat-row"><span>Total Profit:</span> <span class="value profit">+$98.15</span></div>
-                    <div class="stat-row"><span>Total Trades:</span> <span class="value">2</span></div>
-                </div>
-            </div>
-
-            <!-- بخش معیارهای کلیدی -->
-            <h3 style="margin-bottom: 15px; color: #94a3b8; text-align: center;">📊 Key Professional Metrics</h3>
-            <div class="key-metrics-section">
-                <div class="metric-card" style="border-top-color: #ef4444;">
-                    <h4>Max Drawdown</h4>
-                    <div class="metric-value">-12.5%</div>
-                </div>
-                <div class="metric-card" style="border-top-color: #22c55e;">
-                    <h4>Sharpe Ratio</h4>
-                    <div class="metric-value">1.85</div>
-                </div>
-                <div class="metric-card" style="border-top-color: #f59e0b;">
-                    <h4>Win Rate</h4>
-                    <div class="metric-value">68%</div>
-                </div>
-            </div>
-
-            <!-- بخش پیش‌بینی هوشمند (جف هاوکینز) -->
-            <div class="ai-forecast-section">
-                <h3>🧠 AI Price Forecast (Neural Simulation)</h3>
-                <p style="color: #a7f3d0; margin-bottom: 15px; font-size: 0.9rem;">Use our simulated neural network to predict the next likely price movement.</p>
-                <button class="ai-btn" onclick="runAIForecast()">Run AI Prediction</button>
-                <div id="aiResult" class="ai-result"></div>
-            </div>
-
-            <h3 style="margin-bottom: 10px; color: #94a3b8;">🖥️ Execution Log (RSI Strategy)</h3>
-            <div class="console">
-🚀 Starting Backtest with Strategy: Simple RSI (Oversold/Overbought)
-📰 News: "Market is looking bullish today!"
-🧠 Sentiment Score: 1.00
-✅ Loaded 8 candles.
------------------------------------------
-🟢 BUY | Price: 28900.0
-🔴 SELL | Price: 31800.0 | Balance: 1098.15
------------------------------------------
-📊 Total Trades: 2
-💰 Final Balance: 1098.15 USD
-📈 Total Profit/Loss: 98.15 USD
-=========================================
-            </div>
-            
-            <div style="text-align: center; margin-top: 20px;">
-                <span class="badge">✅ Status: Passed</span>
-            </div>
-
-            <!-- بخش پورتفولیو -->
-            <div class="portfolio-section">
-                <h3>⚖️ Portfolio Allocation (Ray Dalio)</h3>
-                <p style="color: #bae6fd; margin-bottom: 15px; font-size: 0.9rem;">Diversify your capital between strategies to reduce risk.</p>
-                <div class="portfolio-controls">
-                    <label>MA Allocation (%)</label>
-                    <input type="number" id="maAllocation" class="portfolio-input" value="50" min="0" max="100">
-                    <button class="portfolio-btn" onclick="calculatePortfolio()">Calculate Portfolio</button>
-                </div>
-                <div id="portfolioResult" class="portfolio-result"></div>
-            </div>
-
-            <!-- بخش شبیه‌سازی بحران -->
-            <div class="stress-test-section">
-                <h3>⚠️ Stress Testing (Black Swan Events)</h3>
-                <p style="color: #a8a29e; margin-bottom: 15px; font-size: 0.9rem;">Simulate extreme market conditions to see how your strategy holds up against unexpected crashes.</p>
-                <div class="stress-test-controls">
-                    <label>Market Drop (%)</label>
-                    <input type="number" id="dropPercentage" class="stress-input" value="30" min="1" max="99">
-                    <button class="stress-btn" onclick="runStressTest()">Run Simulation</button>
-                </div>
-                <div id="stressResult" class="stress-result"></div>
-            </div>
-
-            <!-- بخش روانشناسی -->
-            <div class="mindset-section">
-                <h3>🧠 Mindset & Discipline (Margie Douglas)</h3>
-                <p>"The market is a reflection of your beliefs. Trust your system, accept the risk, and never let a single loss dictate your next move. Consistency is the key to long-term success."</p>
-            </div>
-            
-            <div class="action-buttons">
-                <a href="https://zeitounli.github.io/Java-Trading-Backtester/report.html" class="btn btn-report">📄 View Detailed Report</a>
-                <a href="https://zeitounli.github.io/Java-Trading-Backtester/landing.html" class="btn btn-back">← Back to Landing Page</a>
-            </div>
-        </div>
-        
-        <div class="product-hunt-badge">
-            <a href="https://www.producthunt.com/products/java-trading-backtester?embed=true&amp;utm_source=badge-featured&amp;utm_medium=badge&amp;utm_campaign=badge-java-trading-backtester" target="_blank" rel="noopener noreferrer">
-                <img alt="Java Trading Backtester - Automated trading strategies with realistic backtesting. | Product Hunt" width="250" height="54" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1347878&amp;theme=dark&amp;t=1796660653103" style="border-radius: 10px;">
-            </a>
-        </div>
-        
-        <div class="footer">
-            Built with Java & GitHub Actions | © 2026 Zeitounli
-        </div>
-    </div>
-
-    <script>
-        function startTour() {
-            alert("🎓 Guided Tour:\n\n1. Upload your CSV data.\n2. Run a basic Backtest.\n3. Check the Key Metrics.\n4. Try the AI Forecast.\n5. Run a Stress Test to manage risk.\n\nYou're ready to go! 🚀");
-        }
-
-        function handleFileUpload(event) {
-            const file = event.target.files[0];
-            if (file) {
-                document.getElementById('fileName').innerText = "✅ Loaded: " + file.name + " (Simulation)";
-            }
-        }
-
-        function runAIForecast() {
-            const resultDiv = document.getElementById('aiResult');
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = "🔄 Loading neural simulation...";
-            
-            setTimeout(() => {
-                const lastPrice = 31200.0;
-                const predictedPrice = 31650.0;
-                const trend = predictedPrice - lastPrice;
-                const confidence = 85.5;
-
-                resultDiv.innerHTML = `
-                    <strong>🤖 AI Prediction Results:</strong><br><br>
-                    Last Known Price: <strong>$${lastPrice.toFixed(2)}</strong><br>
-                    AI Predicted Price: <strong style="color: #22c55e;">$${predictedPrice.toFixed(2)}</strong><br>
-                    Expected Trend: <strong style="color: #22c55e;">BULLISH 🟢</strong><br>
-                    Confidence Score: <strong>${confidence}%</strong>
-                `;
-            }, 1000);
-        }
-
-        function runStressTest() {
-            const dropPct = document.getElementById('dropPercentage').value;
-            const resultDiv = document.getElementById('stressResult');
-            const currentBalance = 1098.15;
-            const simulatedLoss = currentBalance * (dropPct / 100);
-            const finalBalance = currentBalance - simulatedLoss;
-
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `
-                <strong>📉 Simulation Results:</strong><br><br>
-                If the market drops by <strong>${dropPct}%</strong> without a stop-loss trigger:<br>
-                Your portfolio would lose <strong style="color: #ef4444;">$${simulatedLoss.toFixed(2)}</strong>.<br>
-                New Balance: <strong>$${finalBalance.toFixed(2)}</strong>
-            `;
-        }
-
-        function calculatePortfolio() {
-            const maPct = parseFloat(document.getElementById('maAllocation').value);
-            const rsiPct = 100 - maPct;
-            if (isNaN(maPct) || maPct < 0 || maPct > 100) {
-                alert("Please enter a valid percentage between 0 and 100.");
-                return;
-            }
-            const resultDiv = document.getElementById('portfolioResult');
-            const maReturn = 8.36;
-            const rsiReturn = 98.15;
-            const totalCapital = 1000.0;
-            const maProfit = (totalCapital * (maPct / 100)) * (maReturn / totalCapital);
-            const rsiProfit = (totalCapital * (rsiPct / 100)) * (rsiReturn / totalCapital);
-            const totalProfit = maProfit + rsiProfit;
-            const finalBalance = totalCapital + totalProfit;
-
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `
-                <strong>⚖️ Portfolio Results:</strong><br><br>
-                <strong>${maPct}% Moving Average</strong> -> Profit: $${maProfit.toFixed(2)}<br>
-                <strong>${rsiPct}% Simple RSI</strong> -> Profit: $${rsiProfit.toFixed(2)}<br>
-                <hr style="border-color: #0ea5e9; margin: 10px 0;">
-                Total Portfolio Profit: <strong style="color: #22c55e;">$${totalProfit.toFixed(2)}</strong><br>
-                Final Balance: <strong>$${finalBalance.toFixed(2)}</strong>
-            `;
-        }
-    </script>
-</body>
-</html>
+                <button
