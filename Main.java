@@ -124,22 +124,24 @@ public class Main {
         boolean running = true;
 
         System.out.println("=========================================");
-        System.out.println("🌟 Java Trading Backtester v6.0 🌟");
-        System.out.println("🌟 Now with HTML Report Generation! 🌟");
+        System.out.println("🌟 Java Trading Backtester v8.0 🌟");
+        System.out.println("🌟 Now with Stress Testing! 🌟");
         System.out.println("=========================================");
 
         while (running) {
             System.out.println("\nPlease select an option:");
             System.out.println("1. Run Backtest (Moving Average)");
             System.out.println("2. Run Backtest (Simple RSI)");
-            System.out.println("3. Exit");
-            System.out.print("Enter your choice (1, 2, or 3): ");
+            System.out.println("3. Run Stress Test (Black Swan Simulation)");
+            System.out.println("4. Exit");
+            System.out.print("Enter your choice (1, 2, 3, or 4): ");
 
             String choice = scanner.nextLine();
 
             if (choice.equals("1")) runBacktest(new MovingAverageStrategy(), "Bitcoin is showing a massive bullish surge today!");
             else if (choice.equals("2")) runBacktest(new SimpleRSIStrategy(), "Market is looking bullish today!");
-            else if (choice.equals("3")) { System.out.println("Exiting... Goodbye! 👋"); running = false; }
+            else if (choice.equals("3")) runStressTest(scanner);
+            else if (choice.equals("4")) { System.out.println("Exiting... Goodbye! 👋"); running = false; }
             else System.out.println("❌ Invalid choice.");
         }
         scanner.close();
@@ -218,8 +220,41 @@ public class Main {
         System.out.println("📈 Total Profit/Loss: " + String.format("%.2f", totalProfit) + " USD");
         System.out.println("=========================================");
 
-        // ساخت گزارش HTML
         generateHtmlReport(strategy.getName(), balance, totalProfit, totalTrades);
+    }
+
+    // ==========================================
+    // تابع جدید: شبیه‌سازی بحران (نظر ناسیم طالب)
+    // ==========================================
+    private static void runStressTest(Scanner scanner) {
+        System.out.println("\n⚠️ STRESS TESTING (Black Swan Simulation) ⚠️");
+        System.out.println("This will simulate a sudden market crash to test your portfolio's resilience.");
+        System.out.print("Enter the percentage drop in the market (e.g., 30 for 30%): ");
+        
+        try {
+            double dropPercentage = Double.parseDouble(scanner.nextLine());
+            if (dropPercentage <= 0 || dropPercentage >= 100) {
+                System.out.println("❌ Invalid percentage. Please enter a number between 1 and 99.");
+                return;
+            }
+
+            // فرض می‌کنیم موجودی فعلی سرمایه اولیه است
+            double currentBalance = INITIAL_CAPITAL; 
+            double lossAmount = currentBalance * (dropPercentage / 100);
+            double finalBalance = currentBalance - lossAmount;
+
+            System.out.println("\n--- SIMULATION RESULTS ---");
+            System.out.println("Market Drop: " + dropPercentage + "%");
+            System.out.println("Initial Balance: $" + String.format("%.2f", currentBalance));
+            System.out.println("Estimated Loss: $" + String.format("%.2f", lossAmount));
+            System.out.println("New Balance: $" + String.format("%.2f", finalBalance));
+            System.out.println("--------------------------");
+            System.out.println("🧠 Margin Call Risk: " + (finalBalance < currentBalance * 0.5 ? "HIGH (Over 50% loss)" : "MODERATE"));
+            System.out.println("=========================================");
+            
+        } catch (NumberFormatException e) {
+            System.out.println("❌ Invalid input. Please enter a valid number.");
+        }
     }
 
     private static void generateHtmlReport(String strategyName, double finalBalance, double totalProfit, int totalTrades) {
@@ -259,4 +294,4 @@ public class Main {
         } catch (IOException e) { System.err.println("Error: " + e.getMessage()); }
         return candles;
     }
-                    }
+    }
