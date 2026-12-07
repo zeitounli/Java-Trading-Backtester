@@ -29,6 +29,8 @@ A from-scratch Java backtesting engine for a Moving Average Crossover strategy, 
   *چند استراتژی (نسخه ۵.۰): انتخاب بین استراتژی تقاطع میانگین‌ها و RSI ساده.*
   - **HTML Report Generation (v6.0):** Automatically generates a `report.html` file with a visual summary of the backtest results.
   *تولید گزارش HTML (نسخه ۶.۰): به طور خودکار یک فایل `report.html` با خلاصه تصویری از نتایج بک‌تست تولید می‌کند.*
+- **HTML Report Generation (v6.0):** Automatically generates a `report.html` file with a visual summary of the backtest results.
+  *تولید گزارش HTML (نسخه ۶.۰): به طور خودکار یک فایل `report.html` با خلاصه تصویری از نتایج بک‌تست تولید می‌کند.*
 
 ## 🛠️ How to Run (نحوه اجرا)
 
