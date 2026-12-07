@@ -5,6 +5,8 @@ A from-scratch Java backtesting engine for a Moving Average Crossover strategy, 
 
 > 🧠 **New to the project?** [Click here to see how it works step-by-step!](HOW_IT_WORKS.md)
 > *تازه وارد هستید؟ [اینجا کلیک کنید تا قدم‌به‌قدم نحوه کار را ببینید!](HOW_IT_WORKS.md)*
+> > 🌐 **Want to see it in action?** Check out the [Live Dashboard](https://zeitounli.github.io/Java-Trading-Backtester/)!
+> *می‌خواهید آن را در عمل ببینید؟ [داشبورد زنده](https://zeitounli.github.io/Java-Trading-Backtester/) را ببینید!*
 
 ## 🚀 Features (ویژگی‌ها)
 - **CSV Data Loader:** Reads historical price data from a `btc_data.csv` file.
