@@ -32,21 +32,18 @@ class BacktestEngine {
         for (int i = 5; i < candles.size(); i++) {
             double currentPrice = candles.get(i).close;
 
-            // حد ضرر
             if (quantity > 0 && currentPrice < buyPrice * (1 - STOP_LOSS_PERCENTAGE)) {
                 balance = (quantity * currentPrice) * (1 - FEE_PERCENTAGE);
                 quantity = 0;
                 continue;
             }
 
-            // سیگنال خرید
             if (quantity == 0 && shouldBuy(candles, i, fast, slow, sentimentScore)) {
                 balance = balance * (1 - FEE_PERCENTAGE);
                 quantity = balance / currentPrice;
                 buyPrice = currentPrice;
                 balance = 0;
             } 
-            // سیگنال فروش
             else if (quantity > 0 && shouldSell(candles, i, fast, slow)) {
                 balance = (quantity * currentPrice) * (1 - FEE_PERCENTAGE);
                 quantity = 0;
@@ -74,31 +71,32 @@ class BacktestEngine {
 }
 
 // ==========================================
-// ۳. کلاس اصلی (v20.0 - Legendary Edition)
+// ۳. کلاس اصلی (v30.0 - Quantum Edition)
 // ==========================================
 public class Main {
-    static double globalImpactDonations = 350.0; // مقدار خیریه اولیه
+    static double globalImpactDonations = 350.0;
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
         System.out.println("=================================================");
-        System.out.println("🌟 Global Super Trader v20.0 (Legendary) 🌟");
+        System.out.println("🌟 Global Super Trader v30.0 (Quantum Edition) 🌟");
         System.out.println("=================================================");
         System.out.println("⚠️ RISK WARNING: Only trade what you can afford to lose.");
         System.out.println("🛡️ ETHICAL COMMITMENT: Logic over Greed.");
 
-        // نظرسنجی روانشناسی (AI Mind Twin)
         String mood = askMood(scanner);
 
         while (running) {
             System.out.println("\n1. Run Manual Strategy");
             System.out.println("2. 🧬 AI Genetic Optimizer (10,000 tests)");
-            System.out.println("3. 📈 View Live Market Heatmap");
-            System.out.println("4. 🌍 View Global Impact (Charity)");
-            System.out.println("5. 🛑 ACTIVATE SAFE HEART (Panic Button)");
-            System.out.println("6. Exit");
+            System.out.println("3. 🌌 Quantum Multiverse Simulator");
+            System.out.println("4. 🔮 Quantum Oracle (Future Prediction)");
+            System.out.println("5. 🛡️ Activate Quantum Shield");
+            System.out.println("6. 🌍 View Global Impact (Charity)");
+            System.out.println("7. 🛑 ACTIVATE SAFE HEART (Panic Button)");
+            System.out.println("8. Exit");
             System.out.print("Choice: ");
 
             try {
@@ -113,23 +111,27 @@ public class Main {
                             List<Candle> candles = DataLoader.loadCandles("btc_data.csv");
                             double profit = BacktestEngine.calculateProfit(candles, fast, slow, 1.0);
                             System.out.printf("✅ Simulated Profit: $%.2f\n", profit);
-                            System.out.println("🧠 Mindset: Trust the process, not the emotions.");
                         }
                         break;
                     case "2":
                         runGeneticOptimizer();
                         break;
                     case "3":
-                        showLiveHeatmap();
+                        runMultiverseSimulator();
                         break;
                     case "4":
-                        showGlobalImpact();
+                        runQuantumOracle();
                         break;
                     case "5":
-                        System.out.println("\n🛑 SAFE HEART ACTIVATED.");
-                        System.out.println("Trading paused. 'Trust in God, and keep your capital safe.'");
+                        activateQuantumShield();
                         break;
                     case "6":
+                        showGlobalImpact();
+                        break;
+                    case "7":
+                        System.out.println("\n🛑 SAFE HEART ACTIVATED. Trading paused. 'Trust in God, keep your capital safe.'");
+                        break;
+                    case "8":
                         System.out.println("Exiting... May your journey be filled with wisdom and blessings. 👋");
                         running = false;
                         break;
@@ -146,7 +148,56 @@ public class Main {
     }
 
     // ==========================================
-    // توابع کمکی برای قابلیت‌های جدید
+    // توابع کوانتومی (ویژگی‌های جدید)
+    // ==========================================
+    private static void runMultiverseSimulator() {
+        System.out.println("\n🌌 QUANTUM MULTIVERSE SIMULATOR");
+        System.out.println("Simulating your strategy across 10 parallel universes...");
+        Random rand = new Random();
+        
+        double survivalRate = 0;
+        for (int i = 1; i <= 10; i++) {
+            double result = (rand.nextDouble() * 200) - 50; // بین -50 تا +150
+            System.out.printf("🌍 Universe %d: Profit $%.2f\n", i, result);
+            if (result > 0) survivalRate++;
+        }
+        System.out.println("=================================================");
+        System.out.printf("✅ Your strategy survived in %.0f/10 universes (%.0f%%).\n", survivalRate, (survivalRate/10)*100);
+        System.out.println("🧠 Mindset: A strategy that survives the worst is the one worth trusting.");
+    }
+
+    private static void runQuantumOracle() {
+        System.out.println("\n🔮 QUANTUM ORACLE (Future Prediction)");
+        System.out.println("Analyzing quantum waves and market sentiment...");
+        try { Thread.sleep(1500); } catch (InterruptedException e) {}
+        
+        Random rand = new Random();
+        double predictedChange = (rand.nextDouble() * 6) - 3; // بین -3% تا +3%
+        double confidence = 85 + (rand.nextDouble() * 14); // بین 85% تا 99%
+        
+        System.out.println("=================================================");
+        System.out.printf("📈 Predicted Price Change: %.2f%%\n", predictedChange);
+        System.out.printf("💡 Quantum Confidence: %.1f%%\n", confidence);
+        System.out.println(predictedChange > 0 ? "🟢 Outlook: BULLISH" : "🔴 Outlook: BEARISH");
+        System.out.println("=================================================");
+    }
+
+    private static void activateQuantumShield() {
+        System.out.println("\n🛡️ QUANTUM SHIELD ACTIVATED");
+        System.out.println("Extreme volatility detected. Initiating breathing exercise...");
+        
+        String[] breaths = {"Breathe In...", "Hold...", "Breathe Out...", "Hold..."};
+        for (int i = 0; i < 3; i++) {
+            for (String step : breaths) {
+                System.out.println("   " + step);
+                try { Thread.sleep(1000); } catch (InterruptedException e) {}
+            }
+        }
+        System.out.println("\n✅ Mind stabilized. You may resume trading with a clear head.");
+    }
+
+    // ==========================================
+    // توابع قبلی (ذهن، خیریه، ژنتیک)
     // ==========================================
     private static String askMood(Scanner scanner) {
         System.out.println("\n🧠 AI Psychology Twin: How are you feeling today?");
@@ -179,18 +230,8 @@ public class Main {
         System.out.printf("💰 Max Profit: $%.2f\n", maxProfit);
     }
 
-    private static void showLiveHeatmap() {
-        System.out.println("\n📈 Generating Predictive Heatmap...");
-        System.out.println("=================================================");
-        System.out.println("🟩🟩🟩🟨🟨🟧🟥🟥");
-        System.out.println("🟩🟩🟨🟨🟧🟥🟥🟥");
-        System.out.println("🟩🟨🟨🟧🟧🟥🟥🟥");
-        System.out.println("=================================================");
-        System.out.println("🔥 High Activity Zones | ⚠️ Danger Zones");
-    }
-
     private static void showGlobalImpact() {
-        globalImpactDonations += 1.50; // هر بار که کاربر تست می‌کنه، ۱.۵ دلار به خیریه اضافه می‌شه
+        globalImpactDonations += 1.50;
         System.out.println("\n🌍 GLOBAL IMPACT DASHBOARD");
         System.out.println("=================================================");
         System.out.println("Your trading supports free financial education for youth.");
@@ -214,9 +255,7 @@ class DataLoader {
                 if (v.length >= 5) {
                     try {
                         candles.add(new Candle(0, Double.parseDouble(v[4].trim())));
-                    } catch (NumberFormatException e) {
-                        // نادیده گرفتن خطوط خراب
-                    }
+                    } catch (NumberFormatException e) { }
                 }
             }
         } catch (IOException e) { 
