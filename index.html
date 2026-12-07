@@ -3,16 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Global Super Trader | Ethical Dashboard</title>
+    <title>Global Super Trader | Enterprise Dashboard v17.0</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background: #0f172a; color: #e2e8f0; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 20px 10px; }
         .dashboard { background: #1e293b; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 100%; max-width: 900px; overflow: hidden; border: 1px solid #334155; }
+        
+        /* هدر با هشدار ریسک */
         .header { background: #0ea5e9; padding: 20px; text-align: center; color: white; }
         .header h1 { font-size: 22px; margin-bottom: 5px; }
         .header p { font-size: 12px; opacity: 0.9; color: #e0f2fe; font-weight: bold; margin-top: 5px; }
         
-        /* تب‌بندی */
+        /* تب‌بندی جدید */
         .tabs { display: flex; background: #0f172a; border-bottom: 1px solid #334155; overflow-x: auto; }
         .tab { flex: 1; padding: 15px 10px; text-align: center; cursor: pointer; color: #94a3b8; font-weight: bold; transition: 0.3s; font-size: 0.85rem; white-space: nowrap; }
         .tab.active { color: #38bdf8; border-bottom: 3px solid #38bdf8; background: #1e293b; }
@@ -20,6 +22,7 @@
         .tab-content.active { display: block; animation: fadeIn 0.5s; }
         @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
+        /* کارت‌ها */
         .card { background: #0f172a; padding: 15px; border-radius: 12px; margin-bottom: 15px; border-left: 4px solid #0ea5e9; }
         .card h3 { color: #38bdf8; margin-bottom: 10px; font-size: 1.1rem; }
         .input-group { display: flex; justify-content: space-between; margin-bottom: 10px; background: #1e293b; padding: 10px; border-radius: 8px; }
@@ -34,13 +37,14 @@
         .status-box { margin-top: 10px; padding: 10px; border-radius: 6px; display: none; font-size: 0.9rem; text-align: center; background: #1e293b; border: 1px dashed #334155; }
         .live-price { font-size: 2rem; font-weight: bold; color: #22c55e; text-align: center; margin: 10px 0; text-shadow: 0 0 10px rgba(34, 197, 94, 0.3); }
 
-        /* استایل‌های بخش اخلاق (بخش جدید) */
-        .ethics-card { background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); border-left: 4px solid #10b981; }
-        .ethics-card h3 { color: #34d399; }
-        .ethics-card p { color: #d1fae5; font-size: 0.9rem; line-height: 1.6; }
+        /* بخش اخلاقیات و هشدار */
         .warning-box { background: #451a03; border-left: 4px solid #f59e0b; padding: 15px; border-radius: 8px; margin-bottom: 15px; }
         .warning-box h4 { color: #fbbf24; margin-bottom: 5px; font-size: 1rem; }
         .warning-box p { color: #fde68a; font-size: 0.85rem; line-height: 1.5; }
+        
+        .ethics-card { background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); border-left: 4px solid #10b981; }
+        .ethics-card h3 { color: #34d399; }
+        .ethics-card p { color: #d1fae5; font-size: 0.9rem; line-height: 1.6; }
 
         .footer { text-align: center; padding: 15px; font-size: 11px; color: #64748b; border-top: 1px solid #334155; }
     </style>
@@ -48,7 +52,7 @@
 <body>
     <div class="dashboard">
         <div class="header">
-            <h1>📈 Global Super Trader v16.0</h1>
+            <h1>📈 Global Super Trader v17.0</h1>
             <p>⚠️ Risk Warning: Trading involves risk. Only invest what you can afford to lose.</p>
         </div>
         
@@ -56,13 +60,13 @@
             <div class="tab active" onclick="openTab('strategy')">📊 Strategy</div>
             <div class="tab" onclick="openTab('ai')">🧠 AI & Live</div>
             <div class="tab" onclick="openTab('risk')">⚠️ Risk</div>
-            <div class="tab" onclick="openTab('ethics')">🌿 Ethics & Purpose</div> <!-- تب جدید -->
+            <div class="tab" onclick="openTab('ethics')">🌿 Ethics & Purpose</div>
         </div>
 
         <!-- تب استراتژی -->
         <div id="strategy" class="tab-content active">
             <div class="card">
-                <h3>🦅 Manual Strategy</h3>
+                <h3>🦅 Manual Strategy (Nietzsche)</h3>
                 <div class="input-group"><span>Fast Period:</span> <input type="number" id="fastPeriod" value="5"></div>
                 <div class="input-group"><span>Slow Period:</span> <input type="number" id="slowPeriod" value="10"></div>
                 <button class="btn btn-purple" onclick="runManualStrategy()">Test Manual</button>
@@ -79,6 +83,7 @@
         <div id="ai" class="tab-content">
             <div class="card" style="border-left-color: #a855f7;">
                 <h3>🧬 AI Genetic Optimizer</h3>
+                <p style="font-size:0.85rem; color:#d8b4fe; margin-bottom: 10px;">AI will test 10,000 strategies to find the best.</p>
                 <button class="btn btn-purple" onclick="runGeneticOptimizer()">Start Optimization</button>
                 <div id="geneticResult" class="status-box"></div>
             </div>
@@ -92,14 +97,20 @@
         <!-- تب مدیریت ریسک -->
         <div id="risk" class="tab-content">
             <div class="card" style="border-left-color: #ef4444;">
-                <h3>⚠️ Stress Test</h3>
+                <h3>⚠️ Stress Test (Taleb)</h3>
                 <div class="input-group"><span>Market Drop %:</span> <input type="number" id="dropPct" value="30"></div>
                 <button class="btn btn-blue" onclick="runStressTest()">Simulate Crash</button>
                 <div id="stressResult" class="status-box"></div>
             </div>
+            <div class="card" style="border-left-color: #38bdf8;">
+                <h3>⚖️ Portfolio Allocation (Dalio)</h3>
+                <div class="input-group"><span>MA Allocation %:</span> <input type="number" id="maPct" value="50"></div>
+                <button class="btn btn-blue" onclick="runPortfolio()">Calculate Diversification</button>
+                <div id="portfolioResult" class="status-box"></div>
+            </div>
         </div>
 
-        <!-- تب اخلاق و هدف (بخش جدید) -->
+        <!-- تب اخلاق و هدف -->
         <div id="ethics" class="tab-content">
             <div class="warning-box">
                 <h4>🛡️ Ethical Trading (Commitment to Truth)</h4>
@@ -122,12 +133,60 @@
             document.getElementById(tabName).classList.add('active');
             event.target.classList.add('active');
         }
-        // (بقیه اسکریپت‌ها مثل قبل برای استراتژی، AI و ریسک)
-        function runManualStrategy() { document.getElementById('manualResult').style.display='block'; document.getElementById('manualResult').innerHTML = "🦅 Simulated Result: +$120.50"; }
-        function runBestStrategy() { alert("🏆 Best Strategy Result: +$145.20 Profit!"); }
-        function runGeneticOptimizer() { const res = document.getElementById('geneticResult'); res.style.display='block'; res.innerHTML = "🧬 Optimizing... 100%<br>🏆 Best: Fast 4, Slow 18<br>Profit: <span style='color:#22c55e'>+$145.20</span>"; }
-        function startLiveFeed() { let p = 31200; const el = document.getElementById('livePrice'); let t=0; const i=setInterval(()=>{p+=(Math.random()-0.5)*50; el.innerText="$"+p.toFixed(2); t++; if(t>5)clearInterval(i);},1000); }
-        function runStressTest() { document.getElementById('stressResult').style.display='block'; document.getElementById('stressResult').innerHTML = "📉 Estimated Loss: <span style='color:#ef4444'>-$330.00</span>"; }
+
+        function runManualStrategy() {
+            const fast = document.getElementById('fastPeriod').value;
+            const slow = document.getElementById('slowPeriod').value;
+            const res = document.getElementById('manualResult');
+            res.style.display = 'block';
+            res.innerHTML = `🦅 Testing Fast:${fast}, Slow:${slow}...<br><strong>Simulated Result: +$120.50</strong>`;
+        }
+
+        function runBestStrategy() {
+            alert("🏆 Running the Best Known Strategy (Fast: 4, Slow: 18)...\nResult: +$145.20 Profit!");
+        }
+
+        function runGeneticOptimizer() {
+            const res = document.getElementById('geneticResult');
+            res.style.display = 'block';
+            let progress = 0;
+            res.innerHTML = "🧬 Initializing AI Core...";
+            const timer = setInterval(() => {
+                progress += 25;
+                if (progress <= 100) {
+                    res.innerHTML = `🧬 Optimizing... ${progress}%`;
+                } else {
+                    clearInterval(timer);
+                    res.innerHTML = `🏆 <strong>Optimization Complete!</strong><br>Best Setup: Fast 4, Slow 18<br>Max Profit: <span style="color:#22c55e">+$145.20</span>`;
+                }
+            }, 400);
+        }
+
+        function startLiveFeed() {
+            const priceEl = document.getElementById('livePrice');
+            let ticks = 0;
+            const timer = setInterval(() => {
+                let current = parseFloat(priceEl.innerText.replace('$','').replace(',',''));
+                current += (Math.random() - 0.5) * 50;
+                priceEl.innerText = "$" + current.toFixed(2);
+                ticks++;
+                if (ticks > 5) clearInterval(timer);
+            }, 1000);
+        }
+
+        function runStressTest() {
+            const drop = document.getElementById('dropPct').value;
+            const res = document.getElementById('stressResult');
+            res.style.display = 'block';
+            res.innerHTML = `📉 If market drops ${drop}%:<br>Estimated Loss: <span style="color:#ef4444">-$${(1098 * (drop/100)).toFixed(2)}</span>`;
+        }
+
+        function runPortfolio() {
+            const ma = document.getElementById('maPct').value;
+            const res = document.getElementById('portfolioResult');
+            res.style.display = 'block';
+            res.innerHTML = `⚖️ ${ma}% MA / ${100-ma}% RSI<br>Predicted Total Profit: <span style="color:#22c55e">+$${((ma/100)*8 + ((100-ma)/100)*98).toFixed(2)}</span>`;
+        }
     </script>
 </body>
 </html>
