@@ -18,16 +18,16 @@
         .stat-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
         .stat-row .value { font-weight: bold; color: #e2e8f0; }
         .profit { color: #22c55e; }
-        .console { background: #000; color: #4ade80; padding: 20px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.6; white-space: pre-wrap; border: 1px solid #334155; min-height: 200px; }
+        .btn { display: block; width: 100%; padding: 12px; background: #0ea5e9; color: white; border: none; border-radius: 8px; font-size: 16px; font-weight: bold; cursor: pointer; text-align: center; margin-top: 15px; text-decoration: none; }
+        .btn:hover { background: #0284c7; }
         .footer { text-align: center; padding: 15px; font-size: 12px; color: #64748b; border-top: 1px solid #334155; }
-        .badge { display: inline-block; background: #22c55e; color: #000; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-top: 10px; }
     </style>
 </head>
 <body>
     <div class="dashboard">
         <div class="header">
-            <h1>📈 Java Trading Backtester v5.0</h1>
-            <p>Multiple Strategies Comparison Dashboard</p>
+            <h1>📈 Java Trading Backtester v6.0</h1>
+            <p>Multi-Strategy Engine & Report Generation</p>
         </div>
         <div class="content">
             <div class="strategies-grid">
@@ -47,25 +47,7 @@
                 </div>
             </div>
 
-            <h3 style="margin-bottom: 10px; color: #94a3b8;">🖥️ Execution Log (RSI Strategy)</h3>
-            <div class="console">
-🚀 Starting Backtest with Strategy: Simple RSI (Oversold/Overbought)
-📰 News: "Market is looking bullish today!"
-🧠 Sentiment Score: 1.00
-✅ Loaded 8 candles.
------------------------------------------
-🟢 BUY | Price: 28900.0
-🔴 SELL | Price: 31800.0 | Balance: 1098.15
------------------------------------------
-📊 Total Trades: 2
-💰 Final Balance: 1098.15 USD
-📈 Total Profit/Loss: 98.15 USD
-=========================================
-            </div>
-            
-            <div style="text-align: center; margin-top: 20px;">
-                <span class="badge">✅ Status: Passed</span>
-            </div>
+            <a href="https://github.com/zeitounli/Java-Trading-Backtester/blob/main/report.html" target="_blank" class="btn">📄 View Full HTML Report</a>
         </div>
         <div class="footer">
             Built with Java & GitHub Actions | © 2026 Zeitounli
