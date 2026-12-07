@@ -27,6 +27,8 @@ A from-scratch Java backtesting engine for a Moving Average Crossover strategy, 
   *ثبت لاگ معاملات (نسخه ۴.۵): به طور خودکار هر تصمیم خرید، فروش و حد ضرر را در یک فایل `trade_log.txt` برای تحلیل‌های بعدی ذخیره می‌کند.*
 - **Multiple Strategies (v5.0):** Choose between Moving Average Crossover and Simple RSI strategies.
   *چند استراتژی (نسخه ۵.۰): انتخاب بین استراتژی تقاطع میانگین‌ها و RSI ساده.*
+  - **HTML Report Generation (v6.0):** Automatically generates a `report.html` file with a visual summary of the backtest results.
+  *تولید گزارش HTML (نسخه ۶.۰): به طور خودکار یک فایل `report.html` با خلاصه تصویری از نتایج بک‌تست تولید می‌کند.*
 
 ## 🛠️ How to Run (نحوه اجرا)
 
