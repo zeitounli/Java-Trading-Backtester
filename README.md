@@ -63,6 +63,11 @@ View the live comparison of different trading strategies on our web dashboard:
 
 🔗 [View Live Dashboard](https://zeitounli.github.io/Java-Trading-Backtester/)
 
+## 🤝 Support & Contact (حمایت و ارتباط)
+
+Want to get in touch or support the project? Check out our [Support Page](SUPPORT.md).
+*می‌خواهید با ما در ارتباط باشید یا از پروژه حمایت کنید؟ [صفحه حمایت](SUPPORT.md) ما را ببینید.*
+
 
 ## 📄 License (لایسنس)
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
