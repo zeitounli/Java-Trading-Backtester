@@ -59,14 +59,18 @@ interface TradingStrategy {
     String getName();
     boolean shouldBuy(List<Candle> candles, int index, double sentimentScore);
     boolean shouldSell(List<Candle> candles, int index);
+    String getReason(); // برای سقراط (توضیح تصمیم)
 }
 
 // ==========================================
 // استراتژی ۱: تقاطع میانگین‌ها (MA Crossover)
 // ==========================================
 class MovingAverageStrategy implements TradingStrategy {
+    private String lastReason = "";
     @Override
     public String getName() { return "Moving Average Crossover"; }
+    @Override
+    public String getReason() { return lastReason; }
 
     @Override
     public boolean shouldBuy(List<Candle> candles, int index, double sentimentScore) {
@@ -74,7 +78,9 @@ class MovingAverageStrategy implements TradingStrategy {
         double sumFast = 0, sumSlow = 0;
         for (int j = index - 3; j < index; j++) sumFast += candles.get(j).getClose();
         for (int j = index - 5; j < index; j++) sumSlow += candles.get(j).getClose();
-        return (sumFast / 3.0) > (sumSlow / 5.0) && sentimentScore > 0;
+        boolean signal = (sumFast / 3.0) > (sumSlow / 5.0) && sentimentScore > 0;
+        if (signal) lastReason = "Fast MA (3) crossed above Slow MA (5) with positive sentiment.";
+        return signal;
     }
 
     @Override
@@ -83,7 +89,9 @@ class MovingAverageStrategy implements TradingStrategy {
         double sumFast = 0, sumSlow = 0;
         for (int j = index - 3; j < index; j++) sumFast += candles.get(j).getClose();
         for (int j = index - 5; j < index; j++) sumSlow += candles.get(j).getClose();
-        return (sumFast / 3.0) < (sumSlow / 5.0);
+        boolean signal = (sumFast / 3.0) < (sumSlow / 5.0);
+        if (signal) lastReason = "Fast MA (3) crossed below Slow MA (5).";
+        return signal;
     }
 }
 
@@ -91,15 +99,20 @@ class MovingAverageStrategy implements TradingStrategy {
 // استراتژی ۲: RSI ساده (Simple RSI)
 // ==========================================
 class SimpleRSIStrategy implements TradingStrategy {
+    private String lastReason = "";
     @Override
     public String getName() { return "Simple RSI (Oversold/Overbought)"; }
+    @Override
+    public String getReason() { return lastReason; }
 
     @Override
     public boolean shouldBuy(List<Candle> candles, int index, double sentimentScore) {
         if (index < 5) return false;
         double currentPrice = candles.get(index).getClose();
         double oldPrice = candles.get(index - 3).getClose();
-        return currentPrice < oldPrice && sentimentScore > 0;
+        boolean signal = currentPrice < oldPrice && sentimentScore > 0;
+        if (signal) lastReason = "Price is lower than 3 candles ago and sentiment is positive (Oversold).";
+        return signal;
     }
 
     @Override
@@ -107,7 +120,50 @@ class SimpleRSIStrategy implements TradingStrategy {
         if (index < 5) return false;
         double currentPrice = candles.get(index).getClose();
         double oldPrice = candles.get(index - 3).getClose();
-        return currentPrice > oldPrice;
+        boolean signal = currentPrice > oldPrice;
+        if (signal) lastReason = "Price is higher than 3 candles ago (Overbought).";
+        return signal;
+    }
+}
+
+// ==========================================
+// استراتژی ۳: استراتژی اختصاصی (نظر نیچه)
+// ==========================================
+class CustomStrategy implements TradingStrategy {
+    private final int fastPeriod;
+    private final int slowPeriod;
+    private String lastReason = "";
+
+    public CustomStrategy(int fastPeriod, int slowPeriod) {
+        this.fastPeriod = fastPeriod;
+        this.slowPeriod = slowPeriod;
+    }
+
+    @Override
+    public String getName() { return "Custom Strategy (Fast: " + fastPeriod + ", Slow: " + slowPeriod + ")"; }
+    @Override
+    public String getReason() { return lastReason; }
+
+    @Override
+    public boolean shouldBuy(List<Candle> candles, int index, double sentimentScore) {
+        if (index < slowPeriod) return false;
+        double sumFast = 0, sumSlow = 0;
+        for (int j = index - fastPeriod; j < index; j++) sumFast += candles.get(j).getClose();
+        for (int j = index - slowPeriod; j < index; j++) sumSlow += candles.get(j).getClose();
+        boolean signal = (sumFast / fastPeriod) > (sumSlow / slowPeriod) && sentimentScore > 0;
+        if (signal) lastReason = "Custom Fast (" + fastPeriod + ") > Slow (" + slowPeriod + ").";
+        return signal;
+    }
+
+    @Override
+    public boolean shouldSell(List<Candle> candles, int index) {
+        if (index < slowPeriod) return false;
+        double sumFast = 0, sumSlow = 0;
+        for (int j = index - fastPeriod; j < index; j++) sumFast += candles.get(j).getClose();
+        for (int j = index - slowPeriod; j < index; j++) sumSlow += candles.get(j).getClose();
+        boolean signal = (sumFast / fastPeriod) < (sumSlow / slowPeriod);
+        if (signal) lastReason = "Custom Fast (" + fastPeriod + ") < Slow (" + slowPeriod + ").";
+        return signal;
     }
 }
 
@@ -124,69 +180,64 @@ public class Main {
         boolean running = true;
 
         System.out.println("=========================================");
-        System.out.println("🌟 Java Trading Backtester v12.0 🌟");
-        System.out.println("🌟 Now with Guided Tour! 🌟");
+        System.out.println("🌟 Java Trading Backtester v13.0 🌟");
+        System.out.println("🌟 The Ultimate Edition (22 Experts) 🌟");
         System.out.println("=========================================");
 
-        // راهنمای شروع سریع (نظر بری شوارتز)
-        System.out.println("\n🚀 Welcome! It looks like you're new here.");
-        System.out.print("Would you like a quick guided tour? (y/n): ");
-        String tourChoice = scanner.nextLine();
-        if (tourChoice.equalsIgnoreCase("y")) {
-            runGuidedTour(scanner);
-        }
+        System.out.print("\nWould you like a quick guided tour? (y/n): ");
+        if (scanner.nextLine().equalsIgnoreCase("y")) runGuidedTour(scanner);
 
         while (running) {
             System.out.println("\nPlease select an option:");
             System.out.println("1. Run Backtest (Moving Average)");
             System.out.println("2. Run Backtest (Simple RSI)");
-            System.out.println("3. Run Stress Test (Black Swan Simulation)");
-            System.out.println("4. Run Portfolio Allocation (Diversification)");
-            System.out.println("5. Run AI Price Forecast (Neural Simulation)");
-            System.out.println("6. Show Guided Tour Again");
-            System.out.println("7. Exit");
-            System.out.print("Enter your choice (1-7): ");
+            System.out.println("3. Run Custom Strategy (Create Your Own)");
+            System.out.println("4. Run Stress Test (Black Swan)");
+            System.out.println("5. Run Portfolio Allocation (Diversification)");
+            System.out.println("6. Run AI Price Forecast (Neural Simulation)");
+            System.out.println("7. Open Trading Journal (Confucius)");
+            System.out.println("8. Show Guided Tour Again");
+            System.out.println("9. Exit");
+            System.out.print("Enter your choice (1-9): ");
 
             String choice = scanner.nextLine();
 
             if (choice.equals("1")) runBacktest(new MovingAverageStrategy(), "Bitcoin is showing a massive bullish surge today!");
             else if (choice.equals("2")) runBacktest(new SimpleRSIStrategy(), "Market is looking bullish today!");
-            else if (choice.equals("3")) runStressTest(scanner);
-            else if (choice.equals("4")) runPortfolioAllocation(scanner);
-            else if (choice.equals("5")) runAIForecast();
-            else if (choice.equals("6")) runGuidedTour(scanner);
-            else if (choice.equals("7")) { System.out.println("Exiting... Goodbye! 👋"); running = false; }
+            else if (choice.equals("3")) {
+                System.out.print("Enter Fast MA period: "); int fast = Integer.parseInt(scanner.nextLine());
+                System.out.print("Enter Slow MA period: "); int slow = Integer.parseInt(scanner.nextLine());
+                runBacktest(new CustomStrategy(fast, slow), "Market is looking bullish today!");
+            }
+            else if (choice.equals("4")) runStressTest(scanner);
+            else if (choice.equals("5")) runPortfolioAllocation(scanner);
+            else if (choice.equals("6")) runAIForecast();
+            else if (choice.equals("7")) runTradingJournal(scanner);
+            else if (choice.equals("8")) runGuidedTour(scanner);
+            else if (choice.equals("9")) { System.out.println("Exiting... Goodbye! 👋"); running = false; }
             else System.out.println("❌ Invalid choice.");
         }
         scanner.close();
     }
 
-    // ==========================================
-    // تابع جدید: تور راهنما (بری شوارتز)
-    // ==========================================
     private static void runGuidedTour(Scanner scanner) {
         System.out.println("\n🎓 GUIDED TOUR: How to use this Backtester");
-        System.out.println("Step 1: Make sure you have a 'btc_data.csv' file in the same folder.");
-        System.out.println("Step 2: Choose a strategy (Option 1 or 2) to run a basic backtest.");
-        System.out.println("Step 3: Use Option 3 to see what happens if the market crashes (Stress Test).");
-        System.out.println("Step 4: Use Option 4 to diversify your portfolio and reduce risk.");
-        System.out.println("Step 5: Use Option 5 to let the AI predict the next price movement.");
-        System.out.println("-----------------------------------------");
-        System.out.print("Press Enter to return to the main menu...");
+        System.out.println("1. Make sure you have a 'btc_data.csv' file.");
+        System.out.println("2. Choose a strategy (1, 2, or 3) to run a basic backtest.");
+        System.out.println("3. Use Option 4 to see what happens if the market crashes.");
+        System.out.println("4. Use Option 5 to diversify your portfolio.");
+        System.out.println("5. Use Option 6 to let the AI predict the next price movement.");
+        System.out.println("6. Use Option 7 to record your thoughts and emotions.");
+        System.out.print("Press Enter to return...");
         scanner.nextLine();
     }
 
     private static void runBacktest(TradingStrategy strategy, String newsHeadline) {
-        System.out.println("\n🚀 Starting Backtest with Strategy: " + strategy.getName());
+        System.out.println("\n🚀 Starting Backtest: " + strategy.getName());
         double sentimentScore = SentimentAnalyzer.analyze(newsHeadline);
-        System.out.println("📰 News: \"" + newsHeadline + "\"");
-        System.out.println("🧠 Sentiment Score: " + String.format("%.2f", sentimentScore));
         
         List<Candle> candles = loadCandles("btc_data.csv");
         if (candles.isEmpty()) { System.out.println("❌ Error: Data file empty."); return; }
-
-        System.out.println("✅ Loaded " + candles.size() + " candles.");
-        System.out.println("-----------------------------------------");
 
         double balance = INITIAL_CAPITAL;
         double quantity = 0;
@@ -196,11 +247,6 @@ public class Main {
         double peakBalance = INITIAL_CAPITAL;
         double maxDrawdown = 0.0;
         StringBuilder logBuilder = new StringBuilder();
-
-        logBuilder.append("=== TRADE LOG START ===\n");
-        logBuilder.append("Strategy: ").append(strategy.getName()).append("\n");
-        logBuilder.append("News: ").append(newsHeadline).append("\n");
-        logBuilder.append("Sentiment Score: ").append(String.format("%.2f", sentimentScore)).append("\n\n");
 
         for (int i = 5; i < candles.size(); i++) {
             double currentPrice = candles.get(i).getClose();
@@ -213,8 +259,7 @@ public class Main {
                 double fee = (quantity * currentPrice) * FEE_PERCENTAGE;
                 balance = (quantity * currentPrice) - fee;
                 totalTrades++;
-                if (balance > INITIAL_CAPITAL) winningTrades++;
-                logBuilder.append("🛑 STOP-LOSS | Sold at: ").append(currentPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
+                logBuilder.append("🛑 STOP-LOSS | Sold at: ").append(currentPrice).append("\n");
                 quantity = 0;
                 continue;
             }
@@ -225,14 +270,14 @@ public class Main {
                 buyPrice = currentPrice;
                 balance = 0;
                 totalTrades++;
-                logBuilder.append("🟢 BUY | Price: ").append(currentPrice).append("\n");
+                logBuilder.append("🟢 BUY | Price: ").append(currentPrice).append(" | Reason: ").append(strategy.getReason()).append("\n");
             } 
             else if (quantity > 0 && strategy.shouldSell(candles, i)) {
                 double fee = (quantity * currentPrice) * FEE_PERCENTAGE;
                 balance = (quantity * currentPrice) - fee;
                 totalTrades++;
                 if (balance > INITIAL_CAPITAL) winningTrades++;
-                logBuilder.append("🔴 SELL | Price: ").append(currentPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
+                logBuilder.append("🔴 SELL | Price: ").append(currentPrice).append(" | Reason: ").append(strategy.getReason()).append("\n");
                 quantity = 0;
             }
         }
@@ -250,17 +295,11 @@ public class Main {
         double winRate = totalTrades > 0 ? ((double) winningTrades / totalTrades) * 100 : 0.0;
         double sharpeRatio = (totalProfit / INITIAL_CAPITAL) / (maxDrawdown > 0 ? maxDrawdown : 1); 
 
-        logBuilder.append("\nFinal Balance: ").append(String.format("%.2f", balance)).append(" USD\n");
-        logBuilder.append("Total Profit/Loss: ").append(String.format("%.2f", totalProfit)).append(" USD\n");
-        logBuilder.append("=== TRADE LOG END ===\n");
-
         System.out.println("\n--- TRADE LOG ---");
         System.out.println(logBuilder.toString());
-        System.out.println("-----------------");
         System.out.println("📊 Total Trades: " + totalTrades);
         System.out.println("💰 Final Balance: " + String.format("%.2f", balance) + " USD");
         System.out.println("📈 Total Profit/Loss: " + String.format("%.2f", totalProfit) + " USD");
-        System.out.println("=========================================");
         System.out.println("📉 Max Drawdown: " + String.format("%.2f", maxDrawdown * 100) + "%");
         System.out.println("⚖️ Sharpe Ratio: " + String.format("%.2f", sharpeRatio));
         System.out.println("🎯 Win Rate: " + String.format("%.1f", winRate) + "%");
@@ -271,72 +310,74 @@ public class Main {
 
     private static void runAIForecast() {
         System.out.println("\n🧠 AI PRICE FORECAST (Neural Simulation) 🧠");
-        System.out.println("Loading historical data...");
         List<Candle> candles = loadCandles("btc_data.csv");
-        
-        if (candles.size() < 5) { 
-            System.out.println("❌ Not enough data for forecasting (need at least 5 candles)."); 
-            return; 
-        }
-
+        if (candles.size() < 5) { System.out.println("❌ Not enough data."); return; }
         int n = candles.size();
         double lastClose = candles.get(n - 1).getClose();
-        double weightedSum = 0;
-        double weightSum = 0;
+        double weightedSum = 0, weightSum = 0;
         for (int i = n - 5; i < n; i++) {
             double weight = (i - (n - 5) + 1);
             weightedSum += candles.get(i).getClose() * weight;
             weightSum += weight;
         }
-        
         double predictedPrice = weightedSum / weightSum;
         double trend = predictedPrice - lastClose;
-        
         System.out.println("📊 Last Known Price: $" + String.format("%.2f", lastClose));
-        System.out.println("🤖 AI Predicted Next Price: $" + String.format("%.2f", predictedPrice));
-        System.out.println("📈 Expected Trend: " + (trend > 0 ? "BULLISH 🟢" : "BEARISH 🔴"));
-        System.out.println("-----------------------------------------");
-        System.out.println("💡 Confidence Score: " + String.format("%.1f", (Math.min(Math.abs(trend) / lastClose * 1000, 99.9))) + "%");
-        System.out.println("=========================================");
+        System.out.println("🤖 AI Predicted Price: $" + String.format("%.2f", predictedPrice));
+        System.out.println("📈 Trend: " + (trend > 0 ? "BULLISH 🟢" : "BEARISH 🔴"));
+        System.out.println("💡 Confidence: " + String.format("%.1f", (Math.min(Math.abs(trend) / lastClose * 1000, 99.9))) + "%");
     }
 
     private static void runStressTest(Scanner scanner) {
-        System.out.println("\n⚠️ STRESS TESTING (Black Swan Simulation) ⚠️");
-        System.out.print("Enter the percentage drop in the market (e.g., 30 for 30%): ");
+        System.out.print("\n⚠️ Enter the percentage drop in the market (e.g., 30): ");
         try {
-            double dropPercentage = Double.parseDouble(scanner.nextLine());
-            if (dropPercentage <= 0 || dropPercentage >= 100) { System.out.println("❌ Invalid percentage."); return; }
-            double currentBalance = INITIAL_CAPITAL; 
-            double lossAmount = currentBalance * (dropPercentage / 100);
-            double finalBalance = currentBalance - lossAmount;
-            System.out.println("\n--- SIMULATION RESULTS ---");
-            System.out.println("Market Drop: " + dropPercentage + "%");
-            System.out.println("Estimated Loss: $" + String.format("%.2f", lossAmount));
+            double drop = Double.parseDouble(scanner.nextLine());
+            double currentBalance = INITIAL_CAPITAL;
+            double loss = currentBalance * (drop / 100);
+            double finalBalance = currentBalance - loss;
+            System.out.println("--- RESULTS ---");
+            System.out.println("Estimated Loss: $" + String.format("%.2f", loss));
             System.out.println("New Balance: $" + String.format("%.2f", finalBalance));
             System.out.println("🧠 Risk Level: " + (finalBalance < currentBalance * 0.5 ? "HIGH" : "MODERATE"));
-            System.out.println("=========================================");
-        } catch (NumberFormatException e) { System.out.println("❌ Invalid input."); }
+        } catch (Exception e) { System.out.println("❌ Invalid input."); }
     }
 
     private static void runPortfolioAllocation(Scanner scanner) {
-        System.out.println("\n⚖️ PORTFOLIO ALLOCATION (Diversification) ⚖️");
-        System.out.print("Enter the percentage allocated to Moving Average (0-100): ");
+        System.out.print("\n⚖️ Enter % allocated to Moving Average (0-100): ");
         try {
             double maPct = Double.parseDouble(scanner.nextLine());
-            if (maPct < 0 || maPct > 100) { System.out.println("❌ Invalid percentage."); return; }
             double rsiPct = 100 - maPct;
-            double maReturnProfit = 8.36; 
-            double rsiReturnProfit = 98.15; 
-            double maProfit = (INITIAL_CAPITAL * (maPct / 100.0)) * (maReturnProfit / INITIAL_CAPITAL);
-            double rsiProfit = (INITIAL_CAPITAL * (rsiPct / 100.0)) * (rsiReturnProfit / INITIAL_CAPITAL);
+            double maProfit = (INITIAL_CAPITAL * (maPct / 100.0)) * (8.36 / INITIAL_CAPITAL);
+            double rsiProfit = (INITIAL_CAPITAL * (rsiPct / 100.0)) * (98.15 / INITIAL_CAPITAL);
             double totalProfit = maProfit + rsiProfit;
-            double finalBalance = INITIAL_CAPITAL + totalProfit;
-            System.out.println("\n--- PORTFOLIO RESULTS ---");
-            System.out.println("Allocation: " + maPct + "% MA / " + rsiPct + "% RSI");
+            System.out.println("--- PORTFOLIO RESULTS ---");
+            System.out.println("MA Profit: $" + String.format("%.2f", maProfit));
+            System.out.println("RSI Profit: $" + String.format("%.2f", rsiProfit));
             System.out.println("Total Profit: $" + String.format("%.2f", totalProfit));
-            System.out.println("Final Balance: $" + String.format("%.2f", finalBalance));
-            System.out.println("=========================================");
-        } catch (NumberFormatException e) { System.out.println("❌ Invalid input."); }
+            System.out.println("Final Balance: $" + String.format("%.2f", INITIAL_CAPITAL + totalProfit));
+        } catch (Exception e) { System.out.println("❌ Invalid input."); }
+    }
+
+    // ==========================================
+    // تابع جدید: ژورنال معاملات (کنفوسیوس)
+    // ==========================================
+    private static void runTradingJournal(Scanner scanner) {
+        System.out.println("\n📖 TRADING JOURNAL (Confucius) 📖");
+        System.out.println("Record your thoughts and emotions after each trade.");
+        System.out.print("How are you feeling today? (e.g., Calm, Anxious, Greedy): ");
+        String emotion = scanner.nextLine();
+        System.out.print("What did you learn from your last trade? ");
+        String lesson = scanner.nextLine();
+        
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("trading_journal.txt", true))) {
+            writer.write("Date: " + java.time.LocalDate.now() + "\n");
+            writer.write("Emotion: " + emotion + "\n");
+            writer.write("Lesson: " + lesson + "\n");
+            writer.write("-----------------------------------------\n");
+            System.out.println("✅ Journal entry saved successfully!");
+        } catch (IOException e) {
+            System.out.println("❌ Error saving journal entry.");
+        }
     }
 
     private static void generateHtmlReport(String strategyName, double finalBalance, double totalProfit, int totalTrades, double maxDrawdown, double sharpeRatio, double winRate) {
@@ -377,4 +418,4 @@ public class Main {
         } catch (IOException e) { System.err.println("Error: " + e.getMessage()); }
         return candles;
     }
-            }
+                                            }
