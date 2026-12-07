@@ -11,7 +11,7 @@ import java.util.Random;
 import java.util.Scanner;
 
 // ==========================================
-// ۱. مدل داده‌ها (بهینه‌شده)
+// ۱. مدل داده‌ها
 // ==========================================
 class Candle {
     final long timestamp;
@@ -27,7 +27,6 @@ class BacktestEngine {
     static final double FEE_PERCENTAGE = 0.001;
     static final double STOP_LOSS_PERCENTAGE = 0.05;
 
-    // تابع محاسبه سود (برای استفاده در همه استراتژی‌ها)
     static double calculateProfit(List<Candle> candles, TradingStrategy strategy, double sentimentScore) {
         if (candles == null || candles.isEmpty()) return 0.0;
         
@@ -38,27 +37,23 @@ class BacktestEngine {
         for (int i = 5; i < candles.size(); i++) {
             double currentPrice = candles.get(i).close;
 
-            // حد ضرر
             if (quantity > 0 && currentPrice < buyPrice * (1 - STOP_LOSS_PERCENTAGE)) {
                 balance = (quantity * currentPrice) * (1 - FEE_PERCENTAGE);
                 quantity = 0;
                 continue;
             }
 
-            // خرید
             if (quantity == 0 && strategy.shouldBuy(candles, i, sentimentScore)) {
                 balance = balance * (1 - FEE_PERCENTAGE);
                 quantity = balance / currentPrice;
                 buyPrice = currentPrice;
                 balance = 0;
             } 
-            // فروش
             else if (quantity > 0 && strategy.shouldSell(candles, i)) {
                 balance = (quantity * currentPrice) * (1 - FEE_PERCENTAGE);
                 quantity = 0;
             }
         }
-        // بستن پوزیشن باز در پایان
         if (quantity > 0) balance = (quantity * candles.get(candles.size() - 1).close) * (1 - FEE_PERCENTAGE);
         
         return balance - INITIAL_CAPITAL;
@@ -66,7 +61,7 @@ class BacktestEngine {
 }
 
 // ==========================================
-// ۳. استراتژی‌ها (اینترفیس و کلاس‌ها)
+// ۳. استراتژی‌ها
 // ==========================================
 interface TradingStrategy {
     String getName();
@@ -102,9 +97,14 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
+        // چاپ پیام اخلاقی و هشدار ریسک در شروع برنامه
         System.out.println("=========================================");
-        System.out.println("🌟 Java Trading Backtester v15.0 🌟");
-        System.out.println("🌟 Optimized, Secure & Lightning Fast 🌟");
+        System.out.println("🌟 Java Trading Backtester v16.0 🌟");
+        System.out.println("🌟 Ethical & Purpose-Driven Edition 🌟");
+        System.out.println("=========================================");
+        System.out.println("⚠️ RISK WARNING: Trading involves risk. Only invest what you can afford to lose.");
+        System.out.println("🛡️ ETHICAL COMMITMENT: This tool is for analysis, not for gambling. Never let greed override logic.");
+        System.out.println("🤝 CHARITY: A portion of our proceeds supports financial education for the youth.");
         System.out.println("=========================================");
 
         while (running) {
@@ -122,11 +122,13 @@ public class Main {
                     List<Candle> candles = loadCandles("btc_data.csv");
                     double profit = BacktestEngine.calculateProfit(candles, new CustomStrategy(fast, slow), 1.0);
                     System.out.printf("✅ Profit: $%.2f\n", profit);
+                    System.out.println("🧠 Reminder: Losses are part of the game. Trust your system, don't let emotions dictate your moves.");
                 } else if (choice.equals("2")) {
                     runGeneticOptimizer();
                 } else if (choice.equals("3")) {
                     runLiveMarket();
                 } else if (choice.equals("4")) {
+                    System.out.println("Exiting... May your journey be filled with wisdom and blessings. 👋");
                     running = false;
                 }
             } catch (Exception e) {
@@ -145,7 +147,6 @@ public class Main {
         double maxProfit = -9999;
         int bestFast = 0, bestSlow = 0;
 
-        // تست فوق سریع ۱۰,۰۰۰ حالت
         for (int i = 0; i < 10000; i++) {
             int fast = rand.nextInt(20) + 2;
             int slow = rand.nextInt(50) + 21;
@@ -183,7 +184,7 @@ public class Main {
                 String[] v = line.split(",");
                 if (v.length >= 5) candles.add(new Candle(0, Double.parseDouble(v[4].trim())));
             }
-        } catch (Exception e) { /* مدیریت خطای امن */ }
+        } catch (Exception e) { }
         return candles;
     }
-}
+            }
