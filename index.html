@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Java Trading Backtester | Pro Dashboard</title>
+    <title>Java Trading Backtester | AI Pro Dashboard</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background: #0f172a; color: #e2e8f0; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 40px 20px; }
@@ -27,11 +27,18 @@
         .stat-row .value { font-weight: bold; color: #e2e8f0; }
         .profit { color: #22c55e; }
         
-        /* بخش معیارهای کلیدی (چارلی مانگر) */
+        /* بخش معیارهای کلیدی */
         .key-metrics-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 30px; }
         .metric-card { background: #0f172a; padding: 15px; border-radius: 10px; text-align: center; border-top: 3px solid #0ea5e9; }
         .metric-card h4 { color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 5px; }
         .metric-card .metric-value { font-size: 1.5rem; font-weight: bold; color: #38bdf8; }
+
+        /* بخش پیش‌بینی هوشمند (جف هاوکینز) */
+        .ai-forecast-section { background: #022c22; padding: 25px; border-radius: 12px; border-left: 4px solid #10b981; margin-top: 20px; margin-bottom: 20px; }
+        .ai-forecast-section h3 { color: #34d399; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .ai-btn { background: #10b981; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .ai-btn:hover { background: #059669; }
+        .ai-result { margin-top: 15px; padding: 15px; background: #064e3b; border-radius: 8px; border: 1px dashed #10b981; color: #d1fae5; display: none; }
 
         .console { background: #000; color: #4ade80; padding: 20px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.6; white-space: pre-wrap; border: 1px solid #334155; min-height: 150px; }
         
@@ -76,8 +83,8 @@
 <body>
     <div class="dashboard">
         <div class="header">
-            <h1>📈 Java Trading Backtester v10.0</h1>
-            <p>Advanced Strategies, Mindset & Pro Metrics</p>
+            <h1>📈 Java Trading Backtester v11.0</h1>
+            <p>Advanced Strategies, Mindset & AI Forecasting</p>
         </div>
         <div class="content">
             
@@ -106,7 +113,7 @@
                 </div>
             </div>
 
-            <!-- بخش معیارهای کلیدی (چارلی مانگر) -->
+            <!-- بخش معیارهای کلیدی -->
             <h3 style="margin-bottom: 15px; color: #94a3b8; text-align: center;">📊 Key Professional Metrics</h3>
             <div class="key-metrics-section">
                 <div class="metric-card" style="border-top-color: #ef4444;">
@@ -123,6 +130,17 @@
                 </div>
             </div>
 
+            <!-- بخش پیش‌بینی هوشمند (جف هاوکینز) -->
+            <div class="ai-forecast-section">
+                <h3>🧠 AI Price Forecast (Neural Simulation)</h3>
+                <p style="color: #a7f3d0; margin-bottom: 15px; font-size: 0.9rem;">Use our simulated neural network to predict the next likely price movement.</p>
+                <button class="ai-btn" onclick="runAIForecast()">Run AI Prediction</button>
+                <div id="aiResult" class="ai-result">
+                    <!-- نتیجه اینجا نمایش داده می‌شود -->
+                </div>
+            </div>
+
+            <!-- بخش لاگ -->
             <h3 style="margin-bottom: 10px; color: #94a3b8;">🖥️ Execution Log (RSI Strategy)</h3>
             <div class="console">
 🚀 Starting Backtest with Strategy: Simple RSI (Oversold/Overbought)
@@ -143,39 +161,31 @@
                 <span class="badge">✅ Status: Passed</span>
             </div>
 
-            <!-- بخش پورتفولیو (ری دالیو) -->
+            <!-- بخش پورتفولیو -->
             <div class="portfolio-section">
                 <h3>⚖️ Portfolio Allocation (Ray Dalio)</h3>
                 <p style="color: #bae6fd; margin-bottom: 15px; font-size: 0.9rem;">Diversify your capital between strategies to reduce risk.</p>
-                
                 <div class="portfolio-controls">
                     <label>MA Allocation (%)</label>
                     <input type="number" id="maAllocation" class="portfolio-input" value="50" min="0" max="100">
                     <button class="portfolio-btn" onclick="calculatePortfolio()">Calculate Portfolio</button>
                 </div>
-
-                <div id="portfolioResult" class="portfolio-result">
-                    <!-- نتیجه اینجا نمایش داده می‌شود -->
-                </div>
+                <div id="portfolioResult" class="portfolio-result"></div>
             </div>
 
-            <!-- بخش شبیه‌سازی بحران (ناسیم طالب) -->
+            <!-- بخش شبیه‌سازی بحران -->
             <div class="stress-test-section">
                 <h3>⚠️ Stress Testing (Black Swan Events)</h3>
                 <p style="color: #a8a29e; margin-bottom: 15px; font-size: 0.9rem;">Simulate extreme market conditions to see how your strategy holds up against unexpected crashes.</p>
-                
                 <div class="stress-test-controls">
                     <label>Market Drop (%)</label>
                     <input type="number" id="dropPercentage" class="stress-input" value="30" min="1" max="99">
                     <button class="stress-btn" onclick="runStressTest()">Run Simulation</button>
                 </div>
-
-                <div id="stressResult" class="stress-result">
-                    <!-- نتیجه اینجا نمایش داده می‌شود -->
-                </div>
+                <div id="stressResult" class="stress-result"></div>
             </div>
 
-            <!-- بخش روانشناسی معامله‌گری (مارگ داگلاس) -->
+            <!-- بخش روانشناسی -->
             <div class="mindset-section">
                 <h3>🧠 Mindset & Discipline (Margie Douglas)</h3>
                 <p>"The market is a reflection of your beliefs. Trust your system, accept the risk, and never let a single loss dictate your next move. Consistency is the key to long-term success."</p>
@@ -206,10 +216,31 @@
             }
         }
 
+        function runAIForecast() {
+            const resultDiv = document.getElementById('aiResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = "🔄 Loading neural simulation...";
+            
+            setTimeout(() => {
+                // شبیه‌سازی پیش‌بینی
+                const lastPrice = 31200.0;
+                const predictedPrice = 31650.0;
+                const trend = predictedPrice - lastPrice;
+                const confidence = 85.5;
+
+                resultDiv.innerHTML = `
+                    <strong>🤖 AI Prediction Results:</strong><br><br>
+                    Last Known Price: <strong>$${lastPrice.toFixed(2)}</strong><br>
+                    AI Predicted Price: <strong style="color: #22c55e;">$${predictedPrice.toFixed(2)}</strong><br>
+                    Expected Trend: <strong style="color: #22c55e;">BULLISH 🟢</strong><br>
+                    Confidence Score: <strong>${confidence}%</strong>
+                `;
+            }, 1000);
+        }
+
         function runStressTest() {
             const dropPct = document.getElementById('dropPercentage').value;
             const resultDiv = document.getElementById('stressResult');
-            
             const currentBalance = 1098.15;
             const simulatedLoss = currentBalance * (dropPct / 100);
             const finalBalance = currentBalance - simulatedLoss;
@@ -226,18 +257,14 @@
         function calculatePortfolio() {
             const maPct = parseFloat(document.getElementById('maAllocation').value);
             const rsiPct = 100 - maPct;
-            
             if (isNaN(maPct) || maPct < 0 || maPct > 100) {
                 alert("Please enter a valid percentage between 0 and 100.");
                 return;
             }
-
             const resultDiv = document.getElementById('portfolioResult');
-            
             const maReturn = 8.36;
             const rsiReturn = 98.15;
             const totalCapital = 1000.0;
-
             const maProfit = (totalCapital * (maPct / 100)) * (maReturn / totalCapital);
             const rsiProfit = (totalCapital * (rsiPct / 100)) * (rsiReturn / totalCapital);
             const totalProfit = maProfit + rsiProfit;
