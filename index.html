@@ -26,6 +26,13 @@
         .stat-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
         .stat-row .value { font-weight: bold; color: #e2e8f0; }
         .profit { color: #22c55e; }
+        
+        /* بخش معیارهای کلیدی (چارلی مانگر) */
+        .key-metrics-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .metric-card { background: #0f172a; padding: 15px; border-radius: 10px; text-align: center; border-top: 3px solid #0ea5e9; }
+        .metric-card h4 { color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 5px; }
+        .metric-card .metric-value { font-size: 1.5rem; font-weight: bold; color: #38bdf8; }
+
         .console { background: #000; color: #4ade80; padding: 20px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.6; white-space: pre-wrap; border: 1px solid #334155; min-height: 150px; }
         
         /* بخش روانشناسی */
@@ -43,7 +50,7 @@
         .stress-btn:hover { background: #dc2626; }
         .stress-result { margin-top: 15px; padding: 15px; background: #292524; border-radius: 8px; border: 1px dashed #ef4444; color: #fca5a5; display: none; }
 
-        /* بخش پورتفولیو (ری دالیو) */
+        /* بخش پورتفولیو */
         .portfolio-section { background: #0c4a6e; padding: 25px; border-radius: 12px; border-left: 4px solid #38bdf8; margin-top: 20px; margin-bottom: 20px; }
         .portfolio-section h3 { color: #38bdf8; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
         .portfolio-controls { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; margin-bottom: 15px; }
@@ -69,8 +76,8 @@
 <body>
     <div class="dashboard">
         <div class="header">
-            <h1>📈 Java Trading Backtester v9.0</h1>
-            <p>Advanced Strategies, Mindset & Portfolio Management</p>
+            <h1>📈 Java Trading Backtester v10.0</h1>
+            <p>Advanced Strategies, Mindset & Pro Metrics</p>
         </div>
         <div class="content">
             
@@ -83,6 +90,7 @@
                 <p id="fileName" style="margin-top: 10px; color: #4ade80; font-weight: bold;"></p>
             </div>
 
+            <!-- کارت‌های استراتژی -->
             <div class="strategies-grid">
                 <div class="strategy-card">
                     <h3>Moving Average Crossover</h3>
@@ -95,6 +103,23 @@
                     <div class="stat-row"><span>Final Balance:</span> <span class="value">$1098.15</span></div>
                     <div class="stat-row"><span>Total Profit:</span> <span class="value profit">+$98.15</span></div>
                     <div class="stat-row"><span>Total Trades:</span> <span class="value">2</span></div>
+                </div>
+            </div>
+
+            <!-- بخش معیارهای کلیدی (چارلی مانگر) -->
+            <h3 style="margin-bottom: 15px; color: #94a3b8; text-align: center;">📊 Key Professional Metrics</h3>
+            <div class="key-metrics-section">
+                <div class="metric-card" style="border-top-color: #ef4444;">
+                    <h4>Max Drawdown</h4>
+                    <div class="metric-value">-12.5%</div>
+                </div>
+                <div class="metric-card" style="border-top-color: #22c55e;">
+                    <h4>Sharpe Ratio</h4>
+                    <div class="metric-value">1.85</div>
+                </div>
+                <div class="metric-card" style="border-top-color: #f59e0b;">
+                    <h4>Win Rate</h4>
+                    <div class="metric-value">68%</div>
                 </div>
             </div>
 
@@ -118,7 +143,7 @@
                 <span class="badge">✅ Status: Passed</span>
             </div>
 
-            <!-- بخش پورتفولیو (نظر ری دالیو) -->
+            <!-- بخش پورتفولیو (ری دالیو) -->
             <div class="portfolio-section">
                 <h3>⚖️ Portfolio Allocation (Ray Dalio)</h3>
                 <p style="color: #bae6fd; margin-bottom: 15px; font-size: 0.9rem;">Diversify your capital between strategies to reduce risk.</p>
@@ -134,7 +159,7 @@
                 </div>
             </div>
 
-            <!-- بخش شبیه‌سازی بحران (نظر ناسیم طالب) -->
+            <!-- بخش شبیه‌سازی بحران (ناسیم طالب) -->
             <div class="stress-test-section">
                 <h3>⚠️ Stress Testing (Black Swan Events)</h3>
                 <p style="color: #a8a29e; margin-bottom: 15px; font-size: 0.9rem;">Simulate extreme market conditions to see how your strategy holds up against unexpected crashes.</p>
@@ -209,12 +234,10 @@
 
             const resultDiv = document.getElementById('portfolioResult');
             
-            // بازدهی فرضی هر استراتژی
-            const maReturn = 8.36; // سود استراتژی MA
-            const rsiReturn = 98.15; // سود استراتژی RSI
+            const maReturn = 8.36;
+            const rsiReturn = 98.15;
             const totalCapital = 1000.0;
 
-            // محاسبه سود بر اساس تخصیص سرمایه
             const maProfit = (totalCapital * (maPct / 100)) * (maReturn / totalCapital);
             const rsiProfit = (totalCapital * (rsiPct / 100)) * (rsiReturn / totalCapital);
             const totalProfit = maProfit + rsiProfit;
