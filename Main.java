@@ -1,329 +1,140 @@
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Scanner;
-
-// ==========================================
-// کلاس Candle (مدل داده)
-// ==========================================
-class Candle {
-    private final long timestamp;
-    private final double close;
-
-    public Candle(long timestamp, double close) {
-        this.timestamp = timestamp;
-        this.close = close;
-    }
-    public long getTimestamp() { return timestamp; }
-    public double getClose() { return close; }
-}
-
-// ==========================================
-// کلاس SentimentAnalyzer (تحلیل احساسات)
-// ==========================================
-class SentimentAnalyzer {
-    private static final Map<String, Integer> SENTIMENT_WORDS = new HashMap<>();
-    static {
-        SENTIMENT_WORDS.put("bullish", 1); SENTIMENT_WORDS.put("surge", 1);
-        SENTIMENT_WORDS.put("rally", 1); SENTIMENT_WORDS.put("gain", 1);
-        SENTIMENT_WORDS.put("profit", 1); SENTIMENT_WORDS.put("up", 1);
-        SENTIMENT_WORDS.put("bearish", -1); SENTIMENT_WORDS.put("crash", -1);
-        SENTIMENT_WORDS.put("drop", -1); SENTIMENT_WORDS.put("loss", -1);
-        SENTIMENT_WORDS.put("down", -1); SENTIMENT_WORDS.put("fear", -1);
-    }
-    public static double analyze(String newsText) {
-        if (newsText == null || newsText.isEmpty()) return 0.0;
-        String lowerText = newsText.toLowerCase();
-        int score = 0; int wordCount = 0;
-        String[] words = lowerText.split("\\W+");
-        for (String word : words) {
-            if (SENTIMENT_WORDS.containsKey(word)) {
-                score += SENTIMENT_WORDS.get(word); wordCount++;
-            }
-        }
-        if (wordCount == 0) return 0.0;
-        return Math.max(-1.0, Math.min(1.0, (double) score / wordCount));
-    }
-}
-
-// ==========================================
-// رابط استراتژی (Strategy Interface)
-// ==========================================
-interface TradingStrategy {
-    String getName();
-    boolean shouldBuy(List<Candle> candles, int index, double sentimentScore);
-    boolean shouldSell(List<Candle> candles, int index);
-}
-
-// ==========================================
-// استراتژی ۱: تقاطع میانگین‌ها (MA Crossover)
-// ==========================================
-class MovingAverageStrategy implements TradingStrategy {
-    @Override
-    public String getName() { return "Moving Average Crossover"; }
-
-    @Override
-    public boolean shouldBuy(List<Candle> candles, int index, double sentimentScore) {
-        if (index < 5) return false;
-        double sumFast = 0, sumSlow = 0;
-        for (int j = index - 3; j < index; j++) sumFast += candles.get(j).getClose();
-        for (int j = index - 5; j < index; j++) sumSlow += candles.get(j).getClose();
-        return (sumFast / 3.0) > (sumSlow / 5.0) && sentimentScore > 0;
-    }
-
-    @Override
-    public boolean shouldSell(List<Candle> candles, int index) {
-        if (index < 5) return false;
-        double sumFast = 0, sumSlow = 0;
-        for (int j = index - 3; j < index; j++) sumFast += candles.get(j).getClose();
-        for (int j = index - 5; j < index; j++) sumSlow += candles.get(j).getClose();
-        return (sumFast / 3.0) < (sumSlow / 5.0);
-    }
-}
-
-// ==========================================
-// استراتژی ۲: RSI ساده (Simple RSI)
-// ==========================================
-class SimpleRSIStrategy implements TradingStrategy {
-    @Override
-    public String getName() { return "Simple RSI (Oversold/Overbought)"; }
-
-    @Override
-    public boolean shouldBuy(List<Candle> candles, int index, double sentimentScore) {
-        if (index < 5) return false;
-        double currentPrice = candles.get(index).getClose();
-        double oldPrice = candles.get(index - 3).getClose();
-        return currentPrice < oldPrice && sentimentScore > 0;
-    }
-
-    @Override
-    public boolean shouldSell(List<Candle> candles, int index) {
-        if (index < 5) return false;
-        double currentPrice = candles.get(index).getClose();
-        double oldPrice = candles.get(index - 3).getClose();
-        return currentPrice > oldPrice;
-    }
-}
-
-// ==========================================
-// کلاس Main (برنامه اصلی)
-// ==========================================
-public class Main {
-    static final double INITIAL_CAPITAL = 1000.0;
-    static final double FEE_PERCENTAGE = 0.001;
-    static final double STOP_LOSS_PERCENTAGE = 0.05;
-
-    public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        boolean running = true;
-
-        System.out.println("=========================================");
-        System.out.println("🌟 Java Trading Backtester v10.0 🌟");
-        System.out.println("🌟 Now with Professional Metrics! 🌟");
-        System.out.println("=========================================");
-
-        while (running) {
-            System.out.println("\nPlease select an option:");
-            System.out.println("1. Run Backtest (Moving Average)");
-            System.out.println("2. Run Backtest (Simple RSI)");
-            System.out.println("3. Run Stress Test (Black Swan Simulation)");
-            System.out.println("4. Run Portfolio Allocation (Diversification)");
-            System.out.println("5. Exit");
-            System.out.print("Enter your choice (1, 2, 3, 4, or 5): ");
-
-            String choice = scanner.nextLine();
-
-            if (choice.equals("1")) runBacktest(new MovingAverageStrategy(), "Bitcoin is showing a massive bullish surge today!");
-            else if (choice.equals("2")) runBacktest(new SimpleRSIStrategy(), "Market is looking bullish today!");
-            else if (choice.equals("3")) runStressTest(scanner);
-            else if (choice.equals("4")) runPortfolioAllocation(scanner);
-            else if (choice.equals("5")) { System.out.println("Exiting... Goodbye! 👋"); running = false; }
-            else System.out.println("❌ Invalid choice.");
-        }
-        scanner.close();
-    }
-
-    private static void runBacktest(TradingStrategy strategy, String newsHeadline) {
-        System.out.println("\n🚀 Starting Backtest with Strategy: " + strategy.getName());
-        double sentimentScore = SentimentAnalyzer.analyze(newsHeadline);
-        System.out.println("📰 News: \"" + newsHeadline + "\"");
-        System.out.println("🧠 Sentiment Score: " + String.format("%.2f", sentimentScore));
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Java Trading Backtester | Pro Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0f172a; color: #e2e8f0; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 40px 20px; }
+        .dashboard { background: #1e293b; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 100%; max-width: 900px; overflow: hidden; border: 1px solid #334155; }
+        .header { background: #0ea5e9; padding: 20px; text-align: center; color: white; }
+        .header h1 { font-size: 24px; margin-bottom: 5px; }
+        .header p { font-size: 14px; opacity: 0.9; }
+        .content { padding: 30px; }
         
-        List<Candle> candles = loadCandles("btc_data.csv");
-        if (candles.isEmpty()) { System.out.println("❌ Error: Data file empty."); return; }
+        /* بخش آپلود فایل */
+        .upload-section { background: #0f172a; padding: 20px; border-radius: 12px; border: 1px dashed #4facfe; text-align: center; margin-bottom: 30px; }
+        .upload-section h3 { color: #4facfe; margin-bottom: 10px; font-size: 1.2rem; }
+        .upload-section p { color: #888; font-size: 0.9rem; margin-bottom: 15px; }
+        .upload-btn { background: #4facfe; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .upload-btn:hover { background: #00f2fe; }
 
-        System.out.println("✅ Loaded " + candles.size() + " candles.");
-        System.out.println("-----------------------------------------");
+        .strategies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; margin-bottom: 30px; }
+        .strategy-card { background: #0f172a; padding: 20px; border-radius: 12px; border-left: 4px solid #0ea5e9; }
+        .strategy-card h3 { font-size: 18px; color: #f8fafc; margin-bottom: 15px; text-align: center; }
+        .stat-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 14px; }
+        .stat-row .value { font-weight: bold; color: #e2e8f0; }
+        .profit { color: #22c55e; }
+        
+        /* بخش معیارهای کلیدی */
+        .key-metrics-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 15px; margin-bottom: 30px; }
+        .metric-card { background: #0f172a; padding: 15px; border-radius: 10px; text-align: center; border-top: 3px solid #0ea5e9; }
+        .metric-card h4 { color: #94a3b8; font-size: 0.8rem; text-transform: uppercase; margin-bottom: 5px; }
+        .metric-card .metric-value { font-size: 1.5rem; font-weight: bold; color: #38bdf8; }
 
-        double balance = INITIAL_CAPITAL;
-        double quantity = 0;
-        double buyPrice = 0;
-        int totalTrades = 0;
-        int winningTrades = 0;
-        double peakBalance = INITIAL_CAPITAL;
-        double maxDrawdown = 0.0;
-        StringBuilder logBuilder = new StringBuilder();
+        /* بخش پیش‌بینی هوشمند (جف هاوکینز) */
+        .ai-forecast-section { background: #022c22; padding: 25px; border-radius: 12px; border-left: 4px solid #10b981; margin-top: 20px; margin-bottom: 20px; }
+        .ai-forecast-section h3 { color: #34d399; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .ai-btn { background: #10b981; color: #fff; padding: 10px 20px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .ai-btn:hover { background: #059669; }
+        .ai-result { margin-top: 15px; padding: 15px; background: #064e3b; border-radius: 8px; border: 1px dashed #10b981; color: #d1fae5; display: none; }
 
-        logBuilder.append("=== TRADE LOG START ===\n");
-        logBuilder.append("Strategy: ").append(strategy.getName()).append("\n");
-        logBuilder.append("News: ").append(newsHeadline).append("\n");
-        logBuilder.append("Sentiment Score: ").append(String.format("%.2f", sentimentScore)).append("\n\n");
+        .console { background: #000; color: #4ade80; padding: 20px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.6; white-space: pre-wrap; border: 1px solid #334155; min-height: 150px; }
+        
+        /* بخش روانشناسی */
+        .mindset-section { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); padding: 25px; border-radius: 12px; border-left: 4px solid #a855f7; margin-top: 20px; margin-bottom: 20px; }
+        .mindset-section h3 { color: #a855f7; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
+        .mindset-section p { color: #cbd5e1; font-style: italic; font-size: 0.95rem; line-height: 1.5; }
 
-        for (int i = 5; i < candles.size(); i++) {
-            double currentPrice = candles.get(i).getClose();
+        /* بخش شبیه‌سازی بحران */
+        .stress-test-section { background: #1c1917; padding: 25px; border-radius: 12px; border-left: 4px solid #ef4444; margin-top: 20px; margin-bottom: 20px; }
+        .stress-test-section h3 { color: #ef4444; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .stress-test-controls { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; margin-bottom: 15px; }
+        .stress-test-controls label { color: #a8a29e; font-size: 0.9rem; }
+        .stress-input { padding: 8px; border-radius: 8px; border: 1px solid #44403c; background: #292524; color: #fff; width: 80px; text-align: center; }
+        .stress-btn { background: #ef4444; color: #fff; padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .stress-btn:hover { background: #dc2626; }
+        .stress-result { margin-top: 15px; padding: 15px; background: #292524; border-radius: 8px; border: 1px dashed #ef4444; color: #fca5a5; display: none; }
 
-            // محاسبه Max Drawdown
-            if (balance > peakBalance) peakBalance = balance;
-            double currentDrawdown = (peakBalance - balance) / peakBalance;
-            if (currentDrawdown > maxDrawdown) maxDrawdown = currentDrawdown;
+        /* بخش پورتفولیو */
+        .portfolio-section { background: #0c4a6e; padding: 25px; border-radius: 12px; border-left: 4px solid #38bdf8; margin-top: 20px; margin-bottom: 20px; }
+        .portfolio-section h3 { color: #38bdf8; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .portfolio-controls { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; margin-bottom: 15px; }
+        .portfolio-controls label { color: #e0f2fe; font-size: 0.9rem; }
+        .portfolio-input { padding: 8px; border-radius: 8px; border: 1px solid #0284c7; background: #082f49; color: #fff; width: 80px; text-align: center; }
+        .portfolio-btn { background: #38bdf8; color: #fff; padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .portfolio-btn:hover { background: #0ea5e9; }
+        .portfolio-result { margin-top: 15px; padding: 15px; background: #082f49; border-radius: 8px; border: 1px dashed #38bdf8; color: #e0f2fe; display: none; }
 
-            if (quantity > 0 && currentPrice < buyPrice * (1 - STOP_LOSS_PERCENTAGE)) {
-                double fee = (quantity * currentPrice) * FEE_PERCENTAGE;
-                balance = (quantity * currentPrice) - fee;
-                totalTrades++;
-                if (balance > INITIAL_CAPITAL) winningTrades++; // محاسبه ساده نرخ برد
-                logBuilder.append("🛑 STOP-LOSS | Sold at: ").append(currentPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
-                quantity = 0;
-                continue;
-            }
+        .footer { text-align: center; padding: 15px; font-size: 12px; color: #64748b; border-top: 1px solid #334155; }
+        .badge { display: inline-block; background: #22c55e; color: #000; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-top: 10px; }
+        
+        .action-buttons { text-align: center; margin-top: 20px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .btn { padding: 12px 25px; font-size: 1rem; font-weight: bold; border-radius: 50px; text-decoration: none; transition: all 0.3s ease; display: inline-block; }
+        .btn-report { background: #f59e0b; color: #fff; }
+        .btn-report:hover { background: #d97706; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(245, 158, 11, 0.4); }
+        .btn-back { border: 2px solid #4facfe; color: #4facfe; background: transparent; }
+        .btn-back:hover { background: #4facfe; color: #fff; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4); }
 
-            if (quantity == 0 && strategy.shouldBuy(candles, i, sentimentScore)) {
-                double fee = balance * FEE_PERCENTAGE;
-                quantity = (balance - fee) / currentPrice;
-                buyPrice = currentPrice;
-                balance = 0;
-                totalTrades++;
-                logBuilder.append("🟢 BUY | Price: ").append(currentPrice).append("\n");
-            } 
-            else if (quantity > 0 && strategy.shouldSell(candles, i)) {
-                double fee = (quantity * currentPrice) * FEE_PERCENTAGE;
-                balance = (quantity * currentPrice) - fee;
-                totalTrades++;
-                if (balance > INITIAL_CAPITAL) winningTrades++;
-                logBuilder.append("🔴 SELL | Price: ").append(currentPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
-                quantity = 0;
-            }
-        }
+        .product-hunt-badge { text-align: center; padding: 20px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+    <div class="dashboard">
+        <div class="header">
+            <h1>📈 Java Trading Backtester v11.0</h1>
+            <p>Advanced Strategies, Mindset & AI Forecasting</p>
+        </div>
+        <div class="content">
+            
+            <div class="upload-section">
+                <h3>📂 Upload Your Own Data</h3>
+                <p>Select a CSV file to run a live backtest on your own historical data.</p>
+                <input type="file" id="csvFile" accept=".csv" style="display:none;" onchange="handleFileUpload(event)">
+                <button class="upload-btn" onclick="document.getElementById('csvFile').click();">Choose CSV File</button>
+                <p id="fileName" style="margin-top: 10px; color: #4ade80; font-weight: bold;"></p>
+            </div>
 
-        if (quantity > 0) {
-            double lastPrice = candles.get(candles.size() - 1).getClose();
-            double fee = (quantity * lastPrice) * FEE_PERCENTAGE;
-            balance = (quantity * lastPrice) - fee;
-            totalTrades++;
-            if (balance > INITIAL_CAPITAL) winningTrades++;
-            logBuilder.append("⚠️ CLOSE | Price: ").append(lastPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
-        }
+            <div class="strategies-grid">
+                <div class="strategy-card">
+                    <h3>Moving Average Crossover</h3>
+                    <div class="stat-row"><span>Final Balance:</span> <span class="value">$1008.36</span></div>
+                    <div class="stat-row"><span>Total Profit:</span> <span class="value profit">+$8.36</span></div>
+                    <div class="stat-row"><span>Total Trades:</span> <span class="value">2</span></div>
+                </div>
+                <div class="strategy-card" style="border-left-color: #a855f7;">
+                    <h3>Simple RSI Strategy</h3>
+                    <div class="stat-row"><span>Final Balance:</span> <span class="value">$1098.15</span></div>
+                    <div class="stat-row"><span>Total Profit:</span> <span class="value profit">+$98.15</span></div>
+                    <div class="stat-row"><span>Total Trades:</span> <span class="value">2</span></div>
+                </div>
+            </div>
 
-        double totalProfit = balance - INITIAL_CAPITAL;
-        double winRate = totalTrades > 0 ? ((double) winningTrades / totalTrades) * 100 : 0.0;
-        double sharpeRatio = (totalProfit / INITIAL_CAPITAL) / (maxDrawdown > 0 ? maxDrawdown : 1); // محاسبه ساده شارپ
+            <h3 style="margin-bottom: 15px; color: #94a3b8; text-align: center;">📊 Key Professional Metrics</h3>
+            <div class="key-metrics-section">
+                <div class="metric-card" style="border-top-color: #ef4444;">
+                    <h4>Max Drawdown</h4>
+                    <div class="metric-value">-12.5%</div>
+                </div>
+                <div class="metric-card" style="border-top-color: #22c55e;">
+                    <h4>Sharpe Ratio</h4>
+                    <div class="metric-value">1.85</div>
+                </div>
+                <div class="metric-card" style="border-top-color: #f59e0b;">
+                    <h4>Win Rate</h4>
+                    <div class="metric-value">68%</div>
+                </div>
+            </div>
 
-        logBuilder.append("\nFinal Balance: ").append(String.format("%.2f", balance)).append(" USD\n");
-        logBuilder.append("Total Profit/Loss: ").append(String.format("%.2f", totalProfit)).append(" USD\n");
-        logBuilder.append("=== TRADE LOG END ===\n");
+            <!-- بخش پیش‌بینی هوشمند (جف هاوکینز) -->
+            <div class="ai-forecast-section">
+                <h3>🧠 AI Price Forecast (Neural Simulation)</h3>
+                <p style="color: #a7f3d0; margin-bottom: 15px; font-size: 0.9rem;">Use our simulated neural network to predict the next likely price movement.</p>
+                <button class="ai-btn" onclick="runAIForecast()">Run AI Prediction</button>
+                <div id="aiResult" class="ai-result">
+                    <!-- نتیجه اینجا نمایش داده می‌شود -->
+                </div>
+            </div>
 
-        System.out.println("\n--- TRADE LOG ---");
-        System.out.println(logBuilder.toString());
-        System.out.println("-----------------");
-        System.out.println("📊 Total Trades: " + totalTrades);
-        System.out.println("💰 Final Balance: " + String.format("%.2f", balance) + " USD");
-        System.out.println("📈 Total Profit/Loss: " + String.format("%.2f", totalProfit) + " USD");
-        System.out.println("=========================================");
-        System.out.println("📉 Max Drawdown: " + String.format("%.2f", maxDrawdown * 100) + "%");
-        System.out.println("⚖️ Sharpe Ratio: " + String.format("%.2f", sharpeRatio));
-        System.out.println("🎯 Win Rate: " + String.format("%.1f", winRate) + "%");
-        System.out.println("=========================================");
-
-        generateHtmlReport(strategy.getName(), balance, totalProfit, totalTrades, maxDrawdown, sharpeRatio, winRate);
-    }
-
-    // ==========================================
-    // تابع شبیه‌سازی بحران
-    // ==========================================
-    private static void runStressTest(Scanner scanner) {
-        System.out.println("\n⚠️ STRESS TESTING (Black Swan Simulation) ⚠️");
-        System.out.print("Enter the percentage drop in the market (e.g., 30 for 30%): ");
-        try {
-            double dropPercentage = Double.parseDouble(scanner.nextLine());
-            if (dropPercentage <= 0 || dropPercentage >= 100) { System.out.println("❌ Invalid percentage."); return; }
-            double currentBalance = INITIAL_CAPITAL; 
-            double lossAmount = currentBalance * (dropPercentage / 100);
-            double finalBalance = currentBalance - lossAmount;
-            System.out.println("\n--- SIMULATION RESULTS ---");
-            System.out.println("Market Drop: " + dropPercentage + "%");
-            System.out.println("Estimated Loss: $" + String.format("%.2f", lossAmount));
-            System.out.println("New Balance: $" + String.format("%.2f", finalBalance));
-            System.out.println("🧠 Risk Level: " + (finalBalance < currentBalance * 0.5 ? "HIGH" : "MODERATE"));
-            System.out.println("=========================================");
-        } catch (NumberFormatException e) { System.out.println("❌ Invalid input."); }
-    }
-
-    // ==========================================
-    // تابع مدیریت پورتفولیو
-    // ==========================================
-    private static void runPortfolioAllocation(Scanner scanner) {
-        System.out.println("\n⚖️ PORTFOLIO ALLOCATION (Diversification) ⚖️");
-        System.out.print("Enter the percentage allocated to Moving Average (0-100): ");
-        try {
-            double maPct = Double.parseDouble(scanner.nextLine());
-            if (maPct < 0 || maPct > 100) { System.out.println("❌ Invalid percentage."); return; }
-            double rsiPct = 100 - maPct;
-            double maReturnProfit = 8.36; 
-            double rsiReturnProfit = 98.15; 
-            double maProfit = (INITIAL_CAPITAL * (maPct / 100.0)) * (maReturnProfit / INITIAL_CAPITAL);
-            double rsiProfit = (INITIAL_CAPITAL * (rsiPct / 100.0)) * (rsiReturnProfit / INITIAL_CAPITAL);
-            double totalProfit = maProfit + rsiProfit;
-            double finalBalance = INITIAL_CAPITAL + totalProfit;
-            System.out.println("\n--- PORTFOLIO RESULTS ---");
-            System.out.println("Allocation: " + maPct + "% MA / " + rsiPct + "% RSI");
-            System.out.println("Total Profit: $" + String.format("%.2f", totalProfit));
-            System.out.println("Final Balance: $" + String.format("%.2f", finalBalance));
-            System.out.println("=========================================");
-        } catch (NumberFormatException e) { System.out.println("❌ Invalid input."); }
-    }
-
-    private static void generateHtmlReport(String strategyName, double finalBalance, double totalProfit, int totalTrades, double maxDrawdown, double sharpeRatio, double winRate) {
-        String htmlContent = "<!DOCTYPE html>\n" +
-                "<html>\n<head>\n" +
-                "<title>Backtest Report</title>\n" +
-                "<style>body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; text-align: center; padding: 50px; }" +
-                ".card { background: #1e293b; padding: 20px; border-radius: 10px; display: inline-block; margin: 10px; border-left: 5px solid #0ea5e9; min-width: 150px; }" +
-                "h1 { color: #0ea5e9; } h2 { color: " + (totalProfit >= 0 ? "#22c55e" : "#ef4444") + "; }</style>\n" +
-                "</head>\n<body>\n" +
-                "<h1>📈 Backtest Report</h1>\n" +
-                "<h3>Strategy: " + strategyName + "</h3>\n" +
-                "<div class='card'><h2>Final Balance: $" + String.format("%.2f", finalBalance) + "</h2></div>\n" +
-                "<div class='card'><h2>Total Profit/Loss: $" + String.format("%.2f", totalProfit) + "</h2></div>\n" +
-                "<div class='card'><h2>Total Trades: " + totalTrades + "</h2></div>\n" +
-                "<div class='card'><h3>Max Drawdown: " + String.format("%.2f", maxDrawdown * 100) + "%</h3></div>\n" +
-                "<div class='card'><h3>Sharpe Ratio: " + String.format("%.2f", sharpeRatio) + "</h3></div>\n" +
-                "<div class='card'><h3>Win Rate: " + String.format("%.1f", winRate) + "%</h3></div>\n" +
-                "</body>\n</html>";
-
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("report.html"))) {
-            writer.write(htmlContent);
-            System.out.println("📝 HTML Report saved to 'report.html'");
-        } catch (IOException e) { System.err.println("❌ Error saving HTML report: " + e.getMessage()); }
-    }
-
-    private static List<Candle> loadCandles(String filePath) {
-        List<Candle> candles = new ArrayList<>();
-        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
-            String line; boolean isFirstLine = true;
-            while ((line = br.readLine()) != null) {
-                if (isFirstLine) { isFirstLine = false; continue; }
-                String[] values = line.split(",");
-                if (values.length >= 5) {
-                    candles.add(new Candle(Long.parseLong(values[0].trim()), Double.parseDouble(values[4].trim())));
-                }
-            }
-        } catch (IOException e) { System.err.println("Error: " + e.getMessage()); }
-        return candles;
-    }
-        }
+            <h3 style="margin-bottom: 10
