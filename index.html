@@ -29,11 +29,11 @@
         .console { background: #000; color: #4ade80; padding: 20px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 14px; line-height: 1.6; white-space: pre-wrap; border: 1px solid #334155; min-height: 150px; }
         
         /* بخش روانشناسی */
-        .mindset-section { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); padding: 25px; border-radius: 12px; border-left: 4px solid #a855f7; margin-top: 30px; margin-bottom: 20px; }
+        .mindset-section { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); padding: 25px; border-radius: 12px; border-left: 4px solid #a855f7; margin-top: 20px; margin-bottom: 20px; }
         .mindset-section h3 { color: #a855f7; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; }
         .mindset-section p { color: #cbd5e1; font-style: italic; font-size: 0.95rem; line-height: 1.5; }
 
-        /* بخش شبیه‌سازی بحران (ناسیم طالب) */
+        /* بخش شبیه‌سازی بحران */
         .stress-test-section { background: #1c1917; padding: 25px; border-radius: 12px; border-left: 4px solid #ef4444; margin-top: 20px; margin-bottom: 20px; }
         .stress-test-section h3 { color: #ef4444; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
         .stress-test-controls { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; margin-bottom: 15px; }
@@ -42,6 +42,16 @@
         .stress-btn { background: #ef4444; color: #fff; padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
         .stress-btn:hover { background: #dc2626; }
         .stress-result { margin-top: 15px; padding: 15px; background: #292524; border-radius: 8px; border: 1px dashed #ef4444; color: #fca5a5; display: none; }
+
+        /* بخش پورتفولیو (ری دالیو) */
+        .portfolio-section { background: #0c4a6e; padding: 25px; border-radius: 12px; border-left: 4px solid #38bdf8; margin-top: 20px; margin-bottom: 20px; }
+        .portfolio-section h3 { color: #38bdf8; margin-bottom: 15px; display: flex; align-items: center; gap: 10px; }
+        .portfolio-controls { display: flex; gap: 15px; align-items: center; flex-wrap: wrap; margin-bottom: 15px; }
+        .portfolio-controls label { color: #e0f2fe; font-size: 0.9rem; }
+        .portfolio-input { padding: 8px; border-radius: 8px; border: 1px solid #0284c7; background: #082f49; color: #fff; width: 80px; text-align: center; }
+        .portfolio-btn { background: #38bdf8; color: #fff; padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .portfolio-btn:hover { background: #0ea5e9; }
+        .portfolio-result { margin-top: 15px; padding: 15px; background: #082f49; border-radius: 8px; border: 1px dashed #38bdf8; color: #e0f2fe; display: none; }
 
         .footer { text-align: center; padding: 15px; font-size: 12px; color: #64748b; border-top: 1px solid #334155; }
         .badge { display: inline-block; background: #22c55e; color: #000; padding: 4px 10px; border-radius: 20px; font-size: 12px; font-weight: bold; margin-top: 10px; }
@@ -59,8 +69,8 @@
 <body>
     <div class="dashboard">
         <div class="header">
-            <h1>📈 Java Trading Backtester v8.0</h1>
-            <p>Advanced Strategies, Mindset & Risk Management</p>
+            <h1>📈 Java Trading Backtester v9.0</h1>
+            <p>Advanced Strategies, Mindset & Portfolio Management</p>
         </div>
         <div class="content">
             
@@ -108,6 +118,22 @@
                 <span class="badge">✅ Status: Passed</span>
             </div>
 
+            <!-- بخش پورتفولیو (نظر ری دالیو) -->
+            <div class="portfolio-section">
+                <h3>⚖️ Portfolio Allocation (Ray Dalio)</h3>
+                <p style="color: #bae6fd; margin-bottom: 15px; font-size: 0.9rem;">Diversify your capital between strategies to reduce risk.</p>
+                
+                <div class="portfolio-controls">
+                    <label>MA Allocation (%)</label>
+                    <input type="number" id="maAllocation" class="portfolio-input" value="50" min="0" max="100">
+                    <button class="portfolio-btn" onclick="calculatePortfolio()">Calculate Portfolio</button>
+                </div>
+
+                <div id="portfolioResult" class="portfolio-result">
+                    <!-- نتیجه اینجا نمایش داده می‌شود -->
+                </div>
+            </div>
+
             <!-- بخش شبیه‌سازی بحران (نظر ناسیم طالب) -->
             <div class="stress-test-section">
                 <h3>⚠️ Stress Testing (Black Swan Events)</h3>
@@ -147,7 +173,6 @@
         </div>
     </div>
 
-    <!-- اسکریپت‌ها -->
     <script>
         function handleFileUpload(event) {
             const file = event.target.files[0];
@@ -160,18 +185,49 @@
             const dropPct = document.getElementById('dropPercentage').value;
             const resultDiv = document.getElementById('stressResult');
             
-            // محاسبه افت سرمایه (شبیه‌سازی ساده)
             const currentBalance = 1098.15;
             const simulatedLoss = currentBalance * (dropPct / 100);
             const finalBalance = currentBalance - simulatedLoss;
 
-            // نمایش نتیجه
             resultDiv.style.display = 'block';
             resultDiv.innerHTML = `
                 <strong>📉 Simulation Results:</strong><br><br>
                 If the market drops by <strong>${dropPct}%</strong> without a stop-loss trigger:<br>
                 Your portfolio would lose <strong style="color: #ef4444;">$${simulatedLoss.toFixed(2)}</strong>.<br>
                 New Balance: <strong>$${finalBalance.toFixed(2)}</strong>
+            `;
+        }
+
+        function calculatePortfolio() {
+            const maPct = parseFloat(document.getElementById('maAllocation').value);
+            const rsiPct = 100 - maPct;
+            
+            if (isNaN(maPct) || maPct < 0 || maPct > 100) {
+                alert("Please enter a valid percentage between 0 and 100.");
+                return;
+            }
+
+            const resultDiv = document.getElementById('portfolioResult');
+            
+            // بازدهی فرضی هر استراتژی
+            const maReturn = 8.36; // سود استراتژی MA
+            const rsiReturn = 98.15; // سود استراتژی RSI
+            const totalCapital = 1000.0;
+
+            // محاسبه سود بر اساس تخصیص سرمایه
+            const maProfit = (totalCapital * (maPct / 100)) * (maReturn / totalCapital);
+            const rsiProfit = (totalCapital * (rsiPct / 100)) * (rsiReturn / totalCapital);
+            const totalProfit = maProfit + rsiProfit;
+            const finalBalance = totalCapital + totalProfit;
+
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `
+                <strong>⚖️ Portfolio Results:</strong><br><br>
+                <strong>${maPct}% Moving Average</strong> -> Profit: $${maProfit.toFixed(2)}<br>
+                <strong>${rsiPct}% Simple RSI</strong> -> Profit: $${rsiProfit.toFixed(2)}<br>
+                <hr style="border-color: #0ea5e9; margin: 10px 0;">
+                Total Portfolio Profit: <strong style="color: #22c55e;">$${totalProfit.toFixed(2)}</strong><br>
+                Final Balance: <strong>$${finalBalance.toFixed(2)}</strong>
             `;
         }
     </script>
