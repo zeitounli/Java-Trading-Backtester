@@ -1,4 +1,9 @@
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.File;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -6,26 +11,29 @@ import java.util.Random;
 import java.util.Scanner;
 
 // ==========================================
-// کلاس اصلی (v32.0 - Hybrid Live Edition)
+// کلاس اصلی (v33.0 - Data Logger Edition)
 // ==========================================
 public class Main {
     static double globalImpactDonations = 350.0;
-    static double simulatedPrice = 65000.0; // قیمت پایه برای شبیه‌سازی
+    static double simulatedPrice = 65000.0;
+    static final String HISTORY_FILE = "live_history.csv"; // نام فایل ذخیره‌سازی
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         boolean running = true;
 
         System.out.println("=================================================");
-        System.out.println("🌟 Global Super Trader v32.0 (Hybrid LIVE) 🌟");
+        System.out.println("🌟 Global Super Trader v33.0 (Data Logger) 🌟");
         System.out.println("=================================================");
         System.out.println("⚠️ RISK WARNING: Only trade what you can afford to lose.");
-        System.out.println("🛡️ ETHICAL COMMITMENT: Logic over Greed.");
+        
+        // ساخت هدر فایل اگر وجود نداشته باشه
+        createHistoryFileIfNeeded();
 
         String mood = askMood(scanner);
 
         while (running) {
-            System.out.println("\n1. 📈 Get Live BTC Price (Hybrid Mode)");
+            System.out.println("\n1. 📈 Get Live Price & Save to History");
             System.out.println("2. 🧬 AI Genetic Optimizer (10,000 tests)");
             System.out.println("3. 🌌 Quantum Multiverse Simulator");
             System.out.println("4. 🔮 Quantum Oracle (Future Prediction)");
@@ -42,7 +50,7 @@ public class Main {
                         if (mood.equals("Anxious") || mood.equals("Greedy")) {
                             System.out.println("❌ AI Warning: You are not in a good mental state to trade today.");
                         } else {
-                            fetchHybridLivePrice();
+                            fetchAndSaveLivePrice();
                         }
                         break;
                     case "2":
@@ -61,7 +69,7 @@ public class Main {
                         showGlobalImpact();
                         break;
                     case "7":
-                        System.out.println("\n🛑 SAFE HEART ACTIVATED. Trading paused. 'Trust in God.'");
+                        System.out.println("\n🛑 SAFE HEART ACTIVATED.");
                         break;
                     case "8":
                         System.out.println("Exiting... 👋");
@@ -80,67 +88,87 @@ public class Main {
     }
 
     // ==========================================
-    // تابع هوشمند: اول اینترنت، اگر نشد شبیه‌سازی
+    // ۱. گرفتن قیمت و ذخیره در فایل
     // ==========================================
-    private static void fetchHybridLivePrice() {
+    private static void fetchAndSaveLivePrice() {
         System.out.println("\n📡 Connecting to Exchange API...");
+        double finalPrice = 0.0;
+        String status = "";
+
         try {
-            // تلاش برای اتصال به KuCoin
             URL url = new URL("https://api.kucoin.com/api/v1/market/orderbook/level1?symbol=BTC-USDT");
             HttpURLConnection conn = (HttpURLConnection) url.openConnection();
             conn.setRequestMethod("GET");
-            conn.setConnectTimeout(3000); // ۳ ثانیه صبر می‌کنه
+            conn.setConnectTimeout(3000);
             conn.setReadTimeout(3000);
 
-            int responseCode = conn.getResponseCode();
-            if (responseCode == 200) {
+            if (conn.getResponseCode() == 200) {
                 BufferedReader in = new BufferedReader(new InputStreamReader(conn.getInputStream()));
-                String inputLine;
                 StringBuilder response = new StringBuilder();
-                while ((inputLine = in.readLine()) != null) {
-                    response.append(inputLine);
-                }
+                String inputLine;
+                while ((inputLine = in.readLine()) != null) response.append(inputLine);
                 in.close();
 
                 String json = response.toString();
-                String price = json.split("\"price\":\"")[1].split("\"")[0];
-
-                System.out.println("=================================================");
-                System.out.println("💰 [ONLINE] LIVE BTC/USDT PRICE: $" + price);
-                System.out.println("⏱️ Time: " + java.time.LocalTime.now());
-                System.out.println("=================================================");
-                System.out.println("🧠 Mindset: The market is alive. Stay calm.");
-                simulatedPrice = Double.parseDouble(price); // آپدیت قیمت پایه
+                String priceStr = json.split("\"price\":\"")[1].split("\"")[0];
+                finalPrice = Double.parseDouble(priceStr);
+                status = "ONLINE";
+                simulatedPrice = finalPrice;
             } else {
-                fallbackToSimulation();
+                finalPrice = fallbackToSimulation();
+                status = "SIMULATION";
             }
         } catch (Exception e) {
-            // اگر خطا داد (مثلاً فیلتر بود یا اینترنت نبود)، میره سراغ شبیه‌ساز
-            fallbackToSimulation();
+            finalPrice = fallbackToSimulation();
+            status = "SIMULATION";
         }
+
+        // نمایش نتیجه
+        System.out.println("=================================================");
+        System.out.printf("💰 [%s] BTC/USDT PRICE: $%.2f\n", status, finalPrice);
+        System.out.println("⏱️ Time: " + java.time.LocalTime.now());
+        System.out.println("=================================================");
+
+        // ذخیره در فایل
+        saveToHistory(finalPrice, status);
     }
 
-    // تابع پشتیبان (اگر اینترنت قطع بود)
-    private static void fallbackToSimulation() {
+    private static double fallbackToSimulation() {
         System.out.println("⚠️ Network unavailable. Switching to Hybrid Simulation Mode...");
         Random rand = new Random();
-        
-        // شبیه‌سازی تغییرات قیمت (مثل بازار واقعی)
         for (int i = 0; i < 3; i++) {
-            simulatedPrice += (rand.nextDouble() - 0.5) * 100; // نوسان ۵۰ دلاری
+            simulatedPrice += (rand.nextDouble() - 0.5) * 100;
             try { Thread.sleep(800); } catch (InterruptedException ex) {}
         }
-
-        System.out.println("=================================================");
-        System.out.println("💰 [SIMULATION] LIVE BTC/USDT PRICE: $" + String.format("%.2f", simulatedPrice));
-        System.out.println("⏱️ Time: " + java.time.LocalTime.now());
-        System.out.println("📡 Status: Simulated Feed (Real-time changes)");
-        System.out.println("=================================================");
-        System.out.println("🧠 Mindset: When the connection fails, the wise man simulates and prepares.");
+        return simulatedPrice;
     }
 
     // ==========================================
-    // بقیه توابع (کوانتومی، ژنتیک و...)
+    // ۲. توابع فایل (ساخت هدر و ذخیره‌سازی)
+    // ==========================================
+    private static void createHistoryFileIfNeeded() {
+        File file = new File(HISTORY_FILE);
+        if (!file.exists()) {
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(file))) {
+                writer.write("Timestamp,Price,Status\n"); // هدر CSV
+            } catch (IOException e) {
+                System.out.println("❌ Could not create history file.");
+            }
+        }
+    }
+
+    private static void saveToHistory(double price, String status) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(HISTORY_FILE, true))) {
+            String timestamp = java.time.LocalDateTime.now().toString();
+            writer.write(timestamp + "," + String.format("%.2f", price) + "," + status + "\n");
+            System.out.println("💾 Data saved to " + HISTORY_FILE);
+        } catch (IOException e) {
+            System.out.println("❌ Error saving data to history file.");
+        }
+    }
+
+    // ==========================================
+    // ۳. بقیه توابع (کوانتومی، ژنتیک و...)
     // ==========================================
     private static void runMultiverseSimulator() {
         System.out.println("\n🌌 QUANTUM MULTIVERSE SIMULATOR");
