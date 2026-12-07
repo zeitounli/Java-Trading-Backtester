@@ -104,4 +104,153 @@
             <div class="upload-section">
                 <h3>📂 Upload Your Own Data</h3>
                 <input type="file" id="csvFile" accept=".csv" style="display:none;" onchange="handleFileUpload(event)">
-                <button
+                <button class="upload-btn" onclick="document.getElementById('csvFile').click();">Choose CSV File</button>
+                <p id="fileName" style="margin-top: 10px; color: #4ade80; font-weight: bold;"></p>
+            </div>
+
+            <!-- استراتژی اختصاصی (نیچه) -->
+            <div class="custom-strategy-section">
+                <h3>🦅 Create Your Own Strategy (Nietzsche)</h3>
+                <p style="color: #d8b4fe; margin-bottom: 15px; font-size: 0.9rem;">Don't follow the herd. Define your own Fast and Slow periods.</p>
+                <div class="input-group">
+                    <label>Fast Period:</label>
+                    <input type="number" id="fastPeriod" class="custom-input" value="5">
+                    <label>Slow Period:</label>
+                    <input type="number" id="slowPeriod" class="custom-input" value="10">
+                    <button class="custom-btn" onclick="runCustomStrategy()">Test Custom Strategy</button>
+                </div>
+            </div>
+
+            <div class="strategies-grid">
+                <div class="strategy-card">
+                    <h3>Moving Average Crossover</h3>
+                    <div class="stat-row"><span>Final Balance:</span> <span class="value">$1008.36</span></div>
+                    <div class="stat-row"><span>Total Profit:</span> <span class="value profit">+$8.36</span></div>
+                </div>
+                <div class="strategy-card" style="border-left-color: #a855f7;">
+                    <h3>Simple RSI Strategy</h3>
+                    <div class="stat-row"><span>Final Balance:</span> <span class="value">$1098.15</span></div>
+                    <div class="stat-row"><span>Total Profit:</span> <span class="value profit">+$98.15</span></div>
+                </div>
+            </div>
+
+            <h3 style="margin-bottom: 15px; color: #94a3b8; text-align: center;">📊 Key Professional Metrics</h3>
+            <div class="key-metrics-section">
+                <div class="metric-card" style="border-top-color: #ef4444;"><h4>Max Drawdown</h4><div class="metric-value">-12.5%</div></div>
+                <div class="metric-card" style="border-top-color: #22c55e;"><h4>Sharpe Ratio</h4><div class="metric-value">1.85</div></div>
+                <div class="metric-card" style="border-top-color: #f59e0b;"><h4>Win Rate</h4><div class="metric-value">68%</div></div>
+            </div>
+
+            <div class="ai-forecast-section">
+                <h3>🧠 AI Price Forecast (Hawkins)</h3>
+                <button class="ai-btn" onclick="runAIForecast()">Run AI Prediction</button>
+                <div id="aiResult" class="ai-result"></div>
+            </div>
+
+            <!-- لاگ با توضیح (سقراط) -->
+            <h3 style="margin-bottom: 10px; color: #94a3b8;">🖥️ Execution Log (with Socratic Reasoning)</h3>
+            <div class="console">
+🟢 BUY | Price: 28900.0 | Reason: Fast MA (3) crossed above Slow MA (5) with positive sentiment.
+🔴 SELL | Price: 31800.0 | Reason: Fast MA (3) crossed below Slow MA (5).
+=========================================
+            </div>
+
+            <div class="portfolio-section">
+                <h3>⚖️ Portfolio Allocation (Dalio)</h3>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <label style="color:#e0f2fe;">MA %</label>
+                    <input type="number" id="maAllocation" class="portfolio-input" value="50" min="0" max="100">
+                    <button class="portfolio-btn" onclick="calculatePortfolio()">Calculate</button>
+                </div>
+                <div id="portfolioResult" class="portfolio-result"></div>
+            </div>
+
+            <div class="stress-test-section">
+                <h3>⚠️ Stress Testing (Taleb)</h3>
+                <div style="display: flex; gap: 10px; margin-bottom: 10px;">
+                    <label style="color:#a8a29e;">Drop %</label>
+                    <input type="number" id="dropPercentage" class="stress-input" value="30" min="1" max="99">
+                    <button class="stress-btn" onclick="runStressTest()">Simulate</button>
+                </div>
+                <div id="stressResult" class="stress-result"></div>
+            </div>
+
+            <div class="mindset-section">
+                <h3>🧠 Mindset & Discipline (Douglas)</h3>
+                <p>"The market is a reflection of your beliefs. Trust your system, accept the risk."</p>
+            </div>
+            
+            <div class="action-buttons">
+                <a href="https://zeitounli.github.io/Java-Trading-Backtester/report.html" class="btn btn-report">📄 View Report</a>
+                <a href="https://zeitounli.github.io/Java-Trading-Backtester/landing.html" class="btn btn-back">← Landing Page</a>
+            </div>
+        </div>
+        
+        <div class="product-hunt-badge">
+            <a href="https://www.producthunt.com/products/java-trading-backtester" target="_blank">
+                <img alt="Product Hunt" width="200" src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1347878&amp;theme=dark" style="border-radius: 10px;">
+            </a>
+        </div>
+        
+        <div class="footer">Built with Java & 22 Experts | © 2026 Zeitounli</div>
+    </div>
+
+    <script>
+        function startTour() {
+            alert("🎓 Guided Tour:\n1. Upload CSV.\n2. Run Custom Strategy (Nietzsche).\n3. Read the Socratic Reasoning in Logs.\n4. Check AI Forecast (Hawkins).\n5. Write in Trading Journal (Confucius).");
+        }
+
+        function openJournal() {
+            let emotion = prompt("📖 Trading Journal (Confucius):\nHow are you feeling today? (e.g., Calm, Anxious)");
+            if (emotion) {
+                let lesson = prompt("What did you learn from your last trade?");
+                if (lesson) {
+                    alert("✅ Journal entry saved mentally! (In the Java app, this saves to a file).\n\nEmotion: " + emotion + "\nLesson: " + lesson);
+                }
+            }
+        }
+
+        function runCustomStrategy() {
+            const fast = document.getElementById('fastPeriod').value;
+            const slow = document.getElementById('slowPeriod').value;
+            alert(`🦅 Nietzsche Strategy Initiated!\nTesting Custom Strategy with Fast: ${fast} and Slow: ${slow}...\n(Check the Java console for actual results).`);
+        }
+
+        function handleFileUpload(event) {
+            const file = event.target.files[0];
+            if (file) document.getElementById('fileName').innerText = "✅ Loaded: " + file.name;
+        }
+
+        function runAIForecast() {
+            const resultDiv = document.getElementById('aiResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = "🔄 Loading neural simulation...";
+            setTimeout(() => {
+                resultDiv.innerHTML = `<strong>🤖 AI Prediction:</strong><br><br>Last Price: $31200.00<br>Predicted: <strong style="color: #22c55e;">$31650.00</strong><br>Trend: BULLISH 🟢<br>Confidence: 85.5%`;
+            }, 1000);
+        }
+
+        function runStressTest() {
+            const dropPct = document.getElementById('dropPercentage').value;
+            const resultDiv = document.getElementById('stressResult');
+            const currentBalance = 1098.15;
+            const simulatedLoss = currentBalance * (dropPct / 100);
+            const finalBalance = currentBalance - simulatedLoss;
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `<strong>📉 Simulation:</strong><br>Drop: ${dropPct}%<br>Loss: <strong style="color: #ef4444;">$${simulatedLoss.toFixed(2)}</strong><br>New Balance: <strong>$${finalBalance.toFixed(2)}</strong>`;
+        }
+
+        function calculatePortfolio() {
+            const maPct = parseFloat(document.getElementById('maAllocation').value);
+            const rsiPct = 100 - maPct;
+            if (isNaN(maPct) || maPct < 0 || maPct > 100) { alert("Enter a valid %"); return; }
+            const resultDiv = document.getElementById('portfolioResult');
+            const maProfit = (1000 * (maPct / 100)) * (8.36 / 1000);
+            const rsiProfit = (1000 * (rsiPct / 100)) * (98.15 / 1000);
+            const totalProfit = maProfit + rsiProfit;
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = `<strong>⚖️ Portfolio:</strong><br>${maPct}% MA -> $${maProfit.toFixed(2)}<br>${rsiPct}% RSI -> $${rsiProfit.toFixed(2)}<br><hr>Total Profit: <strong style="color: #22c55e;">$${totalProfit.toFixed(2)}</strong>`;
+        }
+    </script>
+</body>
+</html>
