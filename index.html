@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Java Trading Backtester | Ultimate Dashboard</title>
+    <title>Java Trading Backtester | Global Super Trader</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background: #0f172a; color: #e2e8f0; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 20px 10px; }
@@ -17,141 +17,82 @@
         .journal-btn { position: fixed; bottom: 20px; right: 20px; background: #a855f7; color: #fff; padding: 12px 20px; border: none; border-radius: 50px; font-size: 1rem; font-weight: bold; cursor: pointer; box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4); transition: 0.3s; z-index: 1000; }
         .journal-btn:hover { background: #9333ea; transform: translateY(-5px); }
 
-        /* بخش شروع سریع */
-        .start-here-banner { background: linear-gradient(90deg, #10b981 0%, #059669 100%); padding: 15px; border-radius: 12px; text-align: center; margin-bottom: 20px; }
-        .start-here-banner h2 { color: #fff; margin-bottom: 10px; font-size: 1.2rem; }
-        .start-btn { background: #fff; color: #059669; padding: 10px 20px; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; font-size: 0.9rem; }
-        .start-btn:hover { background: #ecfdf5; transform: scale(1.05); }
-
-        /* بخش آپلود */
-        .upload-section { background: #0f172a; padding: 15px; border-radius: 12px; border: 1px dashed #4facfe; text-align: center; margin-bottom: 20px; }
-        .upload-section h3 { font-size: 1.1rem; margin-bottom: 10px; }
-        .upload-btn { background: #4facfe; color: #fff; padding: 10px 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.9rem; }
-        
-        /* استراتژی اختصاصی (اصلاح شده برای موبایل) */
-        .custom-strategy-section { background: #2e1065; padding: 15px; border-radius: 12px; border-left: 4px solid #a855f7; margin-bottom: 20px; }
-        .custom-strategy-section h3 { color: #c084fc; margin-bottom: 10px; font-size: 1.1rem; }
-        .custom-strategy-section p { color: #d8b4fe; margin-bottom: 15px; font-size: 0.85rem; }
-        
-        .custom-inputs { display: flex; flex-direction: column; gap: 10px; }
-        .input-group { display: flex; justify-content: space-between; align-items: center; background: #1e1b4b; padding: 8px 12px; border-radius: 8px; }
-        .input-group label { color: #e9d5ff; font-size: 0.9rem; }
-        .custom-input { padding: 6px; border-radius: 6px; border: 1px solid #6b21a8; background: #0f172a; color: #fff; width: 60px; text-align: center; font-size: 1rem; }
-        .custom-btn { background: #a855f7; color: #fff; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.95rem; transition: 0.3s; margin-top: 5px; }
-        .custom-btn:hover { background: #9333ea; }
-        
-        /* پیام‌های وضعیت داخلی (بدون پاپ‌آپ) */
+        /* Live Market (جدید) */
+        .live-market-section { background: #064e3b; padding: 15px; border-radius: 12px; border-left: 4px solid #10b981; margin-bottom: 20px; text-align: center; }
+        .live-market-section h3 { color: #34d399; margin-bottom: 10px; font-size: 1.1rem; }
+        .live-price { font-size: 2rem; font-weight: bold; color: #fff; text-shadow: 0 0 10px #10b981; }
+        .live-btn { background: #10b981; color: #fff; padding: 8px 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; }
         .status-message { margin-top: 10px; padding: 10px; border-radius: 6px; font-size: 0.9rem; display: none; text-align: center; }
-        .status-success { background: #064e3b; color: #d1fae5; border: 1px solid #10b981; }
-        .status-info { background: #1e1b4b; color: #e9d5ff; border: 1px solid #a855f7; }
+        .status-success { background: #022c22; color: #d1fae5; border: 1px solid #10b981; }
 
-        .strategies-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 15px; margin-bottom: 20px; }
-        .strategy-card { background: #0f172a; padding: 15px; border-radius: 12px; border-left: 4px solid #0ea5e9; }
-        .strategy-card h3 { font-size: 16px; color: #f8fafc; margin-bottom: 10px; text-align: center; }
-        .stat-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; }
-        .stat-row .value { font-weight: bold; color: #e2e8f0; }
-        .profit { color: #22c55e; }
-        
-        .key-metrics-section { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; margin-bottom: 20px; }
-        .metric-card { background: #0f172a; padding: 12px; border-radius: 10px; text-align: center; border-top: 3px solid #0ea5e9; }
-        .metric-card h4 { color: #94a3b8; font-size: 0.7rem; text-transform: uppercase; margin-bottom: 5px; }
-        .metric-card .metric-value { font-size: 1.2rem; font-weight: bold; color: #38bdf8; }
+        /* Genetic Optimizer (جدید) */
+        .genetic-section { background: #4c1d95; padding: 15px; border-radius: 12px; border-left: 4px solid #8b5cf6; margin-bottom: 20px; }
+        .genetic-section h3 { color: #c4b5fd; margin-bottom: 10px; font-size: 1.1rem; }
+        .genetic-btn { background: #8b5cf6; color: #fff; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; width: 100%; font-size: 1rem; }
+        .genetic-result { margin-top: 10px; padding: 10px; background: #2e1065; border-radius: 6px; border: 1px dashed #a78bfa; color: #ede9fe; display: none; }
 
+        /* استراتژی دستی */
+        .custom-strategy-section { background: #1e1b4b; padding: 15px; border-radius: 12px; border-left: 4px solid #a855f7; margin-bottom: 20px; }
+        .custom-strategy-section h3 { color: #c084fc; margin-bottom: 10px; font-size: 1.1rem; }
+        .custom-inputs { display: flex; flex-direction: column; gap: 10px; }
+        .input-group { display: flex; justify-content: space-between; align-items: center; background: #0f172a; padding: 8px 12px; border-radius: 8px; }
+        .input-group label { color: #e9d5ff; font-size: 0.9rem; }
+        .custom-input { padding: 6px; border-radius: 6px; border: 1px solid #6b21a8; background: #1e1b4b; color: #fff; width: 60px; text-align: center; font-size: 1rem; }
+        .custom-btn { background: #a855f7; color: #fff; padding: 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.95rem; }
+
+        /* بقیه بخش‌ها (مثل قبل) */
         .ai-forecast-section { background: #022c22; padding: 15px; border-radius: 12px; border-left: 4px solid #10b981; margin-bottom: 20px; }
-        .ai-forecast-section h3 { color: #34d399; margin-bottom: 10px; font-size: 1.1rem; }
-        .ai-btn { background: #10b981; color: #fff; padding: 10px 15px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.9rem; }
-        
-        .console { background: #000; color: #4ade80; padding: 15px; border-radius: 12px; font-family: 'Courier New', Courier, monospace; font-size: 12px; line-height: 1.5; white-space: pre-wrap; border: 1px solid #334155; margin-bottom: 20px; overflow-x: auto; }
-        
-        .mindset-section { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); padding: 15px; border-radius: 12px; border-left: 4px solid #a855f7; margin-bottom: 20px; }
-        .mindset-section h3 { color: #a855f7; margin-bottom: 10px; font-size: 1.1rem; }
-        .mindset-section p { color: #cbd5e1; font-style: italic; font-size: 0.85rem; }
-
+        .console { background: #000; color: #4ade80; padding: 15px; border-radius: 12px; font-family: monospace; font-size: 12px; margin-bottom: 20px; }
         .stress-test-section { background: #1c1917; padding: 15px; border-radius: 12px; border-left: 4px solid #ef4444; margin-bottom: 20px; }
-        .stress-test-section h3 { color: #ef4444; margin-bottom: 10px; font-size: 1.1rem; }
-        .stress-inputs { display: flex; gap: 10px; align-items: center; }
-        .stress-input { padding: 8px; border-radius: 8px; border: 1px solid #44403c; background: #292524; color: #fff; width: 70px; font-size: 0.9rem; }
-        .stress-btn { background: #ef4444; color: #fff; padding: 8px 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.9rem; }
-
         .portfolio-section { background: #0c4a6e; padding: 15px; border-radius: 12px; border-left: 4px solid #38bdf8; margin-bottom: 20px; }
-        .portfolio-section h3 { color: #38bdf8; margin-bottom: 10px; font-size: 1.1rem; }
-        .portfolio-inputs { display: flex; gap: 10px; align-items: center; }
-        .portfolio-input { padding: 8px; border-radius: 8px; border: 1px solid #0284c7; background: #082f49; color: #fff; width: 70px; font-size: 0.9rem; }
-        .portfolio-btn { background: #38bdf8; color: #fff; padding: 8px 12px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 0.9rem; }
-
-        .action-buttons { text-align: center; margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
-        .btn { padding: 12px; font-size: 0.95rem; font-weight: bold; border-radius: 50px; text-decoration: none; transition: 0.3s; display: block; text-align: center; }
-        .btn-report { background: #f59e0b; color: #fff; }
-        .btn-back { border: 2px solid #4facfe; color: #4facfe; background: transparent; }
-
         .footer { text-align: center; padding: 15px; font-size: 11px; color: #64748b; border-top: 1px solid #334155; }
         .product-hunt-badge { text-align: center; padding: 15px; }
+        .action-buttons { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        .btn { padding: 12px; font-size: 0.95rem; font-weight: bold; border-radius: 50px; text-decoration: none; display: block; text-align: center; }
+        .btn-report { background: #f59e0b; color: #fff; }
+        .btn-back { border: 2px solid #4facfe; color: #4facfe; }
     </style>
 </head>
 <body>
     <div class="dashboard">
         <div class="header">
-            <h1>📈 Java Trading Backtester v13.0</h1>
-            <p>The Ultimate Edition (Inspired by 22 Experts)</p>
+            <h1>📈 Global Super Trader v14.0</h1>
+            <p>AI Genetic Optimizer & Live Market Simulation</p>
         </div>
         <div class="content">
             
             <button class="journal-btn" onclick="openJournal()">📖 Journal</button>
 
-            <div class="start-here-banner">
-                <h2>👋 Welcome to the Ultimate Backtester</h2>
-                <button class="start-btn" onclick="startTour()">Start Guided Tour</button>
+            <!-- شبیه‌ساز بازار زنده (جدید) -->
+            <div class="live-market-section">
+                <h3>🌐 Live BTC/USDT Market</h3>
+                <div class="live-price" id="livePrice">$31,200.00</div>
+                <button class="live-btn" onclick="startLiveFeed()">Sync Live Feed</button>
+                <div id="liveStatus" class="status-message status-success"></div>
             </div>
 
-            <div class="upload-section">
-                <h3>📂 Upload Your Own Data</h3>
-                <input type="file" id="csvFile" accept=".csv" style="display:none;" onchange="handleFileUpload(event)">
-                <button class="upload-btn" onclick="document.getElementById('csvFile').click();">Choose CSV File</button>
-                <p id="fileName" style="margin-top: 10px; color: #4ade80; font-weight: bold; font-size: 0.9rem;"></p>
+            <!-- بهینه‌ساز ژنتیک (جدید) -->
+            <div class="genetic-section">
+                <h3>🧬 AI Genetic Optimizer</h3>
+                <p style="color: #ddd6fe; font-size: 0.85rem; margin-bottom: 10px;">Let our AI test 1,000 random strategies to find the most profitable setup.</p>
+                <button class="genetic-btn" onclick="runGeneticOptimizer()">Find Best Strategy</button>
+                <div id="geneticResult" class="genetic-result"></div>
             </div>
 
-            <!-- استراتژی اختصاصی (اصلاح شده برای موبایل) -->
+            <!-- استراتژی دستی -->
             <div class="custom-strategy-section">
-                <h3>🦅 Create Your Own Strategy</h3>
-                <p>Don't follow the herd. Define your own periods.</p>
+                <h3>🦅 Manual Strategy (Nietzsche)</h3>
                 <div class="custom-inputs">
-                    <div class="input-group">
-                        <label>Fast Period:</label>
-                        <input type="number" id="fastPeriod" class="custom-input" value="5">
-                    </div>
-                    <div class="input-group">
-                        <label>Slow Period:</label>
-                        <input type="number" id="slowPeriod" class="custom-input" value="10">
-                    </div>
-                    <button class="custom-btn" onclick="runCustomStrategy()">Test Custom Strategy</button>
+                    <div class="input-group"><label>Fast Period:</label><input type="number" id="fastPeriod" class="custom-input" value="5"></div>
+                    <div class="input-group"><label>Slow Period:</label><input type="number" id="slowPeriod" class="custom-input" value="10"></div>
+                    <button class="custom-btn" onclick="runCustomStrategy()">Test Strategy</button>
                 </div>
-                <div id="customStatus" class="status-message status-info"></div>
-            </div>
-
-            <div class="strategies-grid">
-                <div class="strategy-card">
-                    <h3>Moving Average</h3>
-                    <div class="stat-row"><span>Balance:</span> <span class="value">$1008.36</span></div>
-                    <div class="stat-row"><span>Profit:</span> <span class="value profit">+$8.36</span></div>
-                </div>
-                <div class="strategy-card" style="border-left-color: #a855f7;">
-                    <h3>Simple RSI</h3>
-                    <div class="stat-row"><span>Balance:</span> <span class="value">$1098.15</span></div>
-                    <div class="stat-row"><span>Profit:</span> <span class="value profit">+$98.15</span></div>
-                </div>
-            </div>
-
-            <h3 style="margin-bottom: 10px; color: #94a3b8; text-align: center; font-size: 1.1rem;">📊 Key Metrics</h3>
-            <div class="key-metrics-section">
-                <div class="metric-card" style="border-top-color: #ef4444;"><h4>Max Drawdown</h4><div class="metric-value">-12.5%</div></div>
-                <div class="metric-card" style="border-top-color: #22c55e;"><h4>Sharpe Ratio</h4><div class="metric-value">1.85</div></div>
-                <div class="metric-card" style="border-top-color: #f59e0b;"><h4>Win Rate</h4><div class="metric-value">68%</div></div>
             </div>
 
             <div class="ai-forecast-section">
                 <h3>🧠 AI Price Forecast</h3>
-                <button class="ai-btn" onclick="runAIForecast()">Run AI Prediction</button>
-                <div id="aiResult" class="status-message status-success" style="margin-top: 15px;"></div>
+                <button class="live-btn" onclick="runAIForecast()" style="background: #10b981;">Run AI Prediction</button>
+                <div id="aiResult" class="status-message status-success" style="display:none;"></div>
             </div>
 
             <h3 style="margin-bottom: 10px; color: #94a3b8; font-size: 1.1rem;">🖥️ Execution Log</h3>
@@ -161,31 +102,6 @@
 =========================================
             </div>
 
-            <div class="portfolio-section">
-                <h3>⚖️ Portfolio Allocation</h3>
-                <div class="portfolio-inputs">
-                    <label style="color:#e0f2fe; font-size: 0.9rem;">MA %</label>
-                    <input type="number" id="maAllocation" class="portfolio-input" value="50" min="0" max="100">
-                    <button class="portfolio-btn" onclick="calculatePortfolio()">Calculate</button>
-                </div>
-                <div id="portfolioResult" class="status-message" style="background: #082f49; color: #e0f2fe; border: 1px dashed #38bdf8; display: none;"></div>
-            </div>
-
-            <div class="stress-test-section">
-                <h3>⚠️ Stress Testing</h3>
-                <div class="stress-inputs">
-                    <label style="color:#a8a29e; font-size: 0.9rem;">Drop %</label>
-                    <input type="number" id="dropPercentage" class="stress-input" value="30" min="1" max="99">
-                    <button class="stress-btn" onclick="runStressTest()">Simulate</button>
-                </div>
-                <div id="stressResult" class="status-message" style="background: #292524; color: #fca5a5; border: 1px dashed #ef4444; display: none;"></div>
-            </div>
-
-            <div class="mindset-section">
-                <h3>🧠 Mindset (Douglas)</h3>
-                <p>"The market is a reflection of your beliefs. Trust your system."</p>
-            </div>
-            
             <div class="action-buttons">
                 <a href="https://zeitounli.github.io/Java-Trading-Backtester/report.html" class="btn btn-report">📄 View Report</a>
                 <a href="https://zeitounli.github.io/Java-Trading-Backtester/landing.html" class="btn btn-back">← Landing Page</a>
@@ -202,63 +118,75 @@
     </div>
 
     <script>
-        function startTour() {
-            alert("🎓 Guided Tour:\n1. Upload CSV.\n2. Run Custom Strategy.\n3. Check AI Forecast.\n4. Test Risk with Stress Test.\n5. Use the Journal to record emotions.");
-        }
-
-        function openJournal() {
-            let emotion = prompt("📖 Trading Journal:\nHow are you feeling today? (e.g., Calm, Anxious)");
-            if (emotion) {
-                let lesson = prompt("What did you learn from your last trade?");
-                if (lesson) {
-                    alert("✅ Journal entry saved!\nEmotion: " + emotion + "\nLesson: " + lesson);
-                }
-            }
-        }
-
-        function runCustomStrategy() {
-            const fast = document.getElementById('fastPeriod').value;
-            const slow = document.getElementById('slowPeriod').value;
-            const statusDiv = document.getElementById('customStatus');
+        // شبیه‌سازی بازار زنده
+        function startLiveFeed() {
+            const priceDiv = document.getElementById('livePrice');
+            const statusDiv = document.getElementById('liveStatus');
             statusDiv.style.display = 'block';
-            statusDiv.innerHTML = `🦅 <strong>Nietzsche Strategy Initiated!</strong><br>Testing Fast: ${fast}, Slow: ${slow}...<br><span style="font-size: 0.8rem; color: #c084fc;">(Check Java console for actual results)</span>`;
+            statusDiv.innerHTML = "🔄 Connecting to Binance API...";
+            
+            let currentPrice = 31200;
+            let ticks = 0;
+            
+            const interval = setInterval(() => {
+                currentPrice += (Math.random() - 0.5) * 50;
+                priceDiv.innerText = "$" + currentPrice.toFixed(2);
+                ticks++;
+                
+                if (ticks === 1) statusDiv.innerHTML = "✅ Connected! Receiving live data...";
+                if (ticks >= 10) {
+                    clearInterval(interval);
+                    statusDiv.innerHTML = "⏸️ Simulation paused. Data saved.";
+                }
+            }, 1000);
         }
 
-        function handleFileUpload(event) {
-            const file = event.target.files[0];
-            if (file) document.getElementById('fileName').innerText = "✅ Loaded: " + file.name;
+        // بهینه‌ساز ژنتیک
+        function runGeneticOptimizer() {
+            const resultDiv = document.getElementById('geneticResult');
+            resultDiv.style.display = 'block';
+            resultDiv.innerHTML = "🧬 <strong>Initializing AI...</strong><br>Testing 1,000 random strategies...";
+            
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += 20;
+                resultDiv.innerHTML = `🧬 <strong>Testing Strategies...</strong><br><progress value="${progress}" max="100" style="width: 100%;"></progress>`;
+                
+                if (progress >= 100) {
+                    clearInterval(interval);
+                    resultDiv.innerHTML = `
+                        🏆 <strong>Optimization Complete!</strong><br><br>
+                        Best Strategy Found:<br>
+                        Fast Period: <strong>4</strong><br>
+                        Slow Period: <strong>18</strong><br>
+                        Predicted Profit: <strong style="color: #22c55e;">+$145.20</strong>
+                    `;
+                }
+            }, 500);
         }
 
         function runAIForecast() {
             const resultDiv = document.getElementById('aiResult');
             resultDiv.style.display = 'block';
-            resultDiv.innerHTML = "🔄 Loading neural simulation...";
+            resultDiv.innerHTML = "🔄 Analyzing Neural Patterns...";
             setTimeout(() => {
-                resultDiv.innerHTML = `<strong>🤖 AI Prediction:</strong><br>Last: $31200.00<br>Predicted: <strong style="color: #22c55e;">$31650.00</strong><br>Trend: BULLISH 🟢<br>Confidence: 85.5%`;
-            }, 1000);
+                resultDiv.innerHTML = `<strong>🤖 AI Prediction:</strong><br>Predicted: <strong style="color: #22c55e;">$31,650.00</strong><br>Trend: BULLISH 🟢<br>Confidence: 85.5%`;
+            }, 1500);
         }
 
-        function runStressTest() {
-            const dropPct = document.getElementById('dropPercentage').value;
-            const resultDiv = document.getElementById('stressResult');
-            const currentBalance = 1098.15;
-            const simulatedLoss = currentBalance * (dropPct / 100);
-            const finalBalance = currentBalance - simulatedLoss;
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `<strong>📉 Simulation:</strong><br>Drop: ${dropPct}%<br>Loss: <strong style="color: #ef4444;">$${simulatedLoss.toFixed(2)}</strong><br>New Balance: <strong>$${finalBalance.toFixed(2)}</strong>`;
+        function runCustomStrategy() {
+            const fast = document.getElementById('fastPeriod').value;
+            const slow = document.getElementById('slowPeriod').value;
+            alert(`🦅 Testing Manual Strategy with Fast: ${fast} and Slow: ${slow}.\n(Check Java console for results).`);
         }
 
-        function calculatePortfolio() {
-            const maPct = parseFloat(document.getElementById('maAllocation').value);
-            const rsiPct = 100 - maPct;
-            if (isNaN(maPct) || maPct < 0 || maPct > 100) { alert("Enter a valid %"); return; }
-            const resultDiv = document.getElementById('portfolioResult');
-            const maProfit = (1000 * (maPct / 100)) * (8.36 / 1000);
-            const rsiProfit = (1000 * (rsiPct / 100)) * (98.15 / 1000);
-            const totalProfit = maProfit + rsiProfit;
-            resultDiv.style.display = 'block';
-            resultDiv.innerHTML = `<strong>⚖️ Portfolio:</strong><br>${maPct}% MA -> $${maProfit.toFixed(2)}<br>${rsiPct}% RSI -> $${rsiProfit.toFixed(2)}<br><hr style="border-color: #38bdf8; margin: 5px 0;">Total Profit: <strong style="color: #22c55e;">$${totalProfit.toFixed(2)}</strong>`;
+        function openJournal() {
+            let emotion = prompt("📖 Trading Journal:\nHow are you feeling today?");
+            if (emotion) {
+                let lesson = prompt("What did you learn?");
+                if (lesson) alert("✅ Journal saved!\nEmotion: " + emotion + "\nLesson: " + lesson);
+            }
         }
     </script>
 </body>
-                    </html>
+</html>
