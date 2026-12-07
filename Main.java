@@ -124,8 +124,8 @@ public class Main {
         boolean running = true;
 
         System.out.println("=========================================");
-        System.out.println("🌟 Java Trading Backtester v8.0 🌟");
-        System.out.println("🌟 Now with Stress Testing! 🌟");
+        System.out.println("🌟 Java Trading Backtester v9.0 🌟");
+        System.out.println("🌟 Now with Portfolio Allocation! 🌟");
         System.out.println("=========================================");
 
         while (running) {
@@ -133,15 +133,17 @@ public class Main {
             System.out.println("1. Run Backtest (Moving Average)");
             System.out.println("2. Run Backtest (Simple RSI)");
             System.out.println("3. Run Stress Test (Black Swan Simulation)");
-            System.out.println("4. Exit");
-            System.out.print("Enter your choice (1, 2, 3, or 4): ");
+            System.out.println("4. Run Portfolio Allocation (Diversification)");
+            System.out.println("5. Exit");
+            System.out.print("Enter your choice (1, 2, 3, 4, or 5): ");
 
             String choice = scanner.nextLine();
 
             if (choice.equals("1")) runBacktest(new MovingAverageStrategy(), "Bitcoin is showing a massive bullish surge today!");
             else if (choice.equals("2")) runBacktest(new SimpleRSIStrategy(), "Market is looking bullish today!");
             else if (choice.equals("3")) runStressTest(scanner);
-            else if (choice.equals("4")) { System.out.println("Exiting... Goodbye! 👋"); running = false; }
+            else if (choice.equals("4")) runPortfolioAllocation(scanner);
+            else if (choice.equals("5")) { System.out.println("Exiting... Goodbye! 👋"); running = false; }
             else System.out.println("❌ Invalid choice.");
         }
         scanner.close();
@@ -224,7 +226,7 @@ public class Main {
     }
 
     // ==========================================
-    // تابع جدید: شبیه‌سازی بحران (نظر ناسیم طالب)
+    // تابع شبیه‌سازی بحران
     // ==========================================
     private static void runStressTest(Scanner scanner) {
         System.out.println("\n⚠️ STRESS TESTING (Black Swan Simulation) ⚠️");
@@ -238,7 +240,6 @@ public class Main {
                 return;
             }
 
-            // فرض می‌کنیم موجودی فعلی سرمایه اولیه است
             double currentBalance = INITIAL_CAPITAL; 
             double lossAmount = currentBalance * (dropPercentage / 100);
             double finalBalance = currentBalance - lossAmount;
@@ -252,6 +253,46 @@ public class Main {
             System.out.println("🧠 Margin Call Risk: " + (finalBalance < currentBalance * 0.5 ? "HIGH (Over 50% loss)" : "MODERATE"));
             System.out.println("=========================================");
             
+        } catch (NumberFormatException e) {
+            System.out.println("❌ Invalid input. Please enter a valid number.");
+        }
+    }
+
+    // ==========================================
+    // تابع جدید: مدیریت پورتفولیو (ری دالیو)
+    // ==========================================
+    private static void runPortfolioAllocation(Scanner scanner) {
+        System.out.println("\n⚖️ PORTFOLIO ALLOCATION (Diversification) ⚖️");
+        System.out.println("Diversify your capital between Moving Average (MA) and Simple RSI strategies.");
+        System.out.print("Enter the percentage allocated to Moving Average (0-100): ");
+        
+        try {
+            double maPct = Double.parseDouble(scanner.nextLine());
+            if (maPct < 0 || maPct > 100) {
+                System.out.println("❌ Invalid percentage. Must be between 0 and 100.");
+                return;
+            }
+            double rsiPct = 100 - maPct;
+
+            // بازدهی فرضی هر استراتژی (بر اساس بک‌تست‌های قبلی)
+            double maReturnProfit = 8.36; 
+            double rsiReturnProfit = 98.15; 
+
+            // محاسبه سود بر اساس درصد تخصیص
+            double maProfit = (INITIAL_CAPITAL * (maPct / 100.0)) * (maReturnProfit / INITIAL_CAPITAL);
+            double rsiProfit = (INITIAL_CAPITAL * (rsiPct / 100.0)) * (rsiReturnProfit / INITIAL_CAPITAL);
+            double totalProfit = maProfit + rsiProfit;
+            double finalBalance = INITIAL_CAPITAL + totalProfit;
+
+            System.out.println("\n--- PORTFOLIO RESULTS ---");
+            System.out.println("Allocation: " + maPct + "% MA / " + rsiPct + "% RSI");
+            System.out.println("MA Contribution: $" + String.format("%.2f", maProfit));
+            System.out.println("RSI Contribution: $" + String.format("%.2f", rsiProfit));
+            System.out.println("-------------------------");
+            System.out.println("Total Profit: $" + String.format("%.2f", totalProfit));
+            System.out.println("Final Balance: $" + String.format("%.2f", finalBalance));
+            System.out.println("=========================================");
+
         } catch (NumberFormatException e) {
             System.out.println("❌ Invalid input. Please enter a valid number.");
         }
@@ -294,4 +335,4 @@ public class Main {
         } catch (IOException e) { System.err.println("Error: " + e.getMessage()); }
         return candles;
     }
-    }
+                                           }
