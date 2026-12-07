@@ -1,5 +1,7 @@
 import java.io.BufferedReader;
+import java.io.BufferedWriter;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -95,7 +97,6 @@ class SimpleRSIStrategy implements TradingStrategy {
     @Override
     public boolean shouldBuy(List<Candle> candles, int index, double sentimentScore) {
         if (index < 5) return false;
-        // اگر قیمت ۳ کندل اخیر از ۵ کندل قبلی کمتر باشد (اشباع فروش)
         double currentPrice = candles.get(index).getClose();
         double oldPrice = candles.get(index - 3).getClose();
         return currentPrice < oldPrice && sentimentScore > 0;
@@ -123,8 +124,8 @@ public class Main {
         boolean running = true;
 
         System.out.println("=========================================");
-        System.out.println("🌟 Java Trading Backtester v5.0 🌟");
-        System.out.println("🌟 Now with Multiple Strategies! 🌟");
+        System.out.println("🌟 Java Trading Backtester v6.0 🌟");
+        System.out.println("🌟 Now with HTML Report Generation! 🌟");
         System.out.println("=========================================");
 
         while (running) {
@@ -160,35 +161,38 @@ public class Main {
         double quantity = 0;
         double buyPrice = 0;
         int totalTrades = 0;
+        StringBuilder logBuilder = new StringBuilder();
+
+        logBuilder.append("=== TRADE LOG START ===\n");
+        logBuilder.append("Strategy: ").append(strategy.getName()).append("\n");
+        logBuilder.append("News: ").append(newsHeadline).append("\n");
+        logBuilder.append("Sentiment Score: ").append(String.format("%.2f", sentimentScore)).append("\n\n");
 
         for (int i = 5; i < candles.size(); i++) {
             double currentPrice = candles.get(i).getClose();
 
-            // حد ضرر
             if (quantity > 0 && currentPrice < buyPrice * (1 - STOP_LOSS_PERCENTAGE)) {
                 double fee = (quantity * currentPrice) * FEE_PERCENTAGE;
                 balance = (quantity * currentPrice) - fee;
                 totalTrades++;
-                System.out.println("🛑 STOP-LOSS | Sold at: " + currentPrice);
+                logBuilder.append("🛑 STOP-LOSS | Sold at: ").append(currentPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
                 quantity = 0;
                 continue;
             }
 
-            // خرید
             if (quantity == 0 && strategy.shouldBuy(candles, i, sentimentScore)) {
                 double fee = balance * FEE_PERCENTAGE;
                 quantity = (balance - fee) / currentPrice;
                 buyPrice = currentPrice;
                 balance = 0;
                 totalTrades++;
-                System.out.println("🟢 BUY | Price: " + currentPrice);
+                logBuilder.append("🟢 BUY | Price: ").append(currentPrice).append("\n");
             } 
-            // فروش
             else if (quantity > 0 && strategy.shouldSell(candles, i)) {
                 double fee = (quantity * currentPrice) * FEE_PERCENTAGE;
                 balance = (quantity * currentPrice) - fee;
                 totalTrades++;
-                System.out.println("🔴 SELL | Price: " + currentPrice + " | Balance: " + String.format("%.2f", balance));
+                logBuilder.append("🔴 SELL | Price: ").append(currentPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
                 quantity = 0;
             }
         }
@@ -198,15 +202,47 @@ public class Main {
             double fee = (quantity * lastPrice) * FEE_PERCENTAGE;
             balance = (quantity * lastPrice) - fee;
             totalTrades++;
-            System.out.println("⚠️ Closed position at end. Price: " + lastPrice);
+            logBuilder.append("⚠️ CLOSE | Price: ").append(lastPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
         }
 
-        System.out.println("-----------------------------------------");
+        double totalProfit = balance - INITIAL_CAPITAL;
+        logBuilder.append("\nFinal Balance: ").append(String.format("%.2f", balance)).append(" USD\n");
+        logBuilder.append("Total Profit/Loss: ").append(String.format("%.2f", totalProfit)).append(" USD\n");
+        logBuilder.append("=== TRADE LOG END ===\n");
+
+        System.out.println("\n--- TRADE LOG ---");
+        System.out.println(logBuilder.toString());
+        System.out.println("-----------------");
         System.out.println("📊 Total Trades: " + totalTrades);
         System.out.println("💰 Final Balance: " + String.format("%.2f", balance) + " USD");
-        double totalProfit = balance - INITIAL_CAPITAL;
         System.out.println("📈 Total Profit/Loss: " + String.format("%.2f", totalProfit) + " USD");
         System.out.println("=========================================");
+
+        // ساخت گزارش HTML
+        generateHtmlReport(strategy.getName(), balance, totalProfit, totalTrades);
+    }
+
+    private static void generateHtmlReport(String strategyName, double finalBalance, double totalProfit, int totalTrades) {
+        String htmlContent = "<!DOCTYPE html>\n" +
+                "<html>\n<head>\n" +
+                "<title>Backtest Report</title>\n" +
+                "<style>body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; text-align: center; padding: 50px; }" +
+                ".card { background: #1e293b; padding: 30px; border-radius: 10px; display: inline-block; margin: 10px; border-left: 5px solid #0ea5e9; }" +
+                "h1 { color: #0ea5e9; } h2 { color: " + (totalProfit >= 0 ? "#22c55e" : "#ef4444") + "; }</style>\n" +
+                "</head>\n<body>\n" +
+                "<h1>📈 Backtest Report</h1>\n" +
+                "<h3>Strategy: " + strategyName + "</h3>\n" +
+                "<div class='card'><h2>Final Balance: $" + String.format("%.2f", finalBalance) + "</h2></div>\n" +
+                "<div class='card'><h2>Total Profit/Loss: $" + String.format("%.2f", totalProfit) + "</h2></div>\n" +
+                "<div class='card'><h2>Total Trades: " + totalTrades + "</h2></div>\n" +
+                "</body>\n</html>";
+
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("report.html"))) {
+            writer.write(htmlContent);
+            System.out.println("📝 HTML Report saved to 'report.html'");
+        } catch (IOException e) {
+            System.err.println("❌ Error saving HTML report: " + e.getMessage());
+        }
     }
 
     private static List<Candle> loadCandles(String filePath) {
@@ -223,4 +259,4 @@ public class Main {
         } catch (IOException e) { System.err.println("Error: " + e.getMessage()); }
         return candles;
     }
-                }
+                    }
