@@ -5,115 +5,68 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Java Trading Backtester | Your Automated Edge</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #0a0a0a;
-            color: #ffffff;
-            line-height: 1.6;
-        }
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: linear-gradient(135deg, #1e1e2f 0%, #0a0a0a 100%);
-            padding: 20px;
-        }
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            background: -webkit-linear-gradient(45deg, #00f2fe, #4facfe);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .hero p {
-            font-size: 1.2rem;
-            color: #a0a0a0;
-            max-width: 600px;
-            margin-bottom: 40px;
-        }
-        .cta-button {
-            padding: 15px 40px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #fff;
-            background: linear-gradient(45deg, #00f2fe, #4facfe);
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 242, 254, 0.4);
-        }
-        .features {
-            padding: 80px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        .feature-card {
-            background: #151515;
-            padding: 30px;
-            border-radius: 15px;
-            border: 1px solid #2a2a2a;
-            transition: border-color 0.3s;
-        }
-        .feature-card:hover {
-            border-color: #4facfe;
-        }
-        .feature-card h3 {
-            color: #4facfe;
-            margin-bottom: 15px;
-            font-size: 1.5rem;
-        }
-        .feature-card p {
-            color: #888;
-        }
-        .footer {
-            text-align: center;
-            padding: 40px;
-            color: #555;
-            border-top: 1px solid #1a1a1a;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0a0a0a; color: #ffffff; line-height: 1.6; overflow-x: hidden; }
+        
+        /* Hero Section with Animated Gradient */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(135deg, #0f172a 0%, #0a0a0a 100%); padding: 20px; position: relative; }
+        .hero h1 { font-size: 3.5rem; margin-bottom: 20px; background: -webkit-linear-gradient(45deg, #00f2fe, #4facfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: fadeIn 1.5s ease-out; }
+        .hero p { font-size: 1.2rem; color: #a0a0a0; max-width: 650px; margin-bottom: 40px; animation: fadeIn 2s ease-out; }
+        
+        /* Buttons */
+        .button-group { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; animation: fadeIn 2.5s ease-out; }
+        .cta-button { padding: 15px 40px; font-size: 1.1rem; font-weight: bold; color: #fff; background: linear-gradient(45deg, #00f2fe, #4facfe); border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3); }
+        .cta-button:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0, 242, 254, 0.6); }
+        
+        .secondary-button { padding: 15px 40px; font-size: 1.1rem; font-weight: bold; color: #4facfe; background: transparent; border: 2px solid #4facfe; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; text-decoration: none; }
+        .secondary-button:hover { background: #4facfe; color: #fff; transform: translateY(-5px); }
+
+        /* Features Section */
+        .features { padding: 80px 20px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { background: #151515; padding: 40px 30px; border-radius: 15px; border: 1px solid #2a2a2a; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .feature-card:hover { border-color: #4facfe; transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.5); }
+        .feature-card h3 { color: #4facfe; margin-bottom: 15px; font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
+        .feature-card p { color: #888; font-size: 0.95rem; }
+
+        /* Footer */
+        .footer { text-align: center; padding: 40px; color: #555; border-top: 1px solid #1a1a1a; font-size: 0.9rem; }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
     </style>
 </head>
 <body>
 
     <div class="hero">
         <h1>Stop Trading with Emotions.</h1>
-        <p>Let the Java Trading Backtester handle the logic. A robust, automated solution for the Moving Average Crossover strategy.</p>
-        <a href="https://github.com/zeitounli/Java-Trading-Backtester" target="_blank">
-            <button class="cta-button">View on GitHub</button>
-        </a>
+        <p>Let the Java Trading Backtester handle the logic. A robust, automated solution for the Moving Average Crossover and RSI strategies.</p>
+        
+        <div class="button-group">
+            <a href="https://github.com/zeitounli/Java-Trading-Backtester" target="_blank">
+                <button class="cta-button">View Source on GitHub</button>
+            </a>
+            <a href="https://zeitounli.github.io/Java-Trading-Backtester/index.html" target="_blank">
+                <button class="secondary-button">View Live Dashboard ➡️</button>
+            </a>
+        </div>
     </div>
 
     <div class="features">
         <div class="feature-card">
             <h3>🚀 100% Java Engine</h3>
-            <p>Built from scratch using pure Java. No messy dependencies, just clean, high-performance code that you can trust.</p>
+            <p>Built from scratch using pure Java. No messy dependencies, just clean, high-performance code that you can trust for real-world trading.</p>
         </div>
         <div class="feature-card">
             <h3>📊 Realistic Simulation</h3>
-            <p>Simulates real-world conditions including a 0.1% trading fee and proper position sizing. No fake profits here.</p>
+            <p>Simulates real-world conditions including a 0.1% trading fee and proper position sizing. No fake profits here, only real numbers.</p>
         </div>
         <div class="feature-card">
-            <h3>🧠 Smart Strategy</h3>
-            <p>Uses the proven Moving Average Crossover (Fast 3, Slow 5) to identify trends and automate your entries and exits.</p>
+            <h3>🧠 Multiple Smart Strategies</h3>
+            <p>Supports both the proven Moving Average Crossover (Fast 3, Slow 5) and RSI strategies to identify trends and automate your entries and exits.</p>
         </div>
         <div class="feature-card">
             <h3>📂 CSV Data Loader</h3>
-            <p>Easily plug in your own historical data. The engine reads CSV files and processes thousands of candles in seconds.</p>
+            <p>Easily plug in your own historical data. The engine reads CSV files and processes thousands of candles in seconds, giving you the edge.</p>
         </div>
     </div>
 
