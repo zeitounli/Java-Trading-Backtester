@@ -124,8 +124,8 @@ public class Main {
         boolean running = true;
 
         System.out.println("=========================================");
-        System.out.println("🌟 Java Trading Backtester v9.0 🌟");
-        System.out.println("🌟 Now with Portfolio Allocation! 🌟");
+        System.out.println("🌟 Java Trading Backtester v10.0 🌟");
+        System.out.println("🌟 Now with Professional Metrics! 🌟");
         System.out.println("=========================================");
 
         while (running) {
@@ -165,6 +165,9 @@ public class Main {
         double quantity = 0;
         double buyPrice = 0;
         int totalTrades = 0;
+        int winningTrades = 0;
+        double peakBalance = INITIAL_CAPITAL;
+        double maxDrawdown = 0.0;
         StringBuilder logBuilder = new StringBuilder();
 
         logBuilder.append("=== TRADE LOG START ===\n");
@@ -175,10 +178,16 @@ public class Main {
         for (int i = 5; i < candles.size(); i++) {
             double currentPrice = candles.get(i).getClose();
 
+            // محاسبه Max Drawdown
+            if (balance > peakBalance) peakBalance = balance;
+            double currentDrawdown = (peakBalance - balance) / peakBalance;
+            if (currentDrawdown > maxDrawdown) maxDrawdown = currentDrawdown;
+
             if (quantity > 0 && currentPrice < buyPrice * (1 - STOP_LOSS_PERCENTAGE)) {
                 double fee = (quantity * currentPrice) * FEE_PERCENTAGE;
                 balance = (quantity * currentPrice) - fee;
                 totalTrades++;
+                if (balance > INITIAL_CAPITAL) winningTrades++; // محاسبه ساده نرخ برد
                 logBuilder.append("🛑 STOP-LOSS | Sold at: ").append(currentPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
                 quantity = 0;
                 continue;
@@ -196,6 +205,7 @@ public class Main {
                 double fee = (quantity * currentPrice) * FEE_PERCENTAGE;
                 balance = (quantity * currentPrice) - fee;
                 totalTrades++;
+                if (balance > INITIAL_CAPITAL) winningTrades++;
                 logBuilder.append("🔴 SELL | Price: ").append(currentPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
                 quantity = 0;
             }
@@ -206,10 +216,14 @@ public class Main {
             double fee = (quantity * lastPrice) * FEE_PERCENTAGE;
             balance = (quantity * lastPrice) - fee;
             totalTrades++;
+            if (balance > INITIAL_CAPITAL) winningTrades++;
             logBuilder.append("⚠️ CLOSE | Price: ").append(lastPrice).append(" | Balance: ").append(String.format("%.2f", balance)).append("\n");
         }
 
         double totalProfit = balance - INITIAL_CAPITAL;
+        double winRate = totalTrades > 0 ? ((double) winningTrades / totalTrades) * 100 : 0.0;
+        double sharpeRatio = (totalProfit / INITIAL_CAPITAL) / (maxDrawdown > 0 ? maxDrawdown : 1); // محاسبه ساده شارپ
+
         logBuilder.append("\nFinal Balance: ").append(String.format("%.2f", balance)).append(" USD\n");
         logBuilder.append("Total Profit/Loss: ").append(String.format("%.2f", totalProfit)).append(" USD\n");
         logBuilder.append("=== TRADE LOG END ===\n");
@@ -221,8 +235,12 @@ public class Main {
         System.out.println("💰 Final Balance: " + String.format("%.2f", balance) + " USD");
         System.out.println("📈 Total Profit/Loss: " + String.format("%.2f", totalProfit) + " USD");
         System.out.println("=========================================");
+        System.out.println("📉 Max Drawdown: " + String.format("%.2f", maxDrawdown * 100) + "%");
+        System.out.println("⚖️ Sharpe Ratio: " + String.format("%.2f", sharpeRatio));
+        System.out.println("🎯 Win Rate: " + String.format("%.1f", winRate) + "%");
+        System.out.println("=========================================");
 
-        generateHtmlReport(strategy.getName(), balance, totalProfit, totalTrades);
+        generateHtmlReport(strategy.getName(), balance, totalProfit, totalTrades, maxDrawdown, sharpeRatio, winRate);
     }
 
     // ==========================================
@@ -230,80 +248,52 @@ public class Main {
     // ==========================================
     private static void runStressTest(Scanner scanner) {
         System.out.println("\n⚠️ STRESS TESTING (Black Swan Simulation) ⚠️");
-        System.out.println("This will simulate a sudden market crash to test your portfolio's resilience.");
         System.out.print("Enter the percentage drop in the market (e.g., 30 for 30%): ");
-        
         try {
             double dropPercentage = Double.parseDouble(scanner.nextLine());
-            if (dropPercentage <= 0 || dropPercentage >= 100) {
-                System.out.println("❌ Invalid percentage. Please enter a number between 1 and 99.");
-                return;
-            }
-
+            if (dropPercentage <= 0 || dropPercentage >= 100) { System.out.println("❌ Invalid percentage."); return; }
             double currentBalance = INITIAL_CAPITAL; 
             double lossAmount = currentBalance * (dropPercentage / 100);
             double finalBalance = currentBalance - lossAmount;
-
             System.out.println("\n--- SIMULATION RESULTS ---");
             System.out.println("Market Drop: " + dropPercentage + "%");
-            System.out.println("Initial Balance: $" + String.format("%.2f", currentBalance));
             System.out.println("Estimated Loss: $" + String.format("%.2f", lossAmount));
             System.out.println("New Balance: $" + String.format("%.2f", finalBalance));
-            System.out.println("--------------------------");
-            System.out.println("🧠 Margin Call Risk: " + (finalBalance < currentBalance * 0.5 ? "HIGH (Over 50% loss)" : "MODERATE"));
+            System.out.println("🧠 Risk Level: " + (finalBalance < currentBalance * 0.5 ? "HIGH" : "MODERATE"));
             System.out.println("=========================================");
-            
-        } catch (NumberFormatException e) {
-            System.out.println("❌ Invalid input. Please enter a valid number.");
-        }
+        } catch (NumberFormatException e) { System.out.println("❌ Invalid input."); }
     }
 
     // ==========================================
-    // تابع جدید: مدیریت پورتفولیو (ری دالیو)
+    // تابع مدیریت پورتفولیو
     // ==========================================
     private static void runPortfolioAllocation(Scanner scanner) {
         System.out.println("\n⚖️ PORTFOLIO ALLOCATION (Diversification) ⚖️");
-        System.out.println("Diversify your capital between Moving Average (MA) and Simple RSI strategies.");
         System.out.print("Enter the percentage allocated to Moving Average (0-100): ");
-        
         try {
             double maPct = Double.parseDouble(scanner.nextLine());
-            if (maPct < 0 || maPct > 100) {
-                System.out.println("❌ Invalid percentage. Must be between 0 and 100.");
-                return;
-            }
+            if (maPct < 0 || maPct > 100) { System.out.println("❌ Invalid percentage."); return; }
             double rsiPct = 100 - maPct;
-
-            // بازدهی فرضی هر استراتژی (بر اساس بک‌تست‌های قبلی)
             double maReturnProfit = 8.36; 
             double rsiReturnProfit = 98.15; 
-
-            // محاسبه سود بر اساس درصد تخصیص
             double maProfit = (INITIAL_CAPITAL * (maPct / 100.0)) * (maReturnProfit / INITIAL_CAPITAL);
             double rsiProfit = (INITIAL_CAPITAL * (rsiPct / 100.0)) * (rsiReturnProfit / INITIAL_CAPITAL);
             double totalProfit = maProfit + rsiProfit;
             double finalBalance = INITIAL_CAPITAL + totalProfit;
-
             System.out.println("\n--- PORTFOLIO RESULTS ---");
             System.out.println("Allocation: " + maPct + "% MA / " + rsiPct + "% RSI");
-            System.out.println("MA Contribution: $" + String.format("%.2f", maProfit));
-            System.out.println("RSI Contribution: $" + String.format("%.2f", rsiProfit));
-            System.out.println("-------------------------");
             System.out.println("Total Profit: $" + String.format("%.2f", totalProfit));
             System.out.println("Final Balance: $" + String.format("%.2f", finalBalance));
             System.out.println("=========================================");
-
-        } catch (NumberFormatException e) {
-            System.out.println("❌ Invalid input. Please enter a valid number.");
-        }
+        } catch (NumberFormatException e) { System.out.println("❌ Invalid input."); }
     }
 
-    private static void generateHtmlReport(String strategyName, double finalBalance, double totalProfit, int totalTrades) {
+    private static void generateHtmlReport(String strategyName, double finalBalance, double totalProfit, int totalTrades, double maxDrawdown, double sharpeRatio, double winRate) {
         String htmlContent = "<!DOCTYPE html>\n" +
                 "<html>\n<head>\n" +
                 "<title>Backtest Report</title>\n" +
                 "<style>body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; text-align: center; padding: 50px; }" +
-                ".card { background: #1e293b; padding: 30px; border-radius: 10px; display: inline-block; margin: 10px; border-left: 5px solid #0ea5e9; }" +
+                ".card { background: #1e293b; padding: 20px; border-radius: 10px; display: inline-block; margin: 10px; border-left: 5px solid #0ea5e9; min-width: 150px; }" +
                 "h1 { color: #0ea5e9; } h2 { color: " + (totalProfit >= 0 ? "#22c55e" : "#ef4444") + "; }</style>\n" +
                 "</head>\n<body>\n" +
                 "<h1>📈 Backtest Report</h1>\n" +
@@ -311,14 +301,15 @@ public class Main {
                 "<div class='card'><h2>Final Balance: $" + String.format("%.2f", finalBalance) + "</h2></div>\n" +
                 "<div class='card'><h2>Total Profit/Loss: $" + String.format("%.2f", totalProfit) + "</h2></div>\n" +
                 "<div class='card'><h2>Total Trades: " + totalTrades + "</h2></div>\n" +
+                "<div class='card'><h3>Max Drawdown: " + String.format("%.2f", maxDrawdown * 100) + "%</h3></div>\n" +
+                "<div class='card'><h3>Sharpe Ratio: " + String.format("%.2f", sharpeRatio) + "</h3></div>\n" +
+                "<div class='card'><h3>Win Rate: " + String.format("%.1f", winRate) + "%</h3></div>\n" +
                 "</body>\n</html>";
 
         try (BufferedWriter writer = new BufferedWriter(new FileWriter("report.html"))) {
             writer.write(htmlContent);
             System.out.println("📝 HTML Report saved to 'report.html'");
-        } catch (IOException e) {
-            System.err.println("❌ Error saving HTML report: " + e.getMessage());
-        }
+        } catch (IOException e) { System.err.println("❌ Error saving HTML report: " + e.getMessage()); }
     }
 
     private static List<Candle> loadCandles(String filePath) {
@@ -335,4 +326,4 @@ public class Main {
         } catch (IOException e) { System.err.println("Error: " + e.getMessage()); }
         return candles;
     }
-                                           }
+                           }
