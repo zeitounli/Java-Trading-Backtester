@@ -5,87 +5,21 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Java Trading Backtester | Your Automated Edge</title>
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #0a0a0a;
-            color: #ffffff;
-            line-height: 1.6;
-        }
-        .hero {
-            height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
-            background: linear-gradient(135deg, #1e1e2f 0%, #0a0a0a 100%);
-            padding: 20px;
-        }
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 20px;
-            background: -webkit-linear-gradient(45deg, #00f2fe, #4facfe);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .hero p {
-            font-size: 1.2rem;
-            color: #a0a0a0;
-            max-width: 600px;
-            margin-bottom: 40px;
-        }
-        .cta-button {
-            padding: 15px 40px;
-            font-size: 1.2rem;
-            font-weight: bold;
-            color: #fff;
-            background: linear-gradient(45deg, #00f2fe, #4facfe);
-            border: none;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: transform 0.3s, box-shadow 0.3s;
-        }
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 20px rgba(0, 242, 254, 0.4);
-        }
-        .features {
-            padding: 80px 20px;
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-        .feature-card {
-            background: #151515;
-            padding: 30px;
-            border-radius: 15px;
-            border: 1px solid #2a2a2a;
-            transition: border-color 0.3s;
-        }
-        .feature-card:hover {
-            border-color: #4facfe;
-        }
-        .feature-card h3 {
-            color: #4facfe;
-            margin-bottom: 15px;
-            font-size: 1.5rem;
-        }
-        .feature-card p {
-            color: #888;
-        }
-        .footer {
-            text-align: center;
-            padding: 40px;
-            color: #555;
-            border-top: 1px solid #1a1a1a;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: #0a0a0a; color: #ffffff; line-height: 1.6; }
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(135deg, #1e1e2f 0%, #0a0a0a 100%); padding: 20px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 20px; background: -webkit-linear-gradient(45deg, #00f2fe, #4facfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { font-size: 1.2rem; color: #a0a0a0; max-width: 600px; margin-bottom: 40px; }
+        .cta-button { padding: 15px 40px; font-size: 1.2rem; font-weight: bold; color: #fff; background: linear-gradient(45deg, #00f2fe, #4facfe); border: none; border-radius: 50px; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s; text-decoration: none; }
+        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0, 242, 254, 0.4); }
+        .dashboard-link { margin-top: 25px; color: #00f2fe; text-decoration: none; font-weight: bold; font-size: 1.1rem; display: flex; align-items: center; justify-content: center; transition: color 0.3s; }
+        .dashboard-link:hover { color: #4facfe; text-shadow: 0 0 10px rgba(79, 172, 254, 0.5); }
+        .features { padding: 80px 20px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .feature-card { background: #151515; padding: 30px; border-radius: 15px; border: 1px solid #2a2a2a; transition: border-color 0.3s, transform 0.3s; }
+        .feature-card:hover { border-color: #4facfe; transform: translateY(-5px); }
+        .feature-card h3 { color: #4facfe; margin-bottom: 15px; font-size: 1.5rem; }
+        .feature-card p { color: #888; }
+        .footer { text-align: center; padding: 40px; color: #555; border-top: 1px solid #1a1a1a; }
     </style>
 </head>
 <body>
@@ -93,8 +27,13 @@
     <div class="hero">
         <h1>Stop Trading with Emotions.</h1>
         <p>Let the Java Trading Backtester handle the logic. A robust, automated solution for the Moving Average Crossover strategy.</p>
+        
         <a href="https://github.com/zeitounli/Java-Trading-Backtester" target="_blank">
             <button class="cta-button">View on GitHub</button>
+        </a>
+        
+        <a href="https://zeitounli.github.io/Java-Trading-Backtester/" class="dashboard-link">
+            Or view the Live Dashboard ➡️
         </a>
     </div>
 
