@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Global Super Trader</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background: #0a0a0a; color: #e2e8f0; line-height: 1.8; }
+        
+        /* Header */
+        .about-hero { 
+            height: 60vh; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center; 
+            text-align: center; 
+            background: linear-gradient(135deg, #0f172a 0%, #0a0a0a 100%); 
+            padding: 20px; 
+            position: relative;
+        }
+        .about-hero h1 { 
+            font-size: 3rem; 
+            margin-bottom: 20px; 
+            background: -webkit-linear-gradient(45deg, #00f2fe, #4facfe); 
+            -webkit-background-clip: text; 
+            -webkit-text-fill-color: transparent; 
+            animation: fadeIn 1.5s ease-out;
+        }
+        .about-hero p { 
+            font-size: 1.2rem; 
+            color: #a0a0a0; 
+            max-width: 700px; 
+            animation: fadeIn 2s ease-out;
+        }
+
+        /* Content Container */
+        .container { max-width: 900px; margin: 0 auto; padding: 60px 20px; }
+        
+        .card { 
+            background: #151515; 
+            padding: 40px; 
+            border-radius: 20px; 
+            border-left: 5px solid #38bdf8; 
+            margin-bottom: 40px; 
+            transition: 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .card:hover { transform: translateY(-5px); border-left-color: #00f2fe; }
+        
+        .card h2 { color: #38bdf8; margin-bottom: 15px; font-size: 1.8rem; }
+        .card p { color: #cbd5e1; margin-bottom: 15px; font-size: 1.1rem; }
+
+        /* Mission Section */
+        .mission-section { 
+            background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); 
+            padding: 50px 40px; 
+            border-radius: 20px; 
+            text-align: center; 
+            margin-bottom: 40px;
+            border: 1px solid #10b981;
+        }
+        .mission-section h2 { color: #34d399; font-size: 2rem; margin-bottom: 20px; }
+        .mission-section p { color: #d1fae5; font-size: 1.2rem; max-width: 700px; margin: 0 auto; }
+
+        /* Quote Section */
+        .quote { 
+            text-align: center; 
+            font-style: italic; 
+            font-size: 1.5rem; 
+            color: #a855f7; 
+            padding: 40px 20px; 
+            border-top: 1px solid #334155; 
+            border-bottom: 1px solid #334155;
+            margin-bottom: 40px;
+        }
+
+        /* Action Buttons */
+        .action-buttons { text-align: center; margin-top: 40px; }
+        .btn { 
+            padding: 15px 40px; 
+            font-size: 1.1rem; 
+            font-weight: bold; 
+            color: #fff; 
+            background: linear-gradient(45deg, #00f2fe, #4facfe); 
+            border: none; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            text-decoration: none; 
+            transition: 0.3s; 
+            display: inline-block;
+            margin: 10px;
+        }
+        .btn:hover { transform: scale(1.05); box-shadow: 0 10px 20px rgba(0, 242, 254, 0.4); }
+        .btn-secondary { background: transparent; border: 2px solid #4facfe; color: #4facfe; }
+        .btn-secondary:hover { background: #4facfe; color: #fff; }
+
+        /* Footer */
+        .footer { text-align: center; padding: 30px; color: #555; border-top: 1px solid #1a1a1a; font-size: 0.9rem; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        
+        @media (max-width: 768px) {
+            .about-hero h1 { font-size: 2.2rem; }
+            .about-hero p { font-size: 1rem; }
+            .card { padding: 25px; }
+            .card h2 { font-size: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- بخش اول: عنوان -->
+    <div class="about-hero">
+        <h1>The Story Behind the Code</h1>
+        <p>Building a bridge between technology, psychology, and human purpose.</p>
+    </div>
+
+    <div class="container">
+        
+        <!-- بخش داستان -->
+        <div class="card">
+            <h2>👋 Hello, I'm Zeitounli</h2>
+            <p>I am a developer and an entrepreneur with a deep passion for algorithmic trading and artificial intelligence. But more than that, I am someone who believes that technology should serve a higher purpose.</p>
+            <p>I didn't build the <strong>Global Super Trader</strong> just to make money. I built it because I saw too many people losing their hard-earned savings due to emotional trading, fear, and greed. I wanted to create a tool that brings logic, discipline, and peace of mind to the chaotic world of finance.</p>
+        </div>
+
+        <!-- بخش مأموریت (خیریه) -->
+        <div class="mission-section">
+            <h2>🌍 My Mission: A Global Impact</h2>
+            <p>True wealth is not measured by what we accumulate, but by what we give back. A significant portion of the proceeds from this project is dedicated to providing free financial education and resources for the youth. I believe that by teaching the next generation how to manage money wisely, we can build a better and more equitable future for everyone.</p>
+        </div>
+
+        <!-- بخش اخلاق -->
+        <div class="card" style="border-left-color: #a855f7;">
+            <h2>🛡️ Ethical Trading</h2>
+            <p>The market is not a casino. The Global Super Trader is designed to analyze, simulate, and protect. It includes a "Psychology Twin" to warn you when your emotions are high, and a "Quantum Shield" to protect your capital during extreme volatility.</p>
+            <p>We believe in logic over greed, and discipline over impulse.</p>
+        </div>
+
+        <!-- بخش نقل قول -->
+        <div class="quote">
+            "When the connection fails, the wise man simulates and prepares."<br>
+            <span style="font-size: 1rem; color: #94a3b8; margin-top: 10px; display: block;">— A core philosophy of the Global Super Trader</span>
+        </div>
+
+        <!-- دکمه‌های ارتباطی -->
+        <div class="action-buttons">
+            <a href="https://github.com/zeitounli/Java-Trading-Backtester" target="_blank" class="btn">View Source on GitHub</a>
+            <a href="https://zeitounli.github.io/Java-Trading-Backtester/index.html" class="btn btn-secondary">Back to Dashboard</a>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        <p>© 2026 Zeitounli. Built with Purpose & Faith.</p>
+    </div>
+
+</body>
+</html>
