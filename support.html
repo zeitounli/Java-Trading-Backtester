@@ -145,13 +145,14 @@
         <!-- Donation Card (Multi-Network) -->
         <div class="card donation-section">
             <h2>☕ Buy Me a Coffee (Crypto)</h2>
-            <p>Choose your preferred network below to send USDT, TRX, or TON. Thank you for your generosity!</p>
+            <p>Choose your preferred network below to send crypto. Thank you for your generosity!</p>
             
             <!-- Network Tabs -->
             <div class="network-tabs">
                 <button class="network-tab active" onclick="showNetwork('trc20', this)">🔴 USDT (TRC20)</button>
                 <button class="network-tab" onclick="showNetwork('trx', this)">⚡ TRON (TRX)</button>
                 <button class="network-tab" onclick="showNetwork('bep20', this)">🟡 USDT (BEP20)</button>
+                <button class="network-tab" onclick="showNetwork('bnb', this)">🟡 BNB (BSC)</button>
                 <button class="network-tab" onclick="showNetwork('polygon', this)">🟣 USDT (Polygon)</button>
                 <button class="network-tab" onclick="showNetwork('ton', this)">💎 TON</button>
             </div>
@@ -165,7 +166,7 @@
                 </div>
             </div>
 
-            <!-- TRX Wallet (خود ترون) -->
+            <!-- TRX Wallet -->
             <div id="trx" class="wallet-content">
                 <div class="wallet-box">
                     <div class="wallet-network-badge">TRON (TRX) - Mainnet</div>
@@ -174,12 +175,21 @@
                 </div>
             </div>
 
-            <!-- BEP20 Wallet -->
+            <!-- BEP20 Wallet (USDT) -->
             <div id="bep20" class="wallet-content">
                 <div class="wallet-box">
                     <div class="wallet-network-badge">USDT - BEP20 (BSC)</div>
                     <div class="wallet-address" id="addr-bep20">0x011ff627dF649f9aE4eF42f1d8Ae0e6e731fE966</div>
                     <button class="copy-btn" onclick="copyToClipboard('addr-bep20', this)">📋 Copy BEP20 Address</button>
+                </div>
+            </div>
+
+            <!-- BNB Wallet (خود بایننس کوین) -->
+            <div id="bnb" class="wallet-content">
+                <div class="wallet-box">
+                    <div class="wallet-network-badge">BNB - BSC (BEP20)</div>
+                    <div class="wallet-address" id="addr-bnb">0x011ff627dF649f9aE4eF42f1d8Ae0e6e731fE966</div>
+                    <button class="copy-btn" onclick="copyToClipboard('addr-bnb', this)">📋 Copy BNB Address</button>
                 </div>
             </div>
 
@@ -217,7 +227,6 @@
     </div>
 
     <script>
-        // تابع برای تغییر تب شبکه‌ها
         function showNetwork(networkId, btn) {
             document.querySelectorAll('.wallet-content').forEach(el => el.classList.remove('active'));
             document.querySelectorAll('.network-tab').forEach(el => el.classList.remove('active'));
@@ -226,7 +235,6 @@
             btn.classList.add('active');
         }
 
-        // تابع برای کپی کردن آدرس
         function copyToClipboard(elementId, btn) {
             const text = document.getElementById(elementId).innerText;
             navigator.clipboard.writeText(text).then(() => {
