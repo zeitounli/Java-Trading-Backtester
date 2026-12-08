@@ -13,10 +13,19 @@
         .hero h1 { font-size: 3.5rem; margin-bottom: 20px; background: -webkit-linear-gradient(45deg, #00f2fe, #4facfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: fadeIn 1.5s ease-out; }
         .hero p { font-size: 1.2rem; color: #a0a0a0; max-width: 650px; margin-bottom: 40px; animation: fadeIn 2s ease-out; }
         .button-group { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; animation: fadeIn 2.5s ease-out; }
+        
         .cta-button { padding: 15px 40px; font-size: 1.1rem; font-weight: bold; color: #fff; background: linear-gradient(45deg, #00f2fe, #4facfe); border: none; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; text-decoration: none; box-shadow: 0 4px 15px rgba(0, 242, 254, 0.3); }
         .cta-button:hover { transform: translateY(-5px); box-shadow: 0 10px 25px rgba(0, 242, 254, 0.6); }
+        
         .secondary-button { padding: 15px 40px; font-size: 1.1rem; font-weight: bold; color: #4facfe; background: transparent; border: 2px solid #4facfe; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; text-decoration: none; }
         .secondary-button:hover { background: #4facfe; color: #fff; transform: translateY(-5px); }
+
+        /* خدمات و درباره ما */
+        .cta-services { border-color: #a855f7; color: #a855f7; }
+        .cta-services:hover { background: #a855f7; color: #fff; box-shadow: 0 5px 15px rgba(168, 85, 247, 0.4); }
+        
+        .cta-about { border-color: #10b981; color: #10b981; }
+        .cta-about:hover { background: #10b981; color: #fff; box-shadow: 0 5px 15px rgba(16, 185, 129, 0.4); }
 
         /* Slideshow Section */
         .slideshow-section { padding: 80px 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
@@ -67,7 +76,13 @@
                 <button class="cta-button">View Source on GitHub</button>
             </a>
             <a href="https://zeitounli.github.io/Java-Trading-Backtester/index.html" target="_blank">
-                <button class="secondary-button">View Live Dashboard ➡️</button>
+                <button class="secondary-button">Live Dashboard ➡️</button>
+            </a>
+            <a href="https://zeitounli.github.io/Java-Trading-Backtester/services.html">
+                <button class="secondary-button cta-services">Enterprise Services 💼</button>
+            </a>
+            <a href="https://zeitounli.github.io/Java-Trading-Backtester/about.html">
+                <button class="secondary-button cta-about">About Me 👋</button>
             </a>
         </div>
     </div>
