@@ -13,13 +13,16 @@
         body { background-color: #0f172a; color: #e2e8f0; line-height: 1.8; }
         
         /* Header */
-        .header { text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #1e1e2f 0%, #0f172a 100%); border-bottom: 1px solid #334155; }
-        .logo-container { margin-bottom: 20px; animation: fadeIn 1s ease-out; }
-        .header h1 { font-size: 3rem; color: #38bdf8; margin-bottom: 15px; animation: fadeIn 1.5s ease-out; }
-        .header p { font-size: 1.2rem; color: #94a3b8; max-width: 700px; margin: 0 auto; animation: fadeIn 2s ease-out; }
+        .header { text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #1e1e2f 0%, #0f172a 100%); border-bottom: 1px solid #334155; position: relative; overflow: hidden; }
+        .header::before { content: ''; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(56,189,248,0.1) 0%, transparent 70%); animation: rotate 15s linear infinite; }
+        @keyframes rotate { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        
+        .logo-container { margin-bottom: 20px; animation: fadeIn 1s ease-out; position: relative; z-index: 2; }
+        .header h1 { font-size: 3rem; color: #38bdf8; margin-bottom: 15px; animation: fadeIn 1.5s ease-out; position: relative; z-index: 2; }
+        .header p { font-size: 1.2rem; color: #94a3b8; max-width: 700px; margin: 0 auto; animation: fadeIn 2s ease-out; position: relative; z-index: 2; }
 
         /* Container */
-        .container { max-width: 900px; margin: 60px auto; padding: 0 20px; }
+        .container { max-width: 1000px; margin: 60px auto; padding: 0 20px; }
         
         /* Card Style */
         .card { background: #1e293b; padding: 40px; border-radius: 20px; border-left: 5px solid #38bdf8; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); transition: 0.3s; }
@@ -43,11 +46,11 @@
         .donation-section h2 { color: #f59e0b; }
         .donation-section > p { color: #d6d3d1; margin-bottom: 20px; }
 
-        /* Tabs for Networks */
-        .network-tabs { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
-        .network-tab { padding: 10px 15px; background: #0f172a; border: 1px solid #44403c; color: #a8a29e; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 0.85rem; transition: 0.3s; }
-        .network-tab:hover { background: #292524; color: #fff; }
-        .network-tab.active { background: #f59e0b; color: #000; border-color: #f59e0b; }
+        /* Tabs for Networks (طراحی جدید گرید) */
+        .network-tabs { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; margin-bottom: 25px; }
+        .network-tab { padding: 12px; background: #0f172a; border: 1px solid #44403c; color: #a8a29e; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 0.85rem; transition: 0.3s; text-align: center; }
+        .network-tab:hover { background: #292524; color: #fff; transform: translateY(-2px); }
+        .network-tab.active { background: #f59e0b; color: #000; border-color: #f59e0b; box-shadow: 0 0 15px rgba(245, 158, 11, 0.4); }
 
         /* Wallet Content */
         .wallet-content { display: none; animation: fadeIn 0.5s ease-out; }
@@ -57,15 +60,15 @@
             background: #0f172a; 
             border: 2px dashed #f59e0b; 
             border-radius: 15px; 
-            padding: 25px; 
+            padding: 30px 25px 25px 25px; 
             position: relative;
             box-shadow: 0 0 20px rgba(245, 158, 11, 0.1);
         }
         
         .wallet-network-badge { 
-            position: absolute; top: -12px; left: 50%; transform: translateX(-50%); 
-            background: #f59e0b; color: #000; padding: 2px 15px; border-radius: 20px; 
-            font-size: 0.8rem; font-weight: bold; letter-spacing: 1px;
+            position: absolute; top: -14px; left: 50%; transform: translateX(-50%); 
+            background: #f59e0b; color: #000; padding: 4px 20px; border-radius: 20px; 
+            font-size: 0.85rem; font-weight: bold; letter-spacing: 1px; white-space: nowrap;
         }
 
         .wallet-address { 
@@ -95,6 +98,7 @@
             .header h1 { font-size: 2.2rem; }
             .card { padding: 25px; }
             .wallet-address { font-size: 0.9rem; }
+            .network-tabs { grid-template-columns: repeat(2, 1fr); }
         }
     </style>
 </head>
@@ -147,7 +151,7 @@
             <h2>☕ Buy Me a Coffee (Crypto)</h2>
             <p>Choose your preferred network below to send crypto. Thank you for your generosity!</p>
             
-            <!-- Network Tabs -->
+            <!-- Network Tabs Grid -->
             <div class="network-tabs">
                 <button class="network-tab active" onclick="showNetwork('trc20', this)">🔴 USDT (TRC20)</button>
                 <button class="network-tab" onclick="showNetwork('trx', this)">⚡ TRON (TRX)</button>
@@ -155,13 +159,17 @@
                 <button class="network-tab" onclick="showNetwork('bnb', this)">🟡 BNB (BSC)</button>
                 <button class="network-tab" onclick="showNetwork('polygon-usdt', this)">🟣 USDT (Polygon)</button>
                 <button class="network-tab" onclick="showNetwork('matic', this)">🟣 MATIC (Polygon)</button>
-                <button class="network-tab" onclick="showNetwork('ton', this)">💎 TON</button>
+                <button class="network-tab" onclick="showNetwork('sol-usdt', this)">☀️ USDT (Solana)</button>
+                <button class="network-tab" onclick="showNetwork('sol', this)">☀️ SOL (Solana)</button>
+                <button class="network-tab" onclick="showNetwork('btc', this)">🟠 Bitcoin (BTC)</button>
+                <button class="network-tab" onclick="showNetwork('ltc', this)">⚪ Litecoin (LTC)</button>
+                <button class="network-tab" onclick="showNetwork('ton', this)">💎 TON (Gram)</button>
             </div>
 
             <!-- TRC20 Wallet -->
             <div id="trc20" class="wallet-content active">
                 <div class="wallet-box">
-                    <div class="wallet-network-badge">USDT - TRC20</div>
+                    <div class="wallet-network-badge">USDT - TRC20 (Tron)</div>
                     <div class="wallet-address" id="addr-trc20">TMScD5pgnU9LV9mtNnqjLsRNR1uV7hfszk</div>
                     <button class="copy-btn" onclick="copyToClipboard('addr-trc20', this)">📋 Copy TRC20 Address</button>
                 </div>
@@ -203,12 +211,48 @@
                 </div>
             </div>
 
-            <!-- MATIC Wallet (خود پالیگان) -->
+            <!-- MATIC Wallet -->
             <div id="matic" class="wallet-content">
                 <div class="wallet-box">
                     <div class="wallet-network-badge">MATIC - Polygon Mainnet</div>
                     <div class="wallet-address" id="addr-matic">0x011ff627dF649f9aE4eF42f1d8Ae0e6e731fE966</div>
                     <button class="copy-btn" onclick="copyToClipboard('addr-matic', this)">📋 Copy MATIC Address</button>
+                </div>
+            </div>
+
+            <!-- Solana USDT Wallet -->
+            <div id="sol-usdt" class="wallet-content">
+                <div class="wallet-box">
+                    <div class="wallet-network-badge">USDT - Solana (SPL)</div>
+                    <div class="wallet-address" id="addr-sol-usdt">F58fDzNmvuSaJsUoDzd2eCusdcTzgxwtAzyo66qBgj5p</div>
+                    <button class="copy-btn" onclick="copyToClipboard('addr-sol-usdt', this)">📋 Copy Solana USDT Address</button>
+                </div>
+            </div>
+
+            <!-- Solana (SOL) Wallet -->
+            <div id="sol" class="wallet-content">
+                <div class="wallet-box">
+                    <div class="wallet-network-badge">SOL - Solana Mainnet</div>
+                    <div class="wallet-address" id="addr-sol">F58fDzNmvuSaJsUoDzd2eCusdcTzgxwtAzyo66qBgj5p</div>
+                    <button class="copy-btn" onclick="copyToClipboard('addr-sol', this)">📋 Copy SOL Address</button>
+                </div>
+            </div>
+
+            <!-- Bitcoin Wallet -->
+            <div id="btc" class="wallet-content">
+                <div class="wallet-box">
+                    <div class="wallet-network-badge">Bitcoin (BTC) - Mainnet</div>
+                    <div class="wallet-address" id="addr-btc">bc1qzc5ugk57ylevh6x3qfal8nmsetmyq4w5zzfs2j</div>
+                    <button class="copy-btn" onclick="copyToClipboard('addr-btc', this)">📋 Copy Bitcoin Address</button>
+                </div>
+            </div>
+
+            <!-- Litecoin Wallet -->
+            <div id="ltc" class="wallet-content">
+                <div class="wallet-box">
+                    <div class="wallet-network-badge">Litecoin (LTC) - Mainnet</div>
+                    <div class="wallet-address" id="addr-ltc">ltc1qfqjwjjt5qswqm9t2pj80y3hqh6v6047fljhzsh</div>
+                    <button class="copy-btn" onclick="copyToClipboard('addr-ltc', this)">📋 Copy Litecoin Address</button>
                 </div>
             </div>
 
