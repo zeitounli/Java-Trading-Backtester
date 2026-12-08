@@ -1,0 +1,6 @@
+title: Global Super Trader
+description: AI-powered Java trading engine with psychology protection and live data.
+theme: jekyll-theme-hacker
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
