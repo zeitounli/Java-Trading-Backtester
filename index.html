@@ -4,11 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Global Super Trader | Ultimate v36.0</title>
+    
+    <!-- فاوآیکون (آیکون بالای مرورگر) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5 L90 20 V50 C90 75 50 95 50 95 C50 95 10 75 10 50 V20 L50 5 Z' fill='none' stroke='%2300f2fe' stroke-width='8'/%3E%3Cpath d='M25 65 L40 45 L55 55 L75 30' fill='none' stroke='%2300f2fe' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background: #0f172a; color: #e2e8f0; display: flex; justify-content: center; align-items: flex-start; min-height: 100vh; padding: 20px 10px; }
-        .dashboard { background: #1e293b; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 100%; max-width: 900px; overflow: hidden; border: 1px solid #334155; }
-        .header { background: #0ea5e9; padding: 20px; text-align: center; color: white; }
+        .dashboard { background: #1e293b; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); width: 100%; max-width: 900px; overflow: hidden; border: 1px solid #334155; position: relative; }
+        
+        /* هدر با لوگو */
+        .header { background: #0ea5e9; padding: 20px; text-align: center; color: white; position: relative; }
+        .logo-container { margin-bottom: 10px; animation: fadeIn 1s ease-out; }
         .header h1 { font-size: 22px; margin-bottom: 5px; }
         .header p { font-size: 12px; opacity: 0.9; color: #e0f2fe; font-weight: bold; margin-top: 5px; }
         
@@ -52,42 +59,21 @@
         /* دکمه‌های ناوبری */
         .nav-buttons { padding: 20px; text-align: center; }
         .btn-services { 
-            display: block; 
-            text-align: center; 
-            background: transparent; 
-            border: 2px solid #a855f7; 
-            color: #a855f7; 
-            padding: 12px; 
-            border-radius: 50px; 
-            text-decoration: none; 
-            font-weight: bold; 
-            margin-bottom: 10px; 
-            transition: 0.3s; 
+            display: block; text-align: center; background: transparent; border: 2px solid #a855f7; color: #a855f7; padding: 12px; border-radius: 50px; text-decoration: none; font-weight: bold; margin-bottom: 10px; transition: 0.3s; 
         }
         .btn-services:hover { background: #a855f7; color: white; }
         
         .btn-report-link { 
-            display: block; 
-            text-align: center; 
-            background: transparent; 
-            border: 2px solid #f59e0b; 
-            color: #f59e0b; 
-            padding: 12px; 
-            border-radius: 50px; 
-            text-decoration: none; 
-            font-weight: bold; 
-            margin-bottom: 10px; 
-            transition: 0.3s; 
+            display: block; text-align: center; background: transparent; border: 2px solid #f59e0b; color: #f59e0b; padding: 12px; border-radius: 50px; text-decoration: none; font-weight: bold; margin-bottom: 10px; transition: 0.3s; 
         }
         .btn-report-link:hover { background: #f59e0b; color: white; }
 
-        .btn-back { 
-            display: block; 
-            text-align: center; 
-            color: #4facfe; 
-            text-decoration: none; 
-            font-size: 0.9rem; 
+        .btn-about-link {
+            display: block; text-align: center; background: transparent; border: 2px solid #10b981; color: #10b981; padding: 12px; border-radius: 50px; text-decoration: none; font-weight: bold; margin-bottom: 10px; transition: 0.3s;
         }
+        .btn-about-link:hover { background: #10b981; color: white; }
+
+        .btn-back { display: block; text-align: center; color: #4facfe; text-decoration: none; font-size: 0.9rem; }
         
         .footer { text-align: center; padding: 15px; font-size: 11px; color: #64748b; border-top: 1px solid #334155; }
     </style>
@@ -95,6 +81,14 @@
 <body>
     <div class="dashboard">
         <div class="header">
+            <!-- لوگوی SVG در هدر -->
+            <div class="logo-container">
+                <svg width="60" height="60" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M50 5 L90 20 V50 C90 75 50 95 50 95 C50 95 10 75 10 50 V20 L50 5 Z" fill="none" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+                    <path d="M25 65 L40 45 L55 55 L75 30" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="75" cy="30" r="5" fill="#ffffff"/>
+                </svg>
+            </div>
             <h1>📈 Global Super Trader v36.0</h1>
             <p>⚠️ Ultimate Edition | Live Data Enabled</p>
         </div>
@@ -163,10 +157,11 @@
             </div>
         </div>
 
-        <!-- ناوبری -->
+        <!-- ناوبری کامل -->
         <div class="nav-buttons">
             <a href="https://zeitounli.github.io/Java-Trading-Backtester/services.html" class="btn-services">💼 View Enterprise Services</a>
             <a href="https://zeitounli.github.io/Java-Trading-Backtester/report.html" class="btn-report-link">📄 View Detailed Report</a>
+            <a href="https://zeitounli.github.io/Java-Trading-Backtester/about.html" class="btn-about-link">👋 About the Founder</a>
             <a href="https://zeitounli.github.io/Java-Trading-Backtester/landing.html" class="btn-back">← Back to Landing Page</a>
         </div>
 
