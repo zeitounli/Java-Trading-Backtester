@@ -4,14 +4,22 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Services & Pricing | Global Super Trader</title>
+    
+    <!-- فاوآیکون (آیکون بالای مرورگر) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5 L90 20 V50 C90 75 50 95 50 95 C50 95 10 75 10 50 V20 L50 5 Z' fill='none' stroke='%2300f2fe' stroke-width='8'/%3E%3Cpath d='M25 65 L40 45 L55 55 L75 30' fill='none' stroke='%2300f2fe' stroke-width='8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: #0f172a; color: #e2e8f0; line-height: 1.6; }
         
         /* Header */
         .header { text-align: center; padding: 60px 20px; background: linear-gradient(135deg, #1e1e2f 0%, #0f172a 100%); border-bottom: 1px solid #334155; }
-        .header h1 { font-size: 3rem; color: #38bdf8; margin-bottom: 15px; }
-        .header p { font-size: 1.2rem; color: #94a3b8; max-width: 700px; margin: 0 auto; }
+        
+        /* لوگو در هدر */
+        .logo-container { margin-bottom: 20px; animation: fadeIn 1s ease-out; }
+        
+        .header h1 { font-size: 3rem; color: #38bdf8; margin-bottom: 15px; animation: fadeIn 1.5s ease-out; }
+        .header p { font-size: 1.2rem; color: #94a3b8; max-width: 700px; margin: 0 auto; animation: fadeIn 2s ease-out; }
 
         /* Pricing Container */
         .pricing-container { max-width: 1200px; margin: 60px auto; padding: 0 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
@@ -44,8 +52,14 @@
         .btn-custom { display: inline-block; padding: 15px 40px; border: 2px solid #10b981; color: #10b981; text-decoration: none; border-radius: 50px; font-weight: bold; transition: 0.3s; }
         .btn-custom:hover { background: #10b981; color: #fff; }
 
+        /* Back Button */
+        .back-nav { text-align: center; padding: 20px; }
+        .btn-back-nav { display: inline-block; color: #4facfe; text-decoration: none; font-weight: bold; }
+
         /* Footer */
         .footer { text-align: center; padding: 40px; color: #555; border-top: 1px solid #1a1a1a; font-size: 0.9rem; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
 
         @media (max-width: 768px) {
             .header h1 { font-size: 2.2rem; }
@@ -57,6 +71,21 @@
 
     <!-- Header -->
     <div class="header">
+        <!-- لوگوی SVG -->
+        <div class="logo-container">
+            <svg width="80" height="80" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                <path d="M50 5 L90 20 V50 C90 75 50 95 50 95 C50 95 10 75 10 50 V20 L50 5 Z" fill="none" stroke="url(#grad1)" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M25 65 L40 45 L55 55 L75 30" fill="none" stroke="url(#grad1)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="75" cy="30" r="5" fill="#00f2fe"/>
+                <defs>
+                    <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:#00f2fe;stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#4facfe;stop-opacity:1" />
+                    </linearGradient>
+                </defs>
+            </svg>
+        </div>
+
         <h1>Enterprise-Grade Trading Solutions</h1>
         <p>Empower your team, hedge fund, or startup with the Global Super Trader engine. Built with ethics, AI, and pure Java.</p>
     </div>
@@ -110,6 +139,11 @@
         <h2>Need a Custom Solution?</h2>
         <p>We build custom AI trading models, backtesting engines, and risk management dashboards for FinTech startups and educational institutions.</p>
         <a href="mailto:contact@zeitounli.com" class="btn-custom">Hire Our Team</a>
+    </div>
+
+    <!-- Back Button -->
+    <div class="back-nav">
+        <a href="https://zeitounli.github.io/Java-Trading-Backtester/index.html" class="btn-back-nav">← Back to Dashboard</a>
     </div>
 
     <!-- Footer -->
