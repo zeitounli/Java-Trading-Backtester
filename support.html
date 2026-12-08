@@ -153,7 +153,8 @@
                 <button class="network-tab" onclick="showNetwork('trx', this)">⚡ TRON (TRX)</button>
                 <button class="network-tab" onclick="showNetwork('bep20', this)">🟡 USDT (BEP20)</button>
                 <button class="network-tab" onclick="showNetwork('bnb', this)">🟡 BNB (BSC)</button>
-                <button class="network-tab" onclick="showNetwork('polygon', this)">🟣 USDT (Polygon)</button>
+                <button class="network-tab" onclick="showNetwork('polygon-usdt', this)">🟣 USDT (Polygon)</button>
+                <button class="network-tab" onclick="showNetwork('matic', this)">🟣 MATIC (Polygon)</button>
                 <button class="network-tab" onclick="showNetwork('ton', this)">💎 TON</button>
             </div>
 
@@ -184,7 +185,7 @@
                 </div>
             </div>
 
-            <!-- BNB Wallet (خود بایننس کوین) -->
+            <!-- BNB Wallet -->
             <div id="bnb" class="wallet-content">
                 <div class="wallet-box">
                     <div class="wallet-network-badge">BNB - BSC (BEP20)</div>
@@ -193,12 +194,21 @@
                 </div>
             </div>
 
-            <!-- Polygon Wallet -->
-            <div id="polygon" class="wallet-content">
+            <!-- Polygon USDT Wallet -->
+            <div id="polygon-usdt" class="wallet-content">
                 <div class="wallet-box">
                     <div class="wallet-network-badge">USDT - Polygon</div>
-                    <div class="wallet-address" id="addr-polygon">0x011ff627dF649f9aE4eF42f1d8Ae0e6e731fE966</div>
-                    <button class="copy-btn" onclick="copyToClipboard('addr-polygon', this)">📋 Copy Polygon Address</button>
+                    <div class="wallet-address" id="addr-polygon-usdt">0x011ff627dF649f9aE4eF42f1d8Ae0e6e731fE966</div>
+                    <button class="copy-btn" onclick="copyToClipboard('addr-polygon-usdt', this)">📋 Copy Polygon USDT Address</button>
+                </div>
+            </div>
+
+            <!-- MATIC Wallet (خود پالیگان) -->
+            <div id="matic" class="wallet-content">
+                <div class="wallet-box">
+                    <div class="wallet-network-badge">MATIC - Polygon Mainnet</div>
+                    <div class="wallet-address" id="addr-matic">0x011ff627dF649f9aE4eF42f1d8Ae0e6e731fE966</div>
+                    <button class="copy-btn" onclick="copyToClipboard('addr-matic', this)">📋 Copy MATIC Address</button>
                 </div>
             </div>
 
