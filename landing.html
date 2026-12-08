@@ -8,8 +8,8 @@
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
         body { background-color: #0a0a0a; color: #ffffff; line-height: 1.6; overflow-x: hidden; }
         
-        /* --- Hero Section --- */
-        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(135deg, #0f172a 0%, #0a0a0a 100%); padding: 20px; position: relative; }
+        /* Hero Section */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: linear-gradient(135deg, #0f172a 0%, #0a0a0a 100%); padding: 20px; }
         .hero h1 { font-size: 3.5rem; margin-bottom: 20px; background: -webkit-linear-gradient(45deg, #00f2fe, #4facfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: fadeIn 1.5s ease-out; }
         .hero p { font-size: 1.2rem; color: #a0a0a0; max-width: 650px; margin-bottom: 40px; animation: fadeIn 2s ease-out; }
         .button-group { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; animation: fadeIn 2.5s ease-out; }
@@ -18,40 +18,36 @@
         .secondary-button { padding: 15px 40px; font-size: 1.1rem; font-weight: bold; color: #4facfe; background: transparent; border: 2px solid #4facfe; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; text-decoration: none; }
         .secondary-button:hover { background: #4facfe; color: #fff; transform: translateY(-5px); }
 
-        /* --- Slideshow Section (New) --- */
+        /* Slideshow Section */
         .slideshow-section { padding: 80px 20px; max-width: 1000px; margin: 0 auto; text-align: center; }
         .slideshow-section h2 { font-size: 2rem; color: #38bdf8; margin-bottom: 30px; }
         .slideshow-container { position: relative; max-width: 100%; margin: auto; border-radius: 16px; overflow: hidden; box-shadow: 0 15px 40px rgba(0,0,0,0.6); border: 1px solid #334155; }
-        .slide { display: none; text-align: center; }
+        .slide { display: none; text-align: center; position: relative; }
         .slide img { width: 100%; height: auto; display: block; object-fit: cover; }
-        .slide-text { position: absolute; bottom: 0; width: 100%; background: rgba(15, 23, 42, 0.85); color: white; padding: 20px; text-align: center; backdrop-filter: blur(5px); border-top: 2px solid #38bdf8; }
+        .slide-text { position: absolute; bottom: 0; width: 100%; background: rgba(15, 23, 42, 0.9); color: white; padding: 20px; text-align: center; backdrop-filter: blur(5px); border-top: 2px solid #38bdf8; }
         .slide-text h3 { font-size: 1.5rem; margin-bottom: 5px; color: #00f2fe; }
         .slide-text p { font-size: 1rem; color: #cbd5e1; }
         
-        /* Fade animation for slides */
         .fade { animation-name: fadeAnim; animation-duration: 1.5s; }
         @keyframes fadeAnim { from {opacity: .4} to {opacity: 1} }
         
-        /* Dots */
         .dots-container { text-align: center; margin-top: 20px; }
         .dot { cursor: pointer; height: 12px; width: 12px; margin: 0 5px; background-color: #475569; border-radius: 50%; display: inline-block; transition: background-color 0.6s ease; }
         .active, .dot:hover { background-color: #38bdf8; transform: scale(1.2); }
 
-        /* --- Features Section --- */
+        /* Features Section */
         .features { padding: 80px 20px; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .feature-card { background: #151515; padding: 40px 30px; border-radius: 15px; border: 1px solid #2a2a2a; transition: all 0.3s ease; position: relative; overflow: hidden; }
+        .feature-card { background: #151515; padding: 40px 30px; border-radius: 15px; border: 1px solid #2a2a2a; transition: all 0.3s ease; }
         .feature-card:hover { border-color: #4facfe; transform: translateY(-10px); box-shadow: 0 15px 30px rgba(0,0,0,0.5); }
-        .feature-card h3 { color: #4facfe; margin-bottom: 15px; font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
+        .feature-card h3 { color: #4facfe; margin-bottom: 15px; font-size: 1.5rem; }
         .feature-card p { color: #888; font-size: 0.95rem; }
 
-        /* --- Footer --- */
+        /* Footer */
         .footer { text-align: center; padding: 40px; color: #555; border-top: 1px solid #1a1a1a; font-size: 0.9rem; }
-        .footer p { margin-bottom: 10px; }
-        .footer .charity { color: #10b981; font-weight: bold; font-size: 1rem; }
+        .footer .charity { color: #10b981; font-weight: bold; font-size: 1rem; margin-top: 10px; display: block; }
 
         @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
         
-        /* Responsive */
         @media (max-width: 768px) {
             .hero h1 { font-size: 2.5rem; }
             .slide-text h3 { font-size: 1.2rem; }
@@ -76,41 +72,41 @@
         </div>
     </div>
 
-    <!-- 🎬 اسلایدشو (جدید) -->
+    <!-- 🎬 اسلایدشو -->
     <div class="slideshow-section">
         <h2>🚀 A Glimpse into the Future of Trading</h2>
         <div class="slideshow-container">
             
-            <!-- اسلاید ۱ -->
+            <!-- اسلاید ۱: استراتژی -->
             <div class="slide fade">
-                <img src="https://i.postimg.cc/3Rm6k6yF/Screenshot-20261208-134906.jpg" alt="Strategy Engine">
+                <img src="https://raw.githubusercontent.com/zeitounli/Java-Trading-Backtester/main/Screenshot_%DB%B2%DB%B0%DB%B2%DB%B6%DB%B1%DB%B2%DB%B0%DB%B8_%DB%B1%DB%B2%DB%B0%DB%B3%DB%B4%DB%B7_Yandex%20Browser.jpg" alt="Strategy Engine">
                 <div class="slide-text">
                     <h3>1. The Strategy Engine</h3>
                     <p>Run manual backtests or let the AI find the best strategy for you.</p>
                 </div>
             </div>
 
-            <!-- اسلاید ۲ -->
+            <!-- اسلاید ۲: هوش مصنوعی و روانشناسی -->
             <div class="slide fade">
-                <img src="https://i.postimg.cc/g0b1G9mW/Screenshot-20261208-134938.jpg" alt="AI & Live Data">
+                <img src="https://raw.githubusercontent.com/zeitounli/Java-Trading-Backtester/main/Screenshot_%DB%B2%DB%B0%DB%B2%DB%B6%DB%B1%DB%B2%DB%B0%DB%B8_%DB%B1%DB%B2%DB%B0%DB%B4%DB%B2%DB%B8_Yandex%20Browser.jpg" alt="AI & Live Data">
                 <div class="slide-text">
                     <h3>2. AI & Live Data</h3>
                     <p>Real-time price feeds and a Psychology Twin that protects your mind.</p>
                 </div>
             </div>
 
-            <!-- اسلاید ۳ -->
+            <!-- اسلاید ۳: ژنتیک زنده -->
             <div class="slide fade">
-                <img src="https://i.postimg.cc/0y6v1v7s/Screenshot-20261208-135006.jpg" alt="Live Genetic Optimizer">
+                <img src="https://raw.githubusercontent.com/zeitounli/Java-Trading-Backtester/main/Screenshot_%DB%B2%DB%B0%DB%B2%DB%B6%DB%B1%DB%B2%DB%B0%DB%B8_%DB%B1%DB%B2%DB%B0%DB%B5%DB%B1%DB%B3_Yandex%20Browser.jpg" alt="Live Genetic Optimizer">
                 <div class="slide-text">
                     <h3>3. Live Genetic Optimizer</h3>
                     <p>AI tests 10,000 strategies on live collected data to find the ultimate edge.</p>
                 </div>
             </div>
 
-            <!-- اسلاید ۴ -->
+            <!-- اسلاید ۴: تأثیر جهانی -->
             <div class="slide fade">
-                <img src="https://i.postimg.cc/5y6z7w8x/Screenshot-20261208-135032.jpg" alt="Global Impact">
+                <img src="https://raw.githubusercontent.com/zeitounli/Java-Trading-Backtester/main/Screenshot_%DB%B2%DB%B0%DB%B2%DB%B6%DB%B1%DB%B2%DB%B0%DB%B8_%DB%B1%DB%B2%DB%B0%DB%B5%DB%B0%DB%B8_Yandex%20Browser.jpg" alt="Global Impact">
                 <div class="slide-text">
                     <h3>4. Built with Purpose</h3>
                     <p>Every trade supports free financial education for the youth.</p>
@@ -132,19 +128,19 @@
     <div class="features">
         <div class="feature-card">
             <h3>🚀 100% Java Engine</h3>
-            <p>Built from scratch using pure Java. No messy dependencies, just clean, high-performance code that you can trust for real-world trading.</p>
+            <p>Built from scratch using pure Java. No messy dependencies, just clean, high-performance code that you can trust.</p>
         </div>
         <div class="feature-card">
             <h3>📊 Realistic Simulation</h3>
-            <p>Simulates real-world conditions including a 0.1% trading fee and proper position sizing. No fake profits here, only real numbers.</p>
+            <p>Simulates real-world conditions including a 0.1% trading fee and proper position sizing.</p>
         </div>
         <div class="feature-card">
             <h3>🧠 AI & Psychology</h3>
-            <p>Supports moving average crossovers, RSI, and a psychology twin that warns you when your emotions are high.</p>
+            <p>Supports moving average, RSI, and a psychology twin that warns you when your emotions are high.</p>
         </div>
         <div class="feature-card">
             <h3>🌍 Ethical Commitment</h3>
-            <p>Built with purpose and faith. A portion of all proceeds supports free financial education for youth.</p>
+            <p>Built with purpose. A portion of all proceeds supports free financial education for youth.</p>
         </div>
     </div>
 
@@ -177,7 +173,6 @@
         }
 
         function currentSlide(n) {
-            // اگر کاربر روی نقطه‌ها کلیک کرد
             slideIndex = n - 1;
             showSlides();
         }
