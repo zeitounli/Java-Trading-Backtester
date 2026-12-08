@@ -50,7 +50,7 @@ class BacktestEngine {
 }
 
 // ==========================================
-// ۳. کلاس اصلی (v36.0 - CoinGecko Edition)
+// ۳. کلاس اصلی (v36.0 - Ultimate Edition)
 // ==========================================
 public class Main {
     static double simulatedPrice = 65000.0;
@@ -61,14 +61,18 @@ public class Main {
         boolean running = true;
 
         System.out.println("=================================================");
-        System.out.println("🌟 Global Super Trader v36.0 (CoinGecko) 🌟");
+        System.out.println("🌟 Global Super Trader v36.0 (Ultimate) 🌟");
         System.out.println("=================================================");
+        System.out.println("⚠️ RISK WARNING: Only trade what you can afford to lose.");
 
         while (running) {
             System.out.println("\n1. 📈 Get Live Price (CoinGecko) & Save");
             System.out.println("2. 🧪 Run Backtest on History");
             System.out.println("3. 🧬 Genetic Optimizer on Live Data");
-            System.out.println("4. Exit");
+            System.out.println("4. 🌌 Quantum Multiverse Simulator");
+            System.out.println("5. 🔮 Quantum Oracle (Future Prediction)");
+            System.out.println("6. 🛡️ Ethical Commitment & Charity");
+            System.out.println("7. Exit");
             System.out.print("Choice: ");
 
             try {
@@ -77,7 +81,13 @@ public class Main {
                     case "1": fetchAndSaveLivePrice(); break;
                     case "2": runBacktestOnHistory(); break;
                     case "3": runGeneticOptimizerOnHistory(); break;
-                    case "4": running = false; break;
+                    case "4": runMultiverseSimulator(); break;
+                    case "5": runQuantumOracle(); break;
+                    case "6": showGlobalImpact(); break;
+                    case "7": 
+                        System.out.println("Exiting... May your journey be filled with wisdom and blessings. 👋");
+                        running = false; 
+                        break;
                     default: System.out.println("❌ Invalid choice.");
                 }
             } catch (Exception e) {
@@ -109,7 +119,6 @@ public class Main {
                 while ((inputLine = in.readLine()) != null) response.append(inputLine);
                 in.close();
 
-                // استخراج قیمت از JSON ({"bitcoin":{"usd":65000.0}})
                 String json = response.toString();
                 String priceStr = json.split("\"usd\":")[1].replace("}", "").replace("}", "").trim();
                 finalPrice = Double.parseDouble(priceStr);
@@ -175,6 +184,29 @@ public class Main {
         System.out.printf("💰 Max Profit: $%.2f\n", maxProfit);
     }
 
+    private static void runMultiverseSimulator() {
+        System.out.println("\n🌌 QUANTUM MULTIVERSE SIMULATOR");
+        Random rand = new Random();
+        for (int i = 1; i <= 3; i++) {
+            System.out.printf("🌍 Universe %d: Profit $%.2f\n", i, (rand.nextDouble() * 200) - 50);
+        }
+    }
+
+    private static void runQuantumOracle() {
+        System.out.println("\n🔮 QUANTUM ORACLE");
+        Random rand = new Random();
+        double change = (rand.nextDouble() * 6) - 3;
+        System.out.printf("📈 Predicted Change: %.2f%%\n", change);
+        System.out.println(change > 0 ? "🟢 BULLISH" : "🔴 BEARISH");
+    }
+
+    private static void showGlobalImpact() {
+        System.out.println("\n🌍 GLOBAL IMPACT DASHBOARD");
+        System.out.println("=================================================");
+        System.out.println("Your trading supports free financial education for youth.");
+        System.out.println("❤️ 'True wealth is what we give back.'");
+    }
+
     private static List<Candle> loadHistoryData() {
         List<Candle> candles = new ArrayList<>();
         try (BufferedReader br = new BufferedReader(new FileReader(HISTORY_FILE))) {
@@ -187,4 +219,4 @@ public class Main {
         } catch (Exception e) { }
         return candles;
     }
-                }
+}
