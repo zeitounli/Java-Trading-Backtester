@@ -12,5 +12,5 @@ jobs:
       with:
         java-version: '17'
         distribution: 'temurin'
-    - name: Compile Main.java
-      run: javac Main.java
+    - name: Build and test with Maven
+      run: mvn clean test
