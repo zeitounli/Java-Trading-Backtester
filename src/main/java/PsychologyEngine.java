@@ -1,65 +1,64 @@
+import java.io.IOException;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+import java.time.Duration;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 /**
- * Converts recent BTC prices into a 0-100 market psychology index.
+ * Fetches the market Fear &amp; Greed Index from alternative.me.
  *
- * <p>The index is based on the Relative Strength Index (RSI): low values map to
- * a calm market, middle values to an anxious market, and high values to a greedy
- * market.</p>
+ * <p>The index is a 0-100 value where low readings indicate fear and high
+ * readings indicate greed. The frontend uses the same value to colour the
+ * simulated candlestick chart.</p>
  */
 public class PsychologyEngine {
 
-    private static final int DEFAULT_PERIOD = 14;
+    private static final String FEAR_GREED_URL = "https://api.alternative.me/fng/?limit=1";
+    private static final Pattern VALUE_PATTERN = Pattern.compile("\"value\"\\s*:\\s*\"(\\d+)\"");
+    private static final Duration TIMEOUT = Duration.ofSeconds(10);
 
-    /**
-     * Calculates the psychology index using the default 14-period RSI.
-     *
-     * @param recentPrices recent prices ordered from oldest to newest
-     * @return a value between 0 (calm) and 100 (greedy)
-     */
-    public int calculateIndex(double[] recentPrices) {
-        return calculateIndex(recentPrices, DEFAULT_PERIOD);
+    private final HttpClient httpClient;
+
+    public PsychologyEngine() {
+        this.httpClient = HttpClient.newBuilder()
+                .connectTimeout(TIMEOUT)
+                .build();
     }
 
     /**
-     * Calculates the psychology index using a configurable RSI period.
+     * Fetches the current Fear &amp; Greed Index.
      *
-     * @param recentPrices recent prices ordered from oldest to newest
-     * @param period       number of price changes to include
-     * @return a value between 0 (calm) and 100 (greedy)
+     * @return a value between 0 (extreme fear) and 100 (extreme greed)
+     * @throws IOException          when the request fails or the response is invalid
+     * @throws InterruptedException when the request is interrupted
      */
-    public int calculateIndex(double[] recentPrices, int period) {
-        if (recentPrices == null || recentPrices.length < 2) {
-            return 50;
+    public int fetchFearGreedIndex() throws IOException, InterruptedException {
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(FEAR_GREED_URL))
+                .timeout(TIMEOUT)
+                .header("Accept", "application/json")
+                .GET()
+                .build();
+
+        HttpResponse<String> response = httpClient.send(request, HttpResponse.BodyHandlers.ofString());
+        if (response.statusCode() != 200) {
+            throw new IOException("Fear & Greed API returned HTTP " + response.statusCode());
         }
 
-        int effectivePeriod = Math.min(Math.max(period, 1), recentPrices.length - 1);
-        int start = recentPrices.length - effectivePeriod;
-
-        double totalGain = 0.0;
-        double totalLoss = 0.0;
-        for (int i = start; i < recentPrices.length; i++) {
-            double change = recentPrices[i] - recentPrices[i - 1];
-            if (change >= 0) {
-                totalGain += change;
-            } else {
-                totalLoss -= change;
-            }
+        Matcher matcher = VALUE_PATTERN.matcher(response.body());
+        if (!matcher.find()) {
+            throw new IOException("Unable to parse Fear & Greed index from response: " + response.body());
         }
 
-        double averageGain = totalGain / effectivePeriod;
-        double averageLoss = totalLoss / effectivePeriod;
+        int value = Integer.parseInt(matcher.group(1));
+        return Math.max(0, Math.min(100, value));
+    }
 
-        if (averageGain == 0.0 && averageLoss == 0.0) {
-            return 50;
-        }
-        if (averageLoss == 0.0) {
-            return 100;
-        }
-        if (averageGain == 0.0) {
-            return 0;
-        }
-
-        double relativeStrength = averageGain / averageLoss;
-        double rsi = 100.0 - (100.0 / (1.0 + relativeStrength));
-        return (int) Math.round(Math.max(0.0, Math.min(100.0, rsi)));
+    public static void main(String[] args) throws IOException, InterruptedException {
+        PsychologyEngine engine = new PsychologyEngine();
+        System.out.println("Fear & Greed Index: " + engine.fetchFearGreedIndex());
     }
 }
