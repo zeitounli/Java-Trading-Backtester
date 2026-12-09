@@ -36,6 +36,8 @@ A from-scratch Java backtesting engine for Multiple Strategies (Moving Average C
   *تولید گزارش HTML (نسخه ۶.۰): به طور خودکار یک فایل `report.html` با خلاصه تصویری از نتایج بک‌تست تولید می‌کند.*
 - **Professional Landing Page:** A sleek, modern landing page to present the project and attract investors.
   *صفحه فرود حرفه‌ای: یک صفحه فرود مدرن و شیک برای معرفی پروژه و جذب سرمایه‌گذار.*
+- **Liquidation Hunter (v37.0):** Simulates Hawkes-process liquidation cascades and microprice signals on the AI & Live dashboard.
+  *شکارچی لیکوئیدیشن (نسخه ۳۷.۰): شبیه‌سازی آبشارهای لیکوئیدیشن با فرایند هاوکس و سیگنال‌های Microprice در داشبورد AI & Live.*
 
 ## 🛠️ How to Run (نحوه اجرا)
 
