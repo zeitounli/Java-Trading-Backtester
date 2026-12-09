@@ -148,9 +148,9 @@
             </div>
 
             <div class="card" style="border-left-color: #38bdf8;">
-                <h3>📈 Live BTC Candlestick (Simulated)</h3>
+                <h3>📈 Live BTC Candlestick (Binance)</h3>
                 <div id="btcChart" class="btc-chart"></div>
-                <div id="btcChartStatus" class="status-box" style="display: block;">🟢 Simulated live feed · 50 candles</div>
+                <div id="btcChartStatus" class="status-box" style="display: block;">🟢 Live Real Data from Binance</div>
             </div>
 
             <div class="quantum-multiverse" style="background: #064e3b; border-left-color: #10b981;">
@@ -300,54 +300,80 @@
             }
         }
 
-        // Simulated live BTC candlestick chart
+        // Live BTC candlestick chart backed by Binance klines
         let btcChart = null;
         let btcSeries = null;
-        let btcData = [];
-        let btcTimer = null;
-        let btcTickCount = 0;
+        let btcRefreshTimer = null;
+        let btcLoading = false;
 
-        function buildBtcData(count) {
-            const data = [];
-            const interval = 60;
-            const now = Math.floor(Date.now() / 1000);
-            let price = 65000;
+        const BTC_KLINES_URLS = [
+            'https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=50',
+            'https://data-api.binance.vision/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=50'
+        ];
 
-            for (let i = count - 1; i >= 0; i--) {
-                const open = price;
-                const close = Math.max(1000, open + (Math.random() - 0.5) * 400);
-                const high = Math.max(open, close) + Math.random() * 180;
-                const low = Math.min(open, close) - Math.random() * 180;
-                data.push({ time: now - i * interval, open, high, low, close });
-                price = close;
-            }
-            return data;
+        function parseBinanceKlines(rows) {
+            if (!Array.isArray(rows)) return [];
+            return rows.map(row => ({
+                time: Math.floor(Number(row[0]) / 1000),
+                open: Number(row[1]),
+                high: Number(row[2]),
+                low: Number(row[3]),
+                close: Number(row[4])
+            })).filter(candle =>
+                Number.isFinite(candle.time) &&
+                Number.isFinite(candle.open) &&
+                Number.isFinite(candle.high) &&
+                Number.isFinite(candle.low) &&
+                Number.isFinite(candle.close)
+            );
         }
 
-        function tickBtcChart() {
-            if (!btcSeries || !btcData.length) return;
+        async function loadRealBtcCandles() {
+            const status = document.getElementById('btcChartStatus');
+            if (!btcSeries || btcLoading) return;
+            btcLoading = true;
 
-            const last = { ...btcData[btcData.length - 1] };
-            last.close = Math.max(1000, last.close + (Math.random() - 0.5) * 220);
-            last.high = Math.max(last.high, last.close);
-            last.low = Math.min(last.low, last.close);
-            btcData[btcData.length - 1] = last;
-            btcSeries.update(last);
+            if (status) {
+                status.textContent = '📡 Loading real BTC candles from Binance...';
+                status.style.color = '#38bdf8';
+            }
 
-            btcTickCount += 1;
-            if (btcTickCount % 6 === 0) {
-                const open = last.close;
-                const close = Math.max(1000, open + (Math.random() - 0.5) * 400);
-                const candle = {
-                    time: last.time + 60,
-                    open,
-                    close,
-                    high: Math.max(open, close) + Math.random() * 180,
-                    low: Math.min(open, close) - Math.random() * 180
-                };
-                btcData.push(candle);
-                if (btcData.length > 50) btcData.shift();
-                btcSeries.setData(btcData);
+            try {
+                let candles = [];
+                let lastError = null;
+
+                for (const url of BTC_KLINES_URLS) {
+                    try {
+                        const response = await fetch(url);
+                        if (!response.ok) throw new Error('HTTP ' + response.status);
+                        const rows = await response.json();
+                        candles = parseBinanceKlines(rows);
+                        if (!candles.length) throw new Error('Empty candle data');
+                        break;
+                    } catch (error) {
+                        lastError = error;
+                    }
+                }
+
+                if (!candles.length) {
+                    throw lastError || new Error('No candle data');
+                }
+
+                btcSeries.setData(candles);
+                if (currentFearGreedIndex !== null) applyFearGreedToChart(currentFearGreedIndex);
+                btcChart.timeScale().fitContent();
+
+                if (status) {
+                    status.textContent = '🟢 Live Real Data from Binance';
+                    status.style.color = '#22c55e';
+                }
+            } catch (error) {
+                if (status) {
+                    status.textContent = '⚠️ Unable to load real BTC candles from Binance.';
+                    status.style.color = '#f59e0b';
+                }
+            } finally {
+                btcLoading = false;
             }
         }
 
@@ -360,6 +386,7 @@
                 requestAnimationFrame(() => {
                     btcChart.applyOptions({ width: container.clientWidth, height: container.clientHeight });
                 });
+                loadRealBtcCandles();
                 return;
             }
 
@@ -392,20 +419,14 @@
                 wickDownColor: '#ef4444'
             });
 
-            btcData = buildBtcData(50);
-            btcSeries.setData(btcData);
-            if (currentFearGreedIndex !== null) applyFearGreedToChart(currentFearGreedIndex);
-            btcChart.timeScale().fitContent();
-
             if (typeof ResizeObserver !== 'undefined') {
                 new ResizeObserver(() => {
                     btcChart.applyOptions({ width: container.clientWidth, height: container.clientHeight });
                 }).observe(container);
             }
 
-            btcTimer = setInterval(tickBtcChart, 1200);
-            status.textContent = '🟢 Simulated live feed · 50 candles';
-            status.style.color = '#22c55e';
+            loadRealBtcCandles();
+            btcRefreshTimer = setInterval(loadRealBtcCandles, 60000);
         }
 
         async function fetchHybridPrice() {
