@@ -12,7 +12,7 @@ import java.util.regex.Pattern;
  *
  * <p>The index is a 0-100 value where low readings indicate fear and high
  * readings indicate greed. The frontend uses the same value to colour the
- * simulated candlestick chart.</p>
+ * candlestick chart.</p>
  */
 public class PsychologyEngine {
 
