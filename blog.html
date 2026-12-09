@@ -6,8 +6,8 @@
     <title>Academy & Blog | Global Super Trader</title>
     
     <!-- تگ‌های سئو (SEO) -->
-    <meta name="description" content="Master the psychology of trading, risk management, and the future of AI finance with Global Super Trader.">
-    <meta name="keywords" content="AI trading, trading psychology, genetic algorithm, risk management, crypto bot, Global Super Trader">
+    <meta name="description" content="Master trading psychology, risk management, AI finance, and liquidation hunting with Global Super Trader.">
+    <meta name="keywords" content="AI trading, trading psychology, genetic algorithm, risk management, crypto bot, liquidation hunter, Hawkes process, microprice, Global Super Trader">
     
     <!-- فاوآیکون -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M50 5 L90 20 V50 C90 75 50 95 50 95 C50 95 10 75 10 50 V20 L50 5 Z' fill='none' stroke='%2300f2fe' stroke-width='8'/%3E%3C/svg%3E">
@@ -146,6 +146,36 @@
                 <p>Go to the <strong>Strategy</strong> tab and run a Manual Strategy test. See how the engine works.</p>
                 <h3>Step 3: Optimize with AI</h3>
                 <p>Use the <strong>Live Genetic Optimizer</strong> to let the AI find the best parameters for you.</p>
+            </div>
+        </div>
+
+
+        <!-- ۷. شکار لیکوئیدیشن -->
+        <div class="article">
+            <div class="article-header" style="background: linear-gradient(45deg, #78350f, #0f172a);">
+                <span class="tag" style="color: #fbbf24;">Liquidation Hunter</span>
+                <h2>Hunting Liquidations with Earthquake Mathematics</h2>
+            </div>
+            <div class="article-content">
+                <p>Most traders watch price. Professional market makers watch <strong>liquidity</strong>. When leveraged positions are forced to close, the market experiences a cascade — a kind of financial earthquake. The <strong>Liquidation Hunter</strong> module in Global Super Trader studies these cascades using the same mathematics seismologists use to model earthquakes.</p>
+
+                <h3>What Is a Hawkes Process?</h3>
+                <p>A Hawkes process is a self-exciting point process. In simple terms: every liquidation makes the next liquidation more likely for a short period. This clustering behavior is exactly what happens when a wave of stop-losses and forced liquidations hits the order book.</p>
+
+                <h3>Microprice: Reading the Order Book</h3>
+                <p>Price alone can be misleading. The <strong>microprice</strong> combines the best bid, best ask, and their sizes to estimate where the market is really leaning. If buyers are stacking size on the bid, the microprice tilts upward even when the last traded price is flat.</p>
+
+                <h3>From Signal to Simulation</h3>
+                <ul>
+                    <li><strong>Hawkes intensity:</strong> estimates the probability of the next liquidation event.</li>
+                    <li><strong>Microprice imbalance:</strong> estimates short-term direction.</li>
+                    <li><strong>Cost filter:</strong> a signal is only taken when the expected move exceeds fees plus a risk buffer.</li>
+                    <li><strong>Risk metrics:</strong> the simulation reports win rate, P&amp;L, max drawdown, and liquidation events.</li>
+                </ul>
+
+                <p>The module is intentionally <strong>simulated and isolated</strong> from the core backtest engine. It does not place real orders. Think of it as a laboratory for understanding liquidity shocks before risking capital.</p>
+
+                <p>Try it yourself in the <a href="https://zeitounli.github.io/Java-Trading-Backtester/index.html" style="color: #38bdf8; font-weight: bold;">AI &amp; Live tab</a> of the dashboard: click <strong>Run Simulation</strong> and watch the Hawkes engine work.</p>
             </div>
         </div>
 
