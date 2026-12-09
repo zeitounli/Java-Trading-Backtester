@@ -62,6 +62,12 @@ View the live comparison of different trading strategies on our web dashboard:
 🔗 **[View Live Dashboard](https://zeitounli.github.io/Java-Trading-Backtester/index.html)**
 🔗 **[View Landing Page](https://zeitounli.github.io/Java-Trading-Backtester/landing.html)**
 
+## 📰 Latest from the Academy (آخرین مقاله)
+Read how the Liquidation Hunter uses Hawkes processes and microprice signals to study forced-selling cascades:
+*مقاله جدید درباره شکار لیکوئیدیشن با فرایند هاوکس و Microprice:*
+
+🔗 **[Hunting Liquidations with Earthquake Mathematics](https://zeitounli.github.io/Java-Trading-Backtester/blog.html#liquidation-hunter)**
+
 ## 📊 Sample Output (خروجی نمونه)
 ```text
 🚀 شروع موتور بک‌تست (استراتژی تقاطع میانگین‌ها)...
