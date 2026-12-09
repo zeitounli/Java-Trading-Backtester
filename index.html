@@ -153,6 +153,15 @@
                 <div id="btcChartStatus" class="status-box" style="display: block;">🟢 Simulated live feed · 50 candles</div>
             </div>
 
+            <div class="card" style="border-left-color: #f59e0b;">
+                <h3>⚡ Liquidation Hunter (Simulated)</h3>
+                <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 10px;">
+                    Hawkes-process liquidation simulation + microprice signals. No real orders.
+                </p>
+                <button class="btn btn-green" style="background: #f59e0b; color: #0f172a;" onclick="runLiquidationHunter()">Run Simulation</button>
+                <div id="liquidationHunterResult" class="status-box" style="display: none;"></div>
+            </div>
+
             <div class="quantum-multiverse" style="background: #064e3b; border-left-color: #10b981;">
                 <h3>🧬 Live Genetic Optimizer</h3>
                 <p style="font-size: 0.85rem; color: #d1fae5; margin-bottom: 10px;">AI tests 10,000 strategies on your live collected data.</p>
@@ -471,6 +480,129 @@
                     statusEl.style.color = "#22c55e";
                 }
             }, 800);
+        }
+
+        function runLiquidationHunter() {
+            const res = document.getElementById('liquidationHunterResult');
+            res.style.display = 'block';
+            res.style.color = '#cbd5e1';
+            res.innerHTML = '⚡ Running 500-step Hawkes simulation...';
+
+            setTimeout(() => {
+                const result = simulateLiquidationHunter(500);
+                const pnlColor = result.totalPnl >= 0 ? '#22c55e' : '#ef4444';
+                const pnlSign = result.totalPnl >= 0 ? '+' : '-';
+                res.innerHTML = `
+                    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;">
+                        <div>📊 Trades: <b>${result.trades}</b></div>
+                        <div>🎯 Win rate: <b>${result.winRate.toFixed(1)}%</b></div>
+                        <div>💰 P&amp;L: <b style="color: ${pnlColor};">${pnlSign}$${Math.abs(result.totalPnl).toFixed(2)}</b></div>
+                        <div>📉 Max drawdown: <b>$${result.maxDrawdown.toFixed(2)}</b></div>
+                        <div>⚡ Liquidation events: <b>${result.liquidationEvents}</b></div>
+                        <div>📡 Last signal: <b>${result.lastSignal}</b></div>
+                    </div>
+                    <div style="margin-top: 8px; font-size: 0.75rem; color: #94a3b8;">Simulation only — not financial advice.</div>
+                `;
+            }, 400);
+        }
+
+        function simulateLiquidationHunter(steps) {
+            let price = 65000;
+            let balance = 1000;
+            let peakBalance = balance;
+            let maxDrawdown = 0;
+            let totalPnl = 0;
+            let trades = 0;
+            let wins = 0;
+            let liquidationEvents = 0;
+            let excitation = 0;
+            const mu = 0.02;
+            const alpha = 0.35;
+            const beta = 0.15;
+            const feeRate = 0.0004;
+            const riskBuffer = 0.0002;
+            const notional = 1000;
+            const holdingPeriod = 3;
+            let inPosition = false;
+            let positionDirection = 0;
+            let entryPrice = 0;
+            let entryStep = 0;
+            let cascadeDirection = 0;
+            let cascadeSteps = 0;
+            let lastSignal = 'HOLD';
+
+            for (let step = 0; step < steps; step++) {
+                const intensity = Math.min(0.6, mu + excitation);
+                const liquidation = Math.random() < intensity;
+
+                if (liquidation) {
+                    liquidationEvents++;
+                    excitation += alpha;
+                    const side = Math.random() < 0.5 ? -1 : 1;
+                    cascadeDirection = side;
+                    cascadeSteps = 5;
+                    const move = 0.0015 + Math.random() * 0.005;
+                    price *= (1 + side * move);
+                } else {
+                    price *= (1 + (Math.random() - 0.5) * 0.0004);
+                }
+                excitation *= (1 - beta);
+
+                if (cascadeSteps > 0) {
+                    price *= (1 + cascadeDirection * 0.0008);
+                    cascadeSteps--;
+                }
+
+                const spread = price * (0.0002 + Math.random() * 0.0004);
+                const bid = price - spread / 2;
+                const ask = price + spread / 2;
+                const bidSize = 1 + Math.random() * 10;
+                const askSize = 1 + Math.random() * 10;
+                const microprice = (bid * askSize + ask * bidSize) / (bidSize + askSize);
+                const imbalance = (bidSize - askSize) / (bidSize + askSize);
+                const expectedMove = Math.abs(microprice - price) + Math.abs(imbalance) * price * 0.0012;
+                const cost = price * (2 * feeRate + riskBuffer);
+
+                if (!inPosition && expectedMove > cost) {
+                    positionDirection = cascadeSteps > 0 ? cascadeDirection : (microprice >= price ? 1 : -1);
+                    entryPrice = price;
+                    entryStep = step;
+                    inPosition = true;
+                    lastSignal = positionDirection > 0 ? 'BUY' : 'SELL';
+                }
+
+                if (inPosition && step - entryStep >= holdingPeriod) {
+                    const pnl = positionDirection * (price - entryPrice) / entryPrice * notional
+                        - 2 * feeRate * notional;
+                    totalPnl += pnl;
+                    balance += pnl;
+                    trades++;
+                    if (pnl > 0) wins++;
+                    peakBalance = Math.max(peakBalance, balance);
+                    maxDrawdown = Math.max(maxDrawdown, peakBalance - balance);
+                    inPosition = false;
+                }
+            }
+
+            if (inPosition) {
+                const pnl = positionDirection * (price - entryPrice) / entryPrice * notional
+                    - 2 * feeRate * notional;
+                totalPnl += pnl;
+                balance += pnl;
+                trades++;
+                if (pnl > 0) wins++;
+                peakBalance = Math.max(peakBalance, balance);
+                maxDrawdown = Math.max(maxDrawdown, peakBalance - balance);
+            }
+
+            return {
+                totalPnl,
+                trades,
+                winRate: trades === 0 ? 0 : (wins * 100 / trades),
+                maxDrawdown,
+                liquidationEvents,
+                lastSignal
+            };
         }
 
         function runLiveGenetic() {

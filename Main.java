@@ -50,6 +50,131 @@ class BacktestEngine {
 }
 
 // ==========================================
+// ۳. شکارچی لیکوئیدیشن (Hawkes + Microprice)
+// ==========================================
+class LiquidationHunter {
+    static class Result {
+        final double totalPnl;
+        final int trades;
+        final double winRate;
+        final double maxDrawdown;
+        final int liquidationEvents;
+        final String lastSignal;
+
+        Result(double totalPnl, int trades, double winRate, double maxDrawdown,
+               int liquidationEvents, String lastSignal) {
+            this.totalPnl = totalPnl;
+            this.trades = trades;
+            this.winRate = winRate;
+            this.maxDrawdown = maxDrawdown;
+            this.liquidationEvents = liquidationEvents;
+            this.lastSignal = lastSignal;
+        }
+    }
+
+    private final Random random;
+
+    LiquidationHunter(long seed) {
+        this.random = new Random(seed);
+    }
+
+    Result run(int steps) {
+        double price = 65000.0;
+        double balance = 1000.0;
+        double peakBalance = balance;
+        double maxDrawdown = 0.0;
+        double totalPnl = 0.0;
+        int trades = 0;
+        int wins = 0;
+        int liquidationEvents = 0;
+
+        double excitation = 0.0;
+        final double mu = 0.02;
+        final double alpha = 0.35;
+        final double beta = 0.15;
+        final double feeRate = 0.0004;
+        final double riskBuffer = 0.0002;
+        final double notional = 1000.0;
+        final int holdingPeriod = 3;
+
+        boolean inPosition = false;
+        int positionDirection = 0;
+        double entryPrice = 0.0;
+        int entryStep = 0;
+        int cascadeDirection = 0;
+        int cascadeSteps = 0;
+        String lastSignal = "HOLD";
+
+        for (int step = 0; step < steps; step++) {
+            double intensity = Math.min(0.6, mu + excitation);
+            boolean liquidation = random.nextDouble() < intensity;
+
+            if (liquidation) {
+                liquidationEvents++;
+                excitation += alpha;
+                int side = random.nextBoolean() ? 1 : -1;
+                cascadeDirection = side;
+                cascadeSteps = 5;
+                double move = 0.0015 + random.nextDouble() * 0.005;
+                price *= (1.0 + side * move);
+            } else {
+                price *= (1.0 + (random.nextDouble() - 0.5) * 0.0004);
+            }
+            excitation *= (1.0 - beta);
+
+            if (cascadeSteps > 0) {
+                price *= (1.0 + cascadeDirection * 0.0008);
+                cascadeSteps--;
+            }
+
+            double spread = price * (0.0002 + random.nextDouble() * 0.0004);
+            double bid = price - spread / 2.0;
+            double ask = price + spread / 2.0;
+            double bidSize = 1.0 + random.nextDouble() * 10.0;
+            double askSize = 1.0 + random.nextDouble() * 10.0;
+            double microprice = (bid * askSize + ask * bidSize) / (bidSize + askSize);
+            double imbalance = (bidSize - askSize) / (bidSize + askSize);
+            double expectedMove = Math.abs(microprice - price) + Math.abs(imbalance) * price * 0.0012;
+            double cost = price * (2.0 * feeRate + riskBuffer);
+
+            if (!inPosition && expectedMove > cost) {
+                positionDirection = cascadeSteps > 0 ? cascadeDirection : (microprice >= price ? 1 : -1);
+                entryPrice = price;
+                entryStep = step;
+                inPosition = true;
+                lastSignal = positionDirection > 0 ? "BUY" : "SELL";
+            }
+
+            if (inPosition && step - entryStep >= holdingPeriod) {
+                double pnl = positionDirection * (price - entryPrice) / entryPrice * notional
+                        - 2.0 * feeRate * notional;
+                totalPnl += pnl;
+                balance += pnl;
+                trades++;
+                if (pnl > 0) wins++;
+                peakBalance = Math.max(peakBalance, balance);
+                maxDrawdown = Math.max(maxDrawdown, peakBalance - balance);
+                inPosition = false;
+            }
+        }
+
+        if (inPosition) {
+            double pnl = positionDirection * (price - entryPrice) / entryPrice * notional
+                    - 2.0 * feeRate * notional;
+            totalPnl += pnl;
+            balance += pnl;
+            trades++;
+            if (pnl > 0) wins++;
+            peakBalance = Math.max(peakBalance, balance);
+            maxDrawdown = Math.max(maxDrawdown, peakBalance - balance);
+        }
+
+        double winRate = trades == 0 ? 0.0 : (wins * 100.0 / trades);
+        return new Result(totalPnl, trades, winRate, maxDrawdown, liquidationEvents, lastSignal);
+    }
+}
+
+// ==========================================
 // ۳. کلاس اصلی (v36.0 - Ultimate Edition)
 // ==========================================
 public class Main {
@@ -72,7 +197,8 @@ public class Main {
             System.out.println("4. 🌌 Quantum Multiverse Simulator");
             System.out.println("5. 🔮 Quantum Oracle (Future Prediction)");
             System.out.println("6. 🛡️ Ethical Commitment & Charity");
-            System.out.println("7. Exit");
+            System.out.println("7. ⚡ Liquidation Hunter (Simulated)");
+            System.out.println("8. Exit");
             System.out.print("Choice: ");
 
             try {
@@ -84,9 +210,10 @@ public class Main {
                     case "4": runMultiverseSimulator(); break;
                     case "5": runQuantumOracle(); break;
                     case "6": showGlobalImpact(); break;
-                    case "7": 
+                    case "7": runLiquidationHunter(); break;
+                    case "8":
                         System.out.println("Exiting... May your journey be filled with wisdom and blessings. 👋");
-                        running = false; 
+                        running = false;
                         break;
                     default: System.out.println("❌ Invalid choice.");
                 }
@@ -198,6 +325,17 @@ public class Main {
         double change = (rand.nextDouble() * 6) - 3;
         System.out.printf("📈 Predicted Change: %.2f%%\n", change);
         System.out.println(change > 0 ? "🟢 BULLISH" : "🔴 BEARISH");
+    }
+
+    private static void runLiquidationHunter() {
+        System.out.println("\n⚡ LIQUIDATION HUNTER (SIMULATED)");
+        System.out.println("Hawkes process + microprice signals. No real orders.");
+        LiquidationHunter.Result result = new LiquidationHunter(1L).run(500);
+        System.out.printf("📊 Trades: %d | Win rate: %.1f%% | P&L: $%.2f%n",
+                result.trades, result.winRate, result.totalPnl);
+        System.out.printf("📉 Max drawdown: $%.2f | Liquidation events: %d | Last signal: %s%n",
+                result.maxDrawdown, result.liquidationEvents, result.lastSignal);
+        System.out.println("Simulation only — not financial advice.");
     }
 
     private static void showGlobalImpact() {
