@@ -409,19 +409,24 @@ public class Main {
         }
         System.out.println("Detected Parameters: " + (numbers.isEmpty() ? "none" : String.join(", ", numbers)));
 
-        strategyHistory.add(strategyName + " - " + LocalDateTime.now().format(HISTORY_TIME_FORMAT));
+        String historyEntry = strategyName + " - " + LocalDateTime.now().format(HISTORY_TIME_FORMAT);
+        strategyHistory.removeIf(entry -> entry.startsWith(strategyName + " - "));
+        strategyHistory.add(0, historyEntry);
+        if (strategyHistory.size() > 3) {
+            strategyHistory.subList(3, strategyHistory.size()).clear();
+        }
         printRecentAnalyses(3);
     }
 
     private static void printRecentAnalyses(int limit) {
-        System.out.println("\n🕘 Recent analyses (last " + limit + "):");
+        System.out.println("\n🕘 Recent Analyses (most recent first):");
         if (strategyHistory.isEmpty()) {
             System.out.println("   (none yet)");
             return;
         }
-        int start = Math.max(0, strategyHistory.size() - limit);
-        for (int i = start; i < strategyHistory.size(); i++) {
-            System.out.println("   " + (i - start + 1) + ". " + strategyHistory.get(i));
+        int count = Math.min(limit, strategyHistory.size());
+        for (int i = 0; i < count; i++) {
+            System.out.println("   " + (i + 1) + ". " + strategyHistory.get(i));
         }
     }
 

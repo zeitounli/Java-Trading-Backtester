@@ -174,7 +174,7 @@
                 </div>
                 <button class="btn btn-blue" onclick="analyzeStrategy()">🔍 Analyze Strategy</button>
                 <div id="analysisResult" class="status-box"></div>
-                <div id="recentAnalyses" style="margin-top: 15px; font-size: 0.85rem; color: #a0b0d0;"></div>
+                <div id="recentAnalyses" style="display: none; margin-top: 15px; font-size: 0.85rem; color: #a0b0d0;"></div>
             </div>
 
             <div class="card" style="border-left-color: #f59e0b;">
@@ -694,10 +694,12 @@
             if (!container) return;
             if (!analysisHistory.length) {
                 container.innerHTML = '';
+                container.style.display = 'none';
                 return;
             }
             const items = analysisHistory.map((name, index) => `${index + 1}. ${escapeHtml(name)}`).join(', ');
-            container.innerHTML = `<div style="border-top: 1px solid #334155; padding-top: 8px;"><strong>Recent:</strong> ${items}</div>`;
+            container.style.display = 'block';
+            container.innerHTML = `<hr style="border-color: #334466; margin: 10px 0;"><div><strong>Recent:</strong> ${items}</div>`;
         }
 
         function fallbackCopy(text) {
@@ -824,8 +826,10 @@
                 if (match) {
                     result.style.color = '#22c55e';
                     result.style.borderColor = '#22c55e';
-                    analysisHistory.push(match.name);
-                    if (analysisHistory.length > 5) analysisHistory.shift();
+                    const existingIndex = analysisHistory.indexOf(match.name);
+                    if (existingIndex !== -1) analysisHistory.splice(existingIndex, 1);
+                    analysisHistory.unshift(match.name);
+                    analysisHistory = analysisHistory.slice(0, 5);
                     renderAnalysisHistory();
                     result.innerHTML = `✅ Logic extracted!<br>Detected: ${match.name}<br>Code Snippet: <code>${escapeHtml(match.code)}</code> <button class="btn btn-sm" onclick="copySnippet(this)">📋 Copy Code</button><br>Confidence: ${match.confidence}%${parameters}`;
                 } else {
