@@ -1,0 +1,28 @@
+name: Free LLM Pool Setup
+on:
+  workflow_dispatch:
+
+
+jobs:
+  setup-freellmpool:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+
+      - name: Install freellmpool
+        run: |
+          python -m pip install --upgrade pip
+          pip install freellmpool
+
+
+      - name: Run a quick test (Keyless mode)
+        run: |
+          freellmpool ask --max-tokens 32 "Reply with one short sentence: freellmpool is ready."
