@@ -835,7 +835,8 @@
                 return {
                     name: 'Groq',
                     url: 'https://api.groq.com/openai/v1/chat/completions',
-                    model: 'llama3-8b-8192'
+                    // Groq retired llama3-8b-8192 and mixtral-8x7b-32768.
+                    model: 'llama-3.1-8b-instant'
                 };
             }
             if (apiKey.startsWith('sk-or-')) {
@@ -923,15 +924,16 @@
             });
 
             if (!response.ok) {
-                let detail = '';
+                const errorText = await response.text();
+                let detail = errorText;
                 try {
-                    const errorPayload = await response.json();
-                    detail = errorPayload?.error?.message || errorPayload?.message || '';
+                    const errorPayload = JSON.parse(errorText);
+                    detail = errorPayload?.error?.message || errorPayload?.message || errorText;
                 } catch (error) {
-                    // Some providers return an empty or non-JSON error body.
+                    // Keep the raw response text when the body is not JSON.
                 }
                 if (provider.name === 'Groq') {
-                    throw new Error('Check your Groq API key.');
+                    throw new Error(detail || 'Check your Groq API key.');
                 }
                 throw new Error(`${provider.name} request failed (HTTP ${response.status})${detail ? `: ${detail}` : ''}`);
             }
@@ -1052,13 +1054,8 @@
                     renderAnalysisSuccess(result, analysis, analysis.provider);
                     return;
                 } catch (error) {
-                    let message = error && error.message ? error.message : 'Unknown LLM error';
-                    if (provider.name === 'Groq') {
-                        message = 'Check your Groq API key.';
-                        result.innerHTML = `⚠️ LLM unavailable: ${escapeHtml(message)}<br>Falling back to the local rule-based analyzer...`;
-                    } else {
-                        result.innerHTML = `⚠️ ${escapeHtml(message)}<br>Falling back to the local rule-based analyzer...`;
-                    }
+                    const message = error && error.message ? error.message : 'Unknown LLM error';
+                    result.innerHTML = `⚠️ LLM unavailable: ${escapeHtml(message)}<br>Falling back to the local rule-based analyzer...`;
                     analyzeLocally(strategy, result, message);
                     return;
                 }
