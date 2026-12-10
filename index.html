@@ -826,12 +826,12 @@
                 if (match) {
                     result.style.color = '#22c55e';
                     result.style.borderColor = '#22c55e';
-                    const existingIndex = analysisHistory.indexOf(match.name);
-                    if (existingIndex !== -1) analysisHistory.splice(existingIndex, 1);
-                    analysisHistory.unshift(match.name);
+                    const detectedName = match.name;
+                    analysisHistory = analysisHistory.filter((item) => item !== detectedName);
+                    analysisHistory.unshift(detectedName);
                     analysisHistory = analysisHistory.slice(0, 5);
                     renderAnalysisHistory();
-                    result.innerHTML = `✅ Logic extracted!<br>Detected: ${match.name}<br>Code Snippet: <code>${escapeHtml(match.code)}</code> <button class="btn btn-sm" onclick="copySnippet(this)">📋 Copy Code</button><br>Confidence: ${match.confidence}%${parameters}`;
+                    result.innerHTML = `✅ Logic extracted!<br>Detected: ${detectedName}<br>Code Snippet: <code>${escapeHtml(match.code)}</code> <button class="btn btn-sm" onclick="copySnippet(this)">📋 Copy Code</button><br>Confidence: ${match.confidence}%${parameters}`;
                 } else {
                     result.style.color = '#f59e0b';
                     result.style.borderColor = '#f59e0b';
