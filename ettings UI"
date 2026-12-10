@@ -1,0 +1,1988 @@
+[33mcommit e40f34fd2ac3b8536b82419d15548823ed0f6b93[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Thu Dec 10 10:42:27 2026 +0000
+
+    feat: add CLI to fetch BTC-USD history as CSV
+    
+    Co-authored-by: aider (openai/pollinations/openai) <aider@aider.chat>
+
+[33mcommit 565e9322fd47707a8cdc168fc4162c89c13687cb[m[33m ([m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Thu Dec 10 12:23:42 2026 +0330
+
+    Add four quick-fill strategy samples with auto-analysis
+    
+    Add MA Cross, RSI, Breakout, and Grid buttons, load exact sample templates, auto-run the analyzer, extend parser keywords, and replace the blocking empty-input alert with an inline warning.
+
+[33mcommit e3aaac1cb7096494d7e180f95911e95559f55f21[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Thu Dec 10 12:18:20 2026 +0330
+
+    Add sample strategy shortcut buttons
+    
+    Add MA Cross, RSI, and Breakout buttons that load example strategies and clear the previous analysis result.
+
+[33mcommit 4fdd8f7697599d11c77a6d8ee591acbd69283935[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Thu Dec 10 11:53:05 2026 +0330
+
+    Upgrade Strategy Analyzer to dynamic rule-based parser
+    
+    Detect RSI, MACD, breakout, grid, liquidation, and SMA strategies, extract numeric parameters, and show an orange fallback warning for unknown patterns.
+
+[33mcommit a3020df759c81cdd3c8eaed042d523ce40b83be5[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Thu Dec 10 11:03:44 2026 +0330
+
+    Add Strategy Analyzer (Reverse Engineering) to dashboard and CLI
+    
+    Add a simulated reverse-engineering card to the AI & Live tab and a matching CLI option. Existing features remain unchanged.
+
+[33mcommit 4b53ba16c5c45fd0ac7c40dbcf36716d010abcb4[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Thu Dec 10 10:49:27 2026 +0330
+
+    Add Free LLM Pool GitHub Actions workflow
+    
+    Add a manually triggered workflow that installs freellmpool and runs a keyless smoke test.
+
+[33mcommit 05610d84e89d489c83b83ecf218e3e0f07f42e57[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 22:35:16 2026 +0330
+
+    Link latest Academy article from README
+    
+    Add a Latest from the Academy section linking to the Liquidation Hunter article.
+
+[33mcommit 7d44c3e6a0acafe1c23c4c27117520fa44fff759[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 22:33:27 2026 +0330
+
+    Add latest article callout to landing page
+    
+    Promote the Liquidation Hunter article from the landing page and add a direct anchor link.
+
+[33mcommit 12d93e55424af50e8e56b2c2df921d19a285e56c[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 22:30:45 2026 +0330
+
+    Add Liquidation Hunter article to Academy & Blog
+    
+    Add a new Academy & Blog article explaining the Liquidation Hunter module, Hawkes process, microprice signals, and simulation risk metrics.
+
+[33mcommit 068db1f02bbe6390fc76d94e60d9c6c90e73d864[m
+Merge: 8abd776 2adea9e
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 21:59:41 2026 +0330
+
+    Merge pull request #118 from zeitounli/feature/coingecko-chart
+    
+    Replace simulated chart with CoinGecko OHLC Chart.js chart
+
+[33mcommit 2adea9eefabdba0276c08fe152aa89920a43da8f[m[33m ([m[1;31morigin/feature/coingecko-chart[m[33m)[m
+Author: openhands <openhands@all-hands.dev>
+Date:   Wed Dec 9 18:27:30 2026 +0000
+
+    Replace simulated chart with CoinGecko OHLC Chart.js chart
+    
+    Co-authored-by: openhands <openhands@all-hands.dev>
+
+[33mcommit 8abd776040090fcb998297460239ee71bd406ce9[m
+Merge: 6d3a482 3bafc50
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 21:49:58 2026 +0330
+
+    Merge pull request #117 from zeitounli/feature/liquidation-hunter
+    
+    Add simulated Liquidation Hunter module and dashboard card
+
+[33mcommit 3bafc50fb14f8b75d1730a23b49d22aa7ad1564a[m[33m ([m[1;31morigin/feature/liquidation-hunter[m[33m)[m
+Author: openhands <openhands@all-hands.dev>
+Date:   Wed Dec 9 18:17:50 2026 +0000
+
+    Add simulated Liquidation Hunter module and dashboard card
+    
+    Co-authored-by: openhands <openhands@all-hands.dev>
+
+[33mcommit 6d3a482ff78a4e5a3711b6aa80eb1dac25036f07[m
+Merge: 961adfe de56338
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 18:18:27 2026 +0330
+
+    Merge pull request #116 from zeitounli/chore/cleanup-yesterday-screenshots
+    
+    Remove yesterday's screenshot files from root directory
+
+[33mcommit de56338c4ca1f8d737b44ad368f0424fc6fe1bf2[m[33m ([m[1;31morigin/chore/cleanup-yesterday-screenshots[m[33m)[m
+Author: openhands <openhands@all-hands.dev>
+Date:   Wed Dec 9 14:41:43 2026 +0000
+
+    Remove yesterday's screenshot files from root directory
+    
+    Co-authored-by: openhands <openhands@all-hands.dev>
+
+[33mcommit 961adfef6ad3bbdd36d24aa679ac8822280d768e[m
+Merge: 24ecdcc c52813a
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 11:35:55 2026 +0330
+
+    Merge pull request #112 from zeitounli/feature/fear-greed-candles
+    
+    Use Fear & Greed Index for market psychology and candle colors
+
+[33mcommit c52813a2d73ffa7c556f4c5356bc3ed5925100f5[m[33m ([m[1;31morigin/feature/fear-greed-candles[m[33m)[m
+Author: openhands <openhands@all-hands.dev>
+Date:   Wed Dec 9 07:57:55 2026 +0000
+
+    Use Fear & Greed Index for market psychology and candle colors
+    
+    - PsychologyEngine now fetches the live index from alternative.me
+    - AI tab shows the current index and classification
+    - Candlestick colors follow the fear/neutral/greed palette
+    
+    Co-authored-by: openhands <openhands@all-hands.dev>
+
+[33mcommit 24ecdcc5aba4ccfbe7d8c4c5e0b70e8ab30beee1[m
+Merge: b761b5a f73dc93
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 11:17:32 2026 +0330
+
+    Merge pull request #111 from zeitounli/feature/enhance-landing-ui
+    
+    Enhance AI & Live dashboard: live BTC price, candlestick chart, and psychology slider
+
+[33mcommit f73dc938582862843974ab715714450d52625b06[m
+Author: openhands <openhands@all-hands.dev>
+Date:   Wed Dec 9 07:43:59 2026 +0000
+
+    Enhance AI & Live dashboard with live BTC data and psychology slider
+    
+    - Add simulated candlestick chart using TradingView Lightweight Charts
+    - Replace psychology buttons with a 0-100 range slider
+    - Fetch live BTC/USDT price from Binance with CoinGecko fallback
+    - Add LiveDataFetcher and PsychologyEngine Java classes
+    
+    Co-authored-by: openhands <openhands@all-hands.dev>
+
+[33mcommit b761b5a3611c118ba747930a91f38b50a4f2d336[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 10:29:06 2026 +0330
+
+    Swap first and last carousel slides (#110)
+    
+    Co-authored-by: openhands <openhands@all-hands.dev>
+
+[33mcommit 80b6ed362f79e40f45279120e9c5dd664061ff82[m
+Merge: b6172d8 aa64631
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 10:19:30 2026 +0330
+
+    Merge pull request #109 from zeitounli/feature/landing-image-carousel
+    
+    Add responsive image carousel to landing page
+
+[33mcommit aa64631c09d675117fe3bb1d8dec809325260a54[m
+Author: openhands <openhands@all-hands.dev>
+Date:   Wed Dec 9 06:47:26 2026 +0000
+
+    Add responsive image carousel to landing page
+    
+    Co-authored-by: openhands <openhands@all-hands.dev>
+
+[33mcommit b6172d863f1bbfae3da242356812e5c088a8fbea[m
+Merge: c82f4d3 228bec1
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 10:07:14 2026 +0330
+
+    Merge pull request #108 from zeitounli/zeitounli-patch-845747
+    
+    Add files via upload
+
+[33mcommit 228bec1b98db761fc4e3ee7f57e116f7064ba494[m[33m ([m[1;31morigin/zeitounli-patch-845747[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 10:06:35 2026 +0330
+
+    Add files via upload
+
+[33mcommit c82f4d3c589b5ba8b28d4ba7ad2068ab8d76c4f9[m
+Merge: c3052ad e16a35b
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 09:06:30 2026 +0330
+
+    Merge pull request #107 from zeitounli/fix/ci-and-cleanup
+    
+    Remove stray '#!' directory and run Maven in CI
+
+[33mcommit e16a35bbe753a78367809044c9d8d4a5f913784e[m[33m ([m[1;31morigin/fix/ci-and-cleanup[m[33m)[m
+Author: openhands <openhands@all-hands.dev>
+Date:   Wed Dec 9 05:34:00 2026 +0000
+
+    Remove stray '#!' directory and run Maven in CI
+    
+    - Delete accidental '#!/bin/run_backtest.sh' artifact
+    - Replace the 'javac Main.java' step with 'mvn clean test'
+    
+    Co-authored-by: openhands <openhands@all-hands.dev>
+
+[33mcommit c3052ad2514f4ce723e7ff9f604a74422f1f5757[m
+Merge: b6727c5 dd6cf09
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 02:24:50 2026 +0330
+
+    Merge pull request #106 from zeitounli/zeitounli-patch-872197
+    
+    Update SEO meta tags and article styles
+
+[33mcommit dd6cf09be378bb2b570e1f54975961b16dcbbf6d[m[33m ([m[1;31morigin/zeitounli-patch-872197[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 02:24:24 2026 +0330
+
+    Update SEO meta tags and article styles
+
+[33mcommit b6727c5881e597ffb5995ae05dbd77d0c4907241[m
+Merge: 69abf2f 4cd1416
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 02:18:39 2026 +0330
+
+    Merge pull request #105 from zeitounli/zeitounli-patch-68112
+    
+    Enhance SEO and update blog styles
+
+[33mcommit 4cd14163d7672bb0e87b89cf3d7b95b8499e3b51[m[33m ([m[1;31morigin/zeitounli-patch-68112[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 02:18:11 2026 +0330
+
+    Enhance SEO and update blog styles
+    
+    Updated SEO meta tags and improved styling for blog layout.
+
+[33mcommit 69abf2f5ee92ca3f4be4f8c8031bc8d48f4ad810[m
+Merge: df21411 6c90622
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 01:51:55 2026 +0330
+
+    Merge pull request #104 from zeitounli/zeitounli-patch-77648
+    
+    Add Google site verification meta tag
+
+[33mcommit 6c906229d60b2cc4d2a5b75b1d5591b98daeacec[m[33m ([m[1;31morigin/zeitounli-patch-77648[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 01:51:33 2026 +0330
+
+    Add Google site verification meta tag
+
+[33mcommit df21411ed1f7a73c3df328672ef60db548f366cc[m
+Merge: 5cd43cc 35a9897
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 01:41:36 2026 +0330
+
+    Merge pull request #103 from zeitounli/zeitounli-patch-386008
+    
+    Add initial configuration for Jekyll site
+
+[33mcommit 35a98973a75ff4f2c6654911859177d45a71b673[m[33m ([m[1;31morigin/zeitounli-patch-386008[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 01:41:14 2026 +0330
+
+    Add initial configuration for Jekyll site
+
+[33mcommit 5cd43cc5950ba4b36db2705354d971b7584f6df9[m
+Merge: 3ca23c5 18738b9
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 01:14:01 2026 +0330
+
+    Merge pull request #102 from zeitounli/zeitounli-patch-451857
+    
+    Refactor navigation buttons and styles
+
+[33mcommit 18738b9b19a8cd18a5b2dfacd6904c2c85e05f4d[m[33m ([m[1;31morigin/zeitounli-patch-451857[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 01:13:36 2026 +0330
+
+    Refactor navigation buttons and styles
+
+[33mcommit 3ca23c5cbb92ef68b2b54632067ba5e1b86e5e5d[m
+Merge: 6a953d9 d149d22
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 01:09:16 2026 +0330
+
+    Merge pull request #101 from zeitounli/zeitounli-patch-15506
+    
+    Create blog.html with layout and styles for blog
+
+[33mcommit d149d22adb39f2155bbebcc0adfd1aa799d0dc2f[m[33m ([m[1;31morigin/zeitounli-patch-15506[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 01:08:55 2026 +0330
+
+    Create blog.html with layout and styles for blog
+    
+    This HTML file sets up a blog page with a header, multiple blog cards, and a navigation link back to the dashboard. It includes styles for layout and design.
+
+[33mcommit 6a953d9a22f8ddf479cc72fc4f56c2fda058ba22[m
+Merge: 194e932 7df1919
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 01:07:38 2026 +0330
+
+    Merge pull request #100 from zeitounli/zeitounli-patch-845371
+    
+    Create roadmap.html with project timeline
+
+[33mcommit 7df1919f9a91c8d125ed3a66c5f2486b30fa186e[m[33m ([m[1;31morigin/zeitounli-patch-845371[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 01:07:14 2026 +0330
+
+    Create roadmap.html with project timeline
+    
+    Added a roadmap page outlining project milestones and future plans.
+
+[33mcommit 194e932517a0d0abc647eca0eb5982f8f44d8116[m
+Merge: c301b5a f9ca159
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:56:05 2026 +0330
+
+    Merge pull request #99 from zeitounli/zeitounli-patch-99
+    
+    Enhance header and network tab styles
+
+[33mcommit f9ca159db6c820cff817d3db395f24d0bb70c966[m[33m ([m[1;31morigin/zeitounli-patch-99[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:55:41 2026 +0330
+
+    Enhance header and network tab styles
+    
+    Updated header styles and network tab layout for improved design and responsiveness.
+
+[33mcommit c301b5a128e40c6545ea6eab9ea9caceacd397b1[m
+Merge: 47728ab 72fc5a9
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:46:46 2026 +0330
+
+    Merge pull request #98 from zeitounli/zeitounli-patch-98
+    
+    Update report title and add action buttons
+
+[33mcommit 72fc5a9d12db82205c3b134a5a831ee7791841bc[m[33m ([m[1;31morigin/zeitounli-patch-98[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:46:19 2026 +0330
+
+    Update report title and add action buttons
+
+[33mcommit 47728ab90c70b56c267ca2b7f81330540dbb60a3[m
+Merge: b78fe55 a6001cd
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:36:55 2026 +0330
+
+    Merge pull request #97 from zeitounli/zeitounli-patch-97
+    
+    Update wallet sections for Polygon and MATIC
+
+[33mcommit a6001cd31c017745d0a26151fa83595e2b851391[m[33m ([m[1;31morigin/zeitounli-patch-97[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:36:31 2026 +0330
+
+    Update wallet sections for Polygon and MATIC
+
+[33mcommit b78fe559d73d2cda18a0eb06399274f0e392e24b[m
+Merge: dff5d8b a666340
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:34:04 2026 +0330
+
+    Merge pull request #96 from zeitounli/zeitounli-patch-96
+    
+    Update donation section and add BNB wallet
+
+[33mcommit a6663409835c6402656e523160fd2ebb0947b910[m[33m ([m[1;31morigin/zeitounli-patch-96[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:33:41 2026 +0330
+
+    Update donation section and add BNB wallet
+
+[33mcommit dff5d8b215509ae5a39f3326ab1e57fac969e61b[m
+Merge: 29f1d6f 69cdcc1
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:30:20 2026 +0330
+
+    Merge pull request #95 from zeitounli/zeitounli-patch-95
+    
+    Update donation section and network tabs
+
+[33mcommit 69cdcc1970d12d554bc8f0dbc273b13297cd6211[m[33m ([m[1;31morigin/zeitounli-patch-95[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:29:55 2026 +0330
+
+    Update donation section and network tabs
+
+[33mcommit 29f1d6ff6eaabe941cb9ab81e8cbea91b62a8241[m
+Merge: b08629a 77b7980
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:26:19 2026 +0330
+
+    Merge pull request #94 from zeitounli/zeitounli-patch-94
+    
+    Update support page title and donation section
+
+[33mcommit 77b79802a173131783e4fc56d00344550d1ccec4[m[33m ([m[1;31morigin/zeitounli-patch-94[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:25:56 2026 +0330
+
+    Update support page title and donation section
+
+[33mcommit b08629a8237eb19d068eeda9ffa59f8ed92a1153[m
+Merge: e325523 2f142a3
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:12:43 2026 +0330
+
+    Merge pull request #93 from zeitounli/zeitounli-patch-93
+    
+    Add support.html for support and contact information
+
+[33mcommit 2f142a36529c12ea1a9b32bafb73986b47c44e99[m[33m ([m[1;31morigin/zeitounli-patch-93[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:12:18 2026 +0330
+
+    Add support.html for support and contact information
+    
+    This file contains the HTML structure for the support and contact page, including styling, contact information, and support options.
+
+[33mcommit e325523df2fc71ad9f20f8562fcb4f5bf47f7c6f[m
+Merge: 88895b0 ed7c2a2
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:10:08 2026 +0330
+
+    Merge pull request #92 from zeitounli/zeitounli-patch-92
+    
+    Add support and contact page HTML structure
+
+[33mcommit ed7c2a2c55d4c3f4b05c135c2d3573924e6092ff[m[33m ([m[1;31morigin/zeitounli-patch-92[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:09:27 2026 +0330
+
+    Add support and contact page HTML structure
+    
+    This file contains the HTML structure and styling for the support and contact page of the Global Super Trader project. It includes sections for contact information, project support, and a back button.
+
+[33mcommit 88895b0e7a7da58926c9f8a83ec3824556e607f2[m
+Merge: 0bac4a0 07dcc86
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:01:34 2026 +0330
+
+    Merge pull request #91 from zeitounli/zeitounli-patch-91
+    
+    Update index.html
+
+[33mcommit 07dcc86719de26e5b1cfd825ab7ce228f15994b4[m[33m ([m[1;31morigin/zeitounli-patch-91[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Wed Dec 9 00:00:51 2026 +0330
+
+    Update index.html
+
+[33mcommit 0bac4a0e7ec970f4021e234b3faaa64622d1a276[m
+Merge: 221b630 fe6f186
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:56:10 2026 +0330
+
+    Merge pull request #90 from zeitounli/zeitounli-patch-90
+    
+    Convert SUPPORT.md to HTML format
+
+[33mcommit fe6f18661d3d2fcbba26a2556a76993b5acc05fd[m[33m ([m[1;31morigin/zeitounli-patch-90[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:55:28 2026 +0330
+
+    Convert SUPPORT.md to HTML format
+
+[33mcommit 221b6306e65a6610d3ab228cf4f2922a3590eeda[m
+Merge: 79c5961 f4b9dcf
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:49:24 2026 +0330
+
+    Merge pull request #89 from zeitounli/zeitounli-patch-89
+    
+    Enhance header animations and add back button
+
+[33mcommit f4b9dcf14bf8d2bb328709e39fb7b68b4c577383[m[33m ([m[1;31morigin/zeitounli-patch-89[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:48:58 2026 +0330
+
+    Enhance header animations and add back button
+    
+    Added back navigation button and improved header animations.
+
+[33mcommit 79c5961c1f633f8bb6d9b41a7e69df69c020902c[m
+Merge: 2791bca 62351b3
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:43:39 2026 +0330
+
+    Merge pull request #88 from zeitounli/zeitounli-patch-88
+    
+    Update Main class for Ultimate Edition features
+
+[33mcommit 62351b3b4b61dcc298bb84f0afa59d07bf5e9730[m[33m ([m[1;31morigin/zeitounli-patch-88[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:42:09 2026 +0330
+
+    Update Main class for Ultimate Edition features
+
+[33mcommit 2791bcadd7492149ccf2de8ad3c3a4d826db070b[m
+Merge: 80dd68d c792a54
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:40:12 2026 +0330
+
+    Merge pull request #87 from zeitounli/zeitounli-patch-87
+    
+    Enhance hero section and include SVG logo
+
+[33mcommit c792a54ade5752d122f773ede136e9a8d68d58ac[m[33m ([m[1;31morigin/zeitounli-patch-87[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:39:50 2026 +0330
+
+    Enhance hero section and include SVG logo
+    
+    Updated hero section styles and added SVG logo.
+
+[33mcommit 80dd68d8cfa0202aea5587b3076faa317fa8f5ff[m
+Merge: 6a22241 d64ae43
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:38:05 2026 +0330
+
+    Merge pull request #86 from zeitounli/zeitounli-patch-86
+    
+    Enhance dashboard layout and navigation links
+
+[33mcommit d64ae43e54070b86c7be8e41a4faa01609d3b42b[m[33m ([m[1;31morigin/zeitounli-patch-86[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:37:41 2026 +0330
+
+    Enhance dashboard layout and navigation links
+    
+    Updated the dashboard layout and navigation buttons for better accessibility. Added an about link and improved the logo display.
+
+[33mcommit 6a22241c59983d756a719ee46d3659cd902b67a9[m
+Merge: e3cc4bb 36ded33
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:35:32 2026 +0330
+
+    Merge pull request #85 from zeitounli/zeitounli-patch-85
+    
+    Enhance About page with logo and favicon
+
+[33mcommit 36ded334dfc9f0f35b896dfa2bad6c4528c3b076[m[33m ([m[1;31morigin/zeitounli-patch-85[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:35:08 2026 +0330
+
+    Enhance About page with logo and favicon
+    
+    Added SVG logo and favicon to the About page.
+
+[33mcommit e3cc4bb4cf8a89b0044dd02670f71133f98d50a2[m
+Merge: e5eaec3 0c1237f
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:14:23 2026 +0330
+
+    Merge pull request #84 from zeitounli/zeitounli-patch-84
+    
+    Revise report title and enhance layout styling
+
+[33mcommit 0c1237ff10972ae2e4f9d3fc44a20a1c2d86096f[m[33m ([m[1;31morigin/zeitounli-patch-84[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 23:13:59 2026 +0330
+
+    Revise report title and enhance layout styling
+    
+    Updated the title and improved styling for the report. Enhanced the layout and added a win rate visualizer.
+
+[33mcommit e5eaec3599aa4b4687130fbea22438ad67950529[m
+Merge: 916e6a5 1eb7883
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 15:50:22 2026 +0330
+
+    Merge pull request #83 from zeitounli/zeitounli-patch-83
+    
+    Revise index.html for title and layout updates
+
+[33mcommit 1eb7883155f12dfb4e4b85f183c2fda6df506269[m[33m ([m[1;31morigin/zeitounli-patch-83[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 15:49:34 2026 +0330
+
+    Revise index.html for title and layout updates
+    
+    Updated the title and improved styling for better layout and aesthetics. Removed unused sections and added new features for user interaction.
+
+[33mcommit 916e6a5b9f823207e0ac28d1c86650d45bba3137[m
+Merge: 29c3321 027bb76
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 15:45:41 2026 +0330
+
+    Merge pull request #82 from zeitounli/zeitounli-patch-82
+    
+    Update button labels and add service/about buttons
+
+[33mcommit 027bb76c713e0bebb9291b35c7be81d71a54acbc[m[33m ([m[1;31morigin/zeitounli-patch-82[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 15:45:17 2026 +0330
+
+    Update button labels and add service/about buttons
+
+[33mcommit 29c3321a3e9d352fbbc641f26b79962d18ec3a22[m
+Merge: 6477655 72bc7c6
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 15:43:44 2026 +0330
+
+    Merge pull request #81 from zeitounli/zeitounli-patch-80
+    
+    Update title and styles in index.html
+
+[33mcommit 6477655b36281c74625e304e379a312103534260[m
+Merge: d8c8bf9 d03e9cf
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 15:41:50 2026 +0330
+
+    Merge pull request #80 from zeitounli/zeitounli-patch-81
+    
+    Fix missing newline at end of index.html
+
+[33mcommit d03e9cf1eabe04a263cd54b94eb0a55102ba1546[m[33m ([m[1;31morigin/zeitounli-patch-81[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 15:41:00 2026 +0330
+
+    Fix missing newline at end of index.html
+
+[33mcommit 72bc7c6ba5b9ead469197893e39306b6b941bdef[m[33m ([m[1;31morigin/zeitounli-patch-80[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 15:37:35 2026 +0330
+
+    Update title and styles in index.html
+
+[33mcommit d8c8bf9fb9e193f0347839e7759fb90f7560f534[m
+Merge: 2551fec d0698d6
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 15:23:26 2026 +0330
+
+    Merge pull request #79 from zeitounli/zeitounli-patch-79
+    
+    Add service buttons and links in footer
+
+[33mcommit d0698d64875ee2d2e455cfb2e1b950f1249ef95d[m[33m ([m[1;31morigin/zeitounli-patch-79[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 15:21:22 2026 +0330
+
+    Add service buttons and links in footer
+    
+    Added new service buttons and links to the footer.
+
+[33mcommit 2551fecd89315944bc2022a5d2f1bd8feade4dc0[m
+Merge: 7ff975c dc386cc
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 15:18:40 2026 +0330
+
+    Merge pull request #78 from zeitounli/zeitounli-patch-78
+    
+    Add services.html with pricing and features
+
+[33mcommit dc386cc7637d76664ddd421015cd4126bfb59370[m[33m ([m[1;31morigin/zeitounli-patch-78[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 15:18:13 2026 +0330
+
+    Add services.html with pricing and features
+
+[33mcommit 7ff975ca6555ff9212141730ccb4afbbc80487b5[m
+Merge: e99f2d1 3d8bd3b
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 14:15:47 2026 +0330
+
+    Merge pull request #77 from zeitounli/zeitounli-patch-77
+    
+    Refactor Main class for CoinGecko integration
+
+[33mcommit 3d8bd3b08598f026c46a19024f07a2463205dcf4[m[33m ([m[1;31morigin/zeitounli-patch-77[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 14:15:19 2026 +0330
+
+    Refactor Main class for CoinGecko integration
+
+[33mcommit e99f2d16c7124df24f8c743b9d8848145e54623f[m
+Merge: 0cf482a bd22c73
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 14:13:52 2026 +0330
+
+    Merge pull request #76 from zeitounli/zeitounli-patch-76
+    
+    Update live price section and styles in index.html
+
+[33mcommit bd22c73e6e4d795043bbc89fc6efc49a768a4ef2[m[33m ([m[1;31morigin/zeitounli-patch-76[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 14:13:23 2026 +0330
+
+    Update live price section and styles in index.html
+
+[33mcommit 0cf482ae10db423cea141c9211e8191e1c4c01ac[m
+Merge: 30d8451 4374ded
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 13:32:27 2026 +0330
+
+    Merge pull request #75 from zeitounli/zeitounli-patch-75
+    
+    Add About Me page with styling and content
+
+[33mcommit 4374ded23941451ffc08ef4caf0eddcc0b1ec650[m[33m ([m[1;31morigin/zeitounli-patch-75[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 13:31:20 2026 +0330
+
+    Add About Me page with styling and content
+    
+    This HTML file contains the structure and styling for an 'About Me' page, including sections for personal introduction, mission statement, ethical trading principles, and action buttons.
+
+[33mcommit 30d8451e2da56a56b34e36a37a0f7c766a93c2af[m
+Merge: 9fce2cd 23d1bd5
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 13:24:08 2026 +0330
+
+    Merge pull request #74 from zeitounli/zeitounli-patch-74
+    
+    Refactor CSS comments and improve structure
+
+[33mcommit 23d1bd57f18686eabdbed3b3056437bec0b0f0db[m[33m ([m[1;31morigin/zeitounli-patch-74[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 13:23:44 2026 +0330
+
+    Refactor CSS comments and improve structure
+
+[33mcommit 9fce2cd6f8754268b64f4bcf943cd0afa882ac88[m
+Merge: 1aa455e 1a3d217
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 12:54:47 2026 +0330
+
+    Merge pull request #73 from zeitounli/zeitounli-patch-73
+    
+    Add files via upload
+
+[33mcommit 1a3d217f37533ebd0f3533133a0742e120d2d14a[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 12:54:04 2026 +0330
+
+    Add files via upload
+
+[33mcommit 1aa455e407c2d433932b93f46b3778842d5d0106[m
+Merge: 9a7371e 30e09c9
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 12:39:37 2026 +0330
+
+    Merge pull request #72 from zeitounli/zeitounli-patch-72
+    
+    Update landing page title and enhance styles
+
+[33mcommit 30e09c970f8c9ccd5f413ffb04a8be44048912f8[m[33m ([m[1;31morigin/zeitounli-patch-72[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 12:39:17 2026 +0330
+
+    Update landing page title and enhance styles
+
+[33mcommit 9a7371ebfcdfaaadccb4103449107244e454d861[m
+Merge: 12bbdd3 c7fcf5e
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 03:32:27 2026 +0330
+
+    Merge pull request #71 from zeitounli/zeitounli-patch-71
+    
+    Update title and enhance AI features in index.html
+
+[33mcommit c7fcf5eb849d91ae529efac07767121b0d4ca62a[m[33m ([m[1;31morigin/zeitounli-patch-71[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 03:31:57 2026 +0330
+
+    Update title and enhance AI features in index.html
+
+[33mcommit 12bbdd3ab21dbfbd632c0953ee42f40d6c713d83[m
+Merge: 6525977 97f2183
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 03:11:45 2026 +0330
+
+    Merge pull request #70 from zeitounli/zeitounli-patch-70
+    
+    Update Main class for Data Logger Edition
+
+[33mcommit 97f2183d44fc23885663651393e37891ea95d76d[m[33m ([m[1;31morigin/zeitounli-patch-70[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 03:11:12 2026 +0330
+
+    Update Main class for Data Logger Edition
+
+[33mcommit 652597756d3988354f7ad0e096199dcf5799e047[m
+Merge: d9733d8 ea3ecb0
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 03:00:56 2026 +0330
+
+    Merge pull request #69 from zeitounli/zeitounli-patch-69
+    
+    Update title and content for Quantum Edition v32.0
+
+[33mcommit ea3ecb03e6822ba7f3b36f0b181a8d86e8e4c925[m[33m ([m[1;31morigin/zeitounli-patch-69[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 03:00:27 2026 +0330
+
+    Update title and content for Quantum Edition v32.0
+
+[33mcommit d9733d8eb3e7bde3269705f7356ab4f200447cc6[m
+Merge: 572a17c 07da23a
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:58:51 2026 +0330
+
+    Merge pull request #68 from zeitounli/zeitounli-patch-68
+    
+    Update Main class for v32.0 Hybrid Live Edition
+
+[33mcommit 07da23ac827cc72210cc0fa49f0804c7b54af721[m[33m ([m[1;31morigin/zeitounli-patch-68[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:58:17 2026 +0330
+
+    Update Main class for v32.0 Hybrid Live Edition
+
+[33mcommit 572a17cc2bd42760613e204f8edebb9d7307e2b9[m
+Merge: f73fd06 f941297
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:43:39 2026 +0330
+
+    Merge pull request #67 from zeitounli/zeitounli-patch-67
+    
+    Refactor Main class and add live BTC price feature
+
+[33mcommit f941297fc52604a2b42a2ee9f41eaa5962d69b2c[m[33m ([m[1;31morigin/zeitounli-patch-67[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:43:04 2026 +0330
+
+    Refactor Main class and add live BTC price feature
+
+[33mcommit f73fd0662c9c9f126c3b88fd887163ce31ed12fc[m
+Merge: b4d7c14 d628f23
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:30:59 2026 +0330
+
+    Merge pull request #66 from zeitounli/zeitounli-patch-66
+    
+    Fix indentation and add newline at end of file
+
+[33mcommit d628f2386bbde832f2933175cf50ef273b06014d[m[33m ([m[1;31morigin/zeitounli-patch-66[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:30:25 2026 +0330
+
+    Fix indentation and add newline at end of file
+
+[33mcommit b4d7c14313af429ba7e9d138ca36904678b7b4d2[m
+Merge: 2885982 60560be
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:28:47 2026 +0330
+
+    Merge pull request #65 from zeitounli/zeitounli-patch-65
+    
+    Clean up comments and simplify text in index.html
+
+[33mcommit 60560be4b38d9b0d66b4726a05acc44e462c6ddb[m[33m ([m[1;31morigin/zeitounli-patch-65[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:28:08 2026 +0330
+
+    Clean up comments and simplify text in index.html
+    
+    Removed comments in Persian and simplified text in HTML.
+
+[33mcommit 2885982706b36d6088c2b4ecb39297eaee201680[m
+Merge: 5e288b0 3fd317a
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:21:43 2026 +0330
+
+    Merge pull request #64 from zeitounli/zeitounli-patch-64
+    
+    Update application version and add new features
+
+[33mcommit 3fd317aad28c3011ef2371ce8e19b743c63a9305[m[33m ([m[1;31morigin/zeitounli-patch-64[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:21:21 2026 +0330
+
+    Update application version and add new features
+    
+    Updated the application version and modified user interface options to reflect new features. Added quantum simulation and oracle functionalities.
+
+[33mcommit 5e288b059861cd25aa846930ad342faabc95a56f[m
+Merge: dba0e36 9545ab8
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:20:42 2026 +0330
+
+    Merge pull request #63 from zeitounli/zeitounli-patch-63
+    
+    Update title and features for Quantum Edition v30.0
+
+[33mcommit 9545ab87528a6cbfbb4c9f199f89246849c24ce3[m[33m ([m[1;31morigin/zeitounli-patch-63[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:20:16 2026 +0330
+
+    Update title and features for Quantum Edition v30.0
+
+[33mcommit dba0e363a2803320bf277e2f74fe9fc92a21a736[m
+Merge: b12bede a6a59dd
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:13:47 2026 +0330
+
+    Merge pull request #62 from zeitounli/zeitounli-patch-62
+    
+    Fix closing HTML tag formatting
+
+[33mcommit a6a59dd747ebbd827586edb6f3a87d4e6075159d[m[33m ([m[1;31morigin/zeitounli-patch-62[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:13:17 2026 +0330
+
+    Fix closing HTML tag formatting
+
+[33mcommit b12bedee05f0fa22cf264621a1c2127263b36036[m
+Merge: 3bd82f4 7814c81
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:12:13 2026 +0330
+
+    Merge pull request #61 from zeitounli/zeitounli-patch-61
+    
+    Fix formatting issue in Main.java
+
+[33mcommit 7814c8185889165710bbc83cb49b232eec65a496[m[33m ([m[1;31morigin/zeitounli-patch-61[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:11:36 2026 +0330
+
+    Fix formatting issue in Main.java
+
+[33mcommit 3bd82f423c77f6a46c04a393d405e0becb27a4b4[m
+Merge: 3785b7a 80a99de
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:08:27 2026 +0330
+
+    Merge pull request #60 from zeitounli/zeitounli-patch-60
+    
+    Refactor Backtest Engine and improve code structure
+
+[33mcommit 80a99de071d308904817c61d6360445e152cabed[m[33m ([m[1;31morigin/zeitounli-patch-60[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:07:59 2026 +0330
+
+    Refactor Backtest Engine and improve code structure
+
+[33mcommit 3785b7a26bd155972e73c3439e9b710ecda5b6a9[m
+Merge: 427ac5d a9179f3
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:06:28 2026 +0330
+
+    Merge pull request #59 from zeitounli/zeitounli-patch-59
+    
+    Update title and enhance dashboard features
+
+[33mcommit a9179f337ffbdd8d945759f4ce495e6f798ded98[m[33m ([m[1;31morigin/zeitounli-patch-59[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 02:05:23 2026 +0330
+
+    Update title and enhance dashboard features
+
+[33mcommit 427ac5d78ac1841dfba6dc9066248c02b44973b1[m
+Merge: d168279 9002fd1
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:55:15 2026 +0330
+
+    Merge pull request #58 from zeitounli/zeitounli-patch-58
+    
+    Update title and improve dashboard content
+
+[33mcommit 9002fd108ad6bd179629579bd76ad626c1b9c31a[m[33m ([m[1;31morigin/zeitounli-patch-58[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:54:34 2026 +0330
+
+    Update title and improve dashboard content
+
+[33mcommit d168279bdf068a8d75181f5f3ac755c95cd7347f[m
+Merge: 8421653 7f5bd60
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:51:02 2026 +0330
+
+    Merge pull request #57 from zeitounli/zeitounli-patch-57
+    
+    Refactor Candle and BacktestEngine for better clarity
+
+[33mcommit 7f5bd60e1ae9982b54a0d5adef997bcd19660af6[m[33m ([m[1;31morigin/zeitounli-patch-57[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:50:40 2026 +0330
+
+    Refactor Candle and BacktestEngine for better clarity
+    
+    Refactor Candle class and BacktestEngine constants to public. Improve profit calculation logic and error handling in data loading.
+
+[33mcommit 842165338e88efd490a0b75183e3e27a7534b5d7[m
+Merge: b1b9221 c2b3b31
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:39:08 2026 +0330
+
+    Merge pull request #56 from zeitounli/zeitounli-patch-56
+    
+    Revise footer content in landing.html
+
+[33mcommit c2b3b315eee36e7cf7832e11d43c57fd539fae14[m[33m ([m[1;31morigin/zeitounli-patch-56[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:38:26 2026 +0330
+
+    Revise footer content in landing.html
+    
+    Updated footer text to reflect new messaging and added support for financial education.
+
+[33mcommit b1b92213edecdd78130d584a20daaa7ed72ac823[m
+Merge: bf7791f df54c2c
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:32:43 2026 +0330
+
+    Merge pull request #55 from zeitounli/zeitounli-patch-55
+    
+    Revise title and add ethics section to dashboard
+
+[33mcommit df54c2c3ebbdf7a0ca8e8b9fe7b8a9ec9bbc1946[m[33m ([m[1;31morigin/zeitounli-patch-55[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:31:51 2026 +0330
+
+    Revise title and add ethics section to dashboard
+    
+    Updated the title and added an ethics section with a commitment to truth and charity. Adjusted tab styles and added new content for ethical trading.
+
+[33mcommit bf7791f51c5abf4e506531bf36892cc2e7b7d3a4[m
+Merge: 600725a 231a659
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:29:02 2026 +0330
+
+    Merge pull request #54 from zeitounli/zeitounli-patch-54
+    
+    Update comments and version information in Main.java
+
+[33mcommit 231a659a842a12af4a01fad25176907ab58dd2ea[m[33m ([m[1;31morigin/zeitounli-patch-54[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:28:20 2026 +0330
+
+    Update comments and version information in Main.java
+
+[33mcommit 600725a0a9af1029ba061666770ee07ea85c6f88[m
+Merge: 8d188cc b463431
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:08:11 2026 +0330
+
+    Merge pull request #53 from zeitounli/zeitounli-patch-53
+    
+    Update title and enhance dashboard layout
+
+[33mcommit b4634310ab04862ac497c85dd37953de8b7992b1[m[33m ([m[1;31morigin/zeitounli-patch-53[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:07:09 2026 +0330
+
+    Update title and enhance dashboard layout
+
+[33mcommit 8d188cc8273704348d853f6ac0e000fbb4446a7a[m
+Merge: e615d1c 679eb9a
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:05:03 2026 +0330
+
+    Merge pull request #52 from zeitounli/zeitounli-patch-52
+    
+    Refactor trading backtester and improve UI
+
+[33mcommit 679eb9ae72484819da8e6b1c3b6d8f47c042aeee[m[33m ([m[1;31morigin/zeitounli-patch-52[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 01:04:32 2026 +0330
+
+    Refactor trading backtester and improve UI
+
+[33mcommit e615d1cad26404ffddb4a23a611a3aeffd6ba786[m
+Merge: e3dd784 6458ba8
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 00:56:10 2026 +0330
+
+    Merge pull request #51 from zeitounli/zeitounli-patch-51
+    
+    Revise title and enhance dashboard features
+
+[33mcommit 6458ba8d03b75599f688c080614c2d944c435541[m[33m ([m[1;31morigin/zeitounli-patch-51[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 00:55:45 2026 +0330
+
+    Revise title and enhance dashboard features
+    
+    Updated title and added new sections for live market and genetic optimizer. Removed several sections related to upload and stress testing.
+
+[33mcommit e3dd7844d6bd14447cb5dfd670322fd4ce5194a2[m
+Merge: 57c83f1 f667180
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 00:53:22 2026 +0330
+
+    Merge pull request #50 from zeitounli/zeitounli-patch-50
+    
+    Refactor Main.java for improved readability and features
+
+[33mcommit f667180de20a283ef12dcd30cebfd65e8d5dc84d[m[33m ([m[1;31morigin/zeitounli-patch-50[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 00:52:16 2026 +0330
+
+    Refactor Main.java for improved readability and features
+
+[33mcommit 57c83f130c1c3902b7a305925b7f147b806c7ad1[m
+Merge: 16798d7 1fc32b0
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 00:26:42 2026 +0330
+
+    Merge pull request #49 from zeitounli/zeitounli-patch-49
+    
+    Enhance mobile responsiveness and UI elements
+
+[33mcommit 1fc32b0f15e05817e279d213d91f73518900ee66[m[33m ([m[1;31morigin/zeitounli-patch-49[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 00:25:37 2026 +0330
+
+    Enhance mobile responsiveness and UI elements
+    
+    Updated styles and text for improved mobile responsiveness and visual consistency. Adjusted padding, font sizes, and element layouts throughout the HTML structure.
+
+[33mcommit 16798d7c6fdc66be7108dcd12701cd7bab794b69[m
+Merge: b940363 490dc6d
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 00:19:20 2026 +0330
+
+    Merge pull request #48 from zeitounli/zeitounli-patch-48
+    
+    Update index.html
+
+[33mcommit 490dc6debd1a037ce27a7ca0841627836c44435e[m[33m ([m[1;31morigin/zeitounli-patch-48[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 00:17:53 2026 +0330
+
+    Update index.html
+
+[33mcommit b94036367e5d305a0f109a4d5f66a84f2635a1ca[m
+Merge: 3a1339f 5fde284
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 00:12:44 2026 +0330
+
+    Merge pull request #47 from zeitounli/zeitounli-patch-47
+    
+    Revise dashboard title and enhance user interface
+
+[33mcommit 5fde2841479c7f39c23c96121ced4a70606c1e25[m[33m ([m[1;31morigin/zeitounli-patch-47[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 00:12:00 2026 +0330
+
+    Revise dashboard title and enhance user interface
+    
+    Updated the title and content of the dashboard to reflect the new version and features. Added a floating journal button and modified various sections for improved user interaction.
+
+[33mcommit 3a1339fe2bf37b9076b06ff9cc99d89b806c134a[m
+Merge: faf22df 767f900
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 00:10:18 2026 +0330
+
+    Merge pull request #46 from zeitounli/zeitounli-patch-46
+    
+    Update Main.java
+
+[33mcommit 767f900bd16b91e50079153bd718ff066631f406[m[33m ([m[1;31morigin/zeitounli-patch-46[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Tue Dec 8 00:05:17 2026 +0330
+
+    Update Main.java
+
+[33mcommit faf22df7a160219c455e5771636c0fa3333cccc4[m
+Merge: 6797772 0cef04d
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 23:52:46 2026 +0330
+
+    Merge pull request #45 from zeitounli/zeitounli-patch-45
+    
+    Enhance file upload and strategy display features
+
+[33mcommit 0cef04d640ef9fe46a19f5d407e82d2f095d1972[m[33m ([m[1;31morigin/zeitounli-patch-45[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 23:51:53 2026 +0330
+
+    Enhance file upload and strategy display features
+
+[33mcommit 6797772ecc79e8326bc4f01a2854fbb747ed3138[m
+Merge: 2b20eb1 17fe0b7
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 23:47:24 2026 +0330
+
+    Merge pull request #44 from zeitounli/zeitounli-patch-44
+    
+    Update header title and add quick start section
+
+[33mcommit 17fe0b75cfec74be7913f4c8a6b4b28747cc2842[m[33m ([m[1;31morigin/zeitounli-patch-44[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 23:46:23 2026 +0330
+
+    Update header title and add quick start section
+    
+    Updated title and version in the header. Added a new quick start section with a banner and button. Removed some commented-out sections for clarity.
+
+[33mcommit 2b20eb139b8c00737f9d141604c2c92ba27ae0d8[m
+Merge: 0a3c7f0 16facac
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 23:44:58 2026 +0330
+
+    Merge pull request #43 from zeitounli/zeitounli-patch-43
+    
+    Enhance trading backtester with new features
+
+[33mcommit 16facac9da1468cce9e467f510664e47cc04416e[m[33m ([m[1;31morigin/zeitounli-patch-43[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 23:43:19 2026 +0330
+
+    Enhance trading backtester with new features
+    
+    Refactor Java Trading Backtester to include new classes and methods for sentiment analysis, trading strategies, and a guided tour feature.
+
+[33mcommit 0a3c7f0ae1477917945ddaa577f95fde9f3afc90[m
+Merge: ffe91ee 84ac892
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 23:35:12 2026 +0330
+
+    Merge pull request #42 from zeitounli/zeitounli-patch-42
+    
+    Update index.html
+
+[33mcommit 84ac892f4a5131ca5800b8947d9c1292a75c7e75[m[33m ([m[1;31morigin/zeitounli-patch-42[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 23:34:26 2026 +0330
+
+    Update index.html
+
+[33mcommit ffe91ee10dc77ac40dcf15f0dc24bfe16fac9e56[m
+Merge: 5129f5b b9c1d42
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 23:31:11 2026 +0330
+
+    Merge pull request #41 from zeitounli/zeitounli-patch-41
+    
+    Convert Main.java to HTML trading dashboard
+
+[33mcommit b9c1d42f89acc3eace5117dddfcbc554b697336d[m[33m ([m[1;31morigin/zeitounli-patch-41[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 23:29:23 2026 +0330
+
+    Convert Main.java to HTML trading dashboard
+    
+    Replaced Java code with HTML structure for a trading dashboard.
+
+[33mcommit 5129f5b503fbb6f306a932aa754b77874b0aa2e4[m
+Merge: 684f0ac 0cf6b7d
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 23:19:15 2026 +0330
+
+    Merge pull request #40 from zeitounli/zeitounli-patch-40
+    
+    Upgrade trading backtester to v10.0 with metrics
+
+[33mcommit 0cf6b7dcddfd643038d44292ebcd49436b1911f8[m[33m ([m[1;31morigin/zeitounli-patch-40[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 23:18:47 2026 +0330
+
+    Upgrade trading backtester to v10.0 with metrics
+    
+    Updated trading backtester to version 10.0 with new metrics and improved portfolio allocation features.
+
+[33mcommit 684f0ac06842cef4be4188a585da26b8e14ce3cf[m
+Merge: c8a09cc 6b24e36
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 22:39:30 2026 +0330
+
+    Merge pull request #38 from zeitounli/zeitounli-patch-38
+    
+    Update index.html
+
+[33mcommit 6b24e3616db713ef1982289aec404c59f444f9e3[m[33m ([m[1;31morigin/zeitounli-patch-38[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 22:37:13 2026 +0330
+
+    Update index.html
+
+[33mcommit c8a09cca7e63ae777c55d57275cd726630a0154f[m
+Merge: ff9f6c9 00bc0cb
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 22:14:27 2026 +0330
+
+    Merge pull request #37 from zeitounli/zeitounli-patch-37
+    
+    Upgrade to Trading Backtester v9.0 with new features
+
+[33mcommit 00bc0cbb1d7528ada29f4d1f86484e0516b84787[m[33m ([m[1;31morigin/zeitounli-patch-37[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 22:12:32 2026 +0330
+
+    Upgrade to Trading Backtester v9.0 with new features
+
+[33mcommit ff9f6c9f7a777f1089338f6ef96fd29b56d56d1f[m
+Merge: 896354b 2636ed3
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 22:09:35 2026 +0330
+
+    Merge pull request #36 from zeitounli/zeitounli-patch-36
+    
+    Revise portfolio section and update header to v9.0
+
+[33mcommit 2636ed34b67534a2889e41f8b5beae18c47b974f[m[33m ([m[1;31morigin/zeitounli-patch-36[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 22:08:35 2026 +0330
+
+    Revise portfolio section and update header to v9.0
+    
+    Updated the layout and content for the portfolio section, including new styles and functionality for portfolio allocation calculations.
+
+[33mcommit 896354b15229ddeae9020e744f171728a8180a8d[m
+Merge: 8d90a4f 2ef3ac9
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 21:55:00 2026 +0330
+
+    Merge pull request #35 from zeitounli/zeitounli-patch-35
+    
+    Upgrade to Java Trading Backtester v8.0 with stress test
+
+[33mcommit 2ef3ac95724f9cf8f73fc4b9ad06bf3ade5018fb[m[33m ([m[1;31morigin/zeitounli-patch-35[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 21:53:14 2026 +0330
+
+    Upgrade to Java Trading Backtester v8.0 with stress test
+
+[33mcommit 8d90a4f8f5f0248b8ddac40e2f38384ca86a12c0[m
+Merge: a5e0646 10e7c96
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 21:48:25 2026 +0330
+
+    Merge pull request #34 from zeitounli/zeitounli-patch-34
+    
+    Upgrade to version 8.0 and add stress testing feature
+
+[33mcommit 10e7c965b51d32d2f244a9ec7ba978c9f14d4c0f[m[33m ([m[1;31morigin/zeitounli-patch-34[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 21:47:17 2026 +0330
+
+    Upgrade to version 8.0 and add stress testing feature
+    
+    Updated the version to 8.0 and enhanced risk management features. Added stress testing section for simulating market drops.
+
+[33mcommit a5e0646a22eac8bfe81330917546390c521f1747[m
+Merge: cb5f952 34346f5
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 20:47:17 2026 +0330
+
+    Merge pull request #33 from zeitounli/zeitounli-patch-33
+    
+    Revise layout and update dashboard version to 7.0
+
+[33mcommit 34346f545ef15604ce51756fd324b92cee87fc33[m[33m ([m[1;31morigin/zeitounli-patch-33[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 20:46:42 2026 +0330
+
+    Revise layout and update dashboard version to 7.0
+    
+    Updated styles and content for the Java Trading Backtester dashboard.
+
+[33mcommit cb5f952364f4bf09201c3a2e0b79a363f1e23aea[m
+Merge: d153ba0 3b2a0b8
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 20:32:08 2026 +0330
+
+    Merge pull request #32 from zeitounli/zeitounli-patch-32
+    
+    Revise footer buttons and update version number
+
+[33mcommit 3b2a0b89a092c4004c9243ff8ff91563931f79c1[m[33m ([m[1;31morigin/zeitounli-patch-32[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 20:31:45 2026 +0330
+
+    Revise footer buttons and update version number
+    
+    Updated the action buttons and removed the back link.
+
+[33mcommit d153ba09522aa2f0ed528ea69b22ac5d6873630a[m
+Merge: 580c6cd 055465e
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 20:29:10 2026 +0330
+
+    Merge pull request #31 from zeitounli/zeitounli-patch-31
+    
+    Add initial HTML structure for backtest report
+
+[33mcommit 055465e31818b9ea662b80371b1dd3b98c3b407d[m[33m ([m[1;31morigin/zeitounli-patch-31[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 20:27:42 2026 +0330
+
+    Add initial HTML structure for backtest report
+
+[33mcommit 580c6cd3b8dacde972fb0f73100831f12ab72111[m
+Merge: bd2bf0d 485c7e5
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 20:17:48 2026 +0330
+
+    Merge pull request #30 from zeitounli/zeitounli-patch-30
+    
+    Enhance dashboard with back link and Product Hunt badge
+
+[33mcommit 485c7e5d729af64fc1846ac0a41f78f50ccb1863[m[33m ([m[1;31morigin/zeitounli-patch-30[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 20:16:18 2026 +0330
+
+    Enhance dashboard with back link and Product Hunt badge
+    
+    Added back link and Product Hunt badge to dashboard.
+
+[33mcommit bd2bf0dd9ae8151a81f32c6d7b9b0f99e218f540[m
+Merge: a1d0c1b 43c9074
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 20:12:12 2026 +0330
+
+    Merge pull request #29 from zeitounli/zeitounli-patch-29
+    
+    Add Product Hunt badge section to landing page
+
+[33mcommit 43c907410478061dfe60ffb23ed4fb3a598893d1[m[33m ([m[1;31morigin/zeitounli-patch-29[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 16:41:30 2026 +0000
+
+    Add Product Hunt badge section to landing page
+    
+    Added a Product Hunt badge section to promote the Java Trading Backtester.
+
+[33mcommit a1d0c1b9bf097af6755a607c4c843510b481729e[m
+Merge: 658f590 0c81f28
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 15:40:00 2026 +0330
+
+    Merge pull request #28 from zeitounli/zeitounli-patch-28
+    
+    Enhance README with multiple strategies and links
+
+[33mcommit 0c81f289299f8d7241364717707c299ca24012f6[m[33m ([m[1;31morigin/zeitounli-patch-28[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 15:39:37 2026 +0330
+
+    Enhance README with multiple strategies and links
+    
+    Updated project description to include multiple strategies and added links to the live dashboard and landing page.
+
+[33mcommit 658f5902f0bc4ddffb18747413f209a1d7930b58[m
+Merge: 1aa7607 1c29fc0
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 15:33:24 2026 +0330
+
+    Merge pull request #27 from zeitounli/zeitounli-patch-27
+    
+    Enhance button layout and add dashboard link
+
+[33mcommit 1c29fc0d5db86440e4cd3b40c6834140733ff7be[m[33m ([m[1;31morigin/zeitounli-patch-27[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 15:32:46 2026 +0330
+
+    Enhance button layout and add dashboard link
+    
+    Added a button group for improved navigation with links to GitHub and a live dashboard.
+
+[33mcommit 1aa76079220b74782c3efa25c94277484870a064[m[33m ([m[1;33mtag: [m[1;33mv6.0.0[m[33m)[m
+Merge: 313e7dd f19b97c
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 12:25:27 2026 +0330
+
+    Merge pull request #23 from zeitounli/zeitounli-patch-23
+    
+    Add interactive demo and documentation for backtester
+
+[33mcommit f19b97cffb030fe19a237a27bc3419f4a921e65c[m[33m ([m[1;31morigin/zeitounli-patch-23[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 12:25:06 2026 +0330
+
+    Add interactive demo and documentation for backtester
+    
+    Added an interactive demo and walkthrough for the Java Trading Backtester, including a live dashboard, HTML report, and local testing instructions.
+
+[33mcommit 313e7dd317cfa2b8e95969ba44a237de6029d88e[m
+Merge: aa03cbc b8f10b3
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 12:18:07 2026 +0330
+
+    Merge pull request #22 from zeitounli/zeitounli-patch-22
+    
+    Enhance README with demo links and features
+
+[33mcommit b8f10b315a5f5e08f69f778d021e8c89fa40319f[m[33m ([m[1;31morigin/zeitounli-patch-22[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 12:17:42 2026 +0330
+
+    Enhance README with demo links and features
+    
+    Added links to Live Dashboard and Interactive Demo Guide in the README.
+
+[33mcommit aa03cbc82e7d8a598061dc560243958e17b24132[m
+Merge: d3f2763 5e0a2b8
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 12:07:27 2026 +0330
+
+    Merge pull request #18 from zeitounli/zeitounli-patch-18
+    
+    Add HTML report generation in README
+
+[33mcommit 5e0a2b8e2e7d6c148bcfe316f0c94a82c4c81742[m[33m ([m[1;31morigin/zeitounli-patch-18[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 12:07:03 2026 +0330
+
+    Add HTML report generation in README
+    
+    Added HTML report generation feature for backtest results.
+
+[33mcommit d3f2763d186742dbca2d549f2d72b247cfa5e92d[m
+Merge: 289ba18 be43f96
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 12:05:50 2026 +0330
+
+    Merge pull request #17 from zeitounli/zeitounli-patch-17
+    
+    Upgrade backtester to v6.0 with HTML reporting
+
+[33mcommit be43f960bc8afba5f2dc8d6ea56aeb34a64cd30a[m[33m ([m[1;31morigin/zeitounli-patch-17[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 12:05:10 2026 +0330
+
+    Upgrade backtester to v6.0 with HTML reporting
+    
+    Updated trading backtester to version 6.0 with HTML report generation feature.
+
+[33mcommit 289ba188c222764f24f85cea7d85bd5244d49f2c[m[33m ([m[1;33mtag: [m[1;33mv5.0.0[m[33m)[m
+Merge: b326dd0 16e3d12
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 09:33:42 2026 +0330
+
+    Merge pull request #16 from zeitounli/zeitounli-patch-16
+    
+    Update README.md
+
+[33mcommit 16e3d1277bb9090af6624b2578f55ee371d7225a[m[33m ([m[1;31morigin/zeitounli-patch-16[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 09:33:13 2026 +0330
+
+    Update README.md
+
+[33mcommit b326dd0511868798d4309e55cc8ace1a32357ace[m
+Merge: 62bca0d 9900597
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 09:31:27 2026 +0330
+
+    Merge pull request #15 from zeitounli/zeitounli-patch-15
+    
+    Create SUPPORT.md
+
+[33mcommit 99005976738dbf17e26f5e5f363a05271f8cf2e0[m[33m ([m[1;31morigin/zeitounli-patch-15[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 09:30:56 2026 +0330
+
+    Create SUPPORT.md
+
+[33mcommit 62bca0d19304a75acee55c555d8987c4630d0ee3[m
+Merge: ca08ee4 762c72f
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 02:23:40 2026 +0330
+
+    Merge pull request #12 from zeitounli/zeitounli-patch-12
+    
+    Revamp dashboard layout and update title
+
+[33mcommit 762c72f05c552365ac37e73651e5e7682a398543[m[33m ([m[1;31morigin/zeitounli-patch-12[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 02:23:16 2026 +0330
+
+    Revamp dashboard layout and update title
+    
+    Updated the dashboard layout and styles for better presentation. Enhanced the title and added multiple strategies comparison.
+
+[33mcommit ca08ee4db305328788b8c22ed86349d7e6e86fb0[m
+Merge: 28eddd0 e04a79b
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 02:18:49 2026 +0330
+
+    Merge pull request #11 from zeitounli/zeitounli-patch-11
+    
+    Fix formatting issues in index.html
+
+[33mcommit e04a79bbaab4e347455963c7458f0a603f329381[m[33m ([m[1;31morigin/zeitounli-patch-11[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 02:18:27 2026 +0330
+
+    Fix formatting issues in index.html
+
+[33mcommit 28eddd0f0b941a9f7153256b03377533b0662cb5[m
+Merge: 6a64ed5 2b2dd7c
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 02:05:06 2026 +0330
+
+    Merge pull request #10 from zeitounli/zeitounli-patch-10
+    
+    Delete public class SentimentTest {     public static void main(Strin…
+
+[33mcommit 2b2dd7c933a8a29765ec6df5d23fc6cc39ae9bd1[m[33m ([m[1;31morigin/zeitounli-patch-10[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 02:04:14 2026 +0330
+
+    Delete public class SentimentTest {     public static void main(String[] args) {         System.out.println("Testing Sentiment Analyzer...");         System.out.println("---------------------------------");          String news1 = "Bitcoin is bullish today, massive surge expected!";         System.out.println("News 1: " + news1);         System.out.println("Score: " + SentimentAnalyzer.analyze(news1) + " (Positive)");          String news2 = "Market crash! Huge drop in prices, investors fear.";         System.out.println("\nNews 2: " + news2);         System.out.println("Score: " + SentimentAnalyzer.analyze(news2) + " (Negative)");          String news3 = "The weather is nice today.";         System.out.println("\nNews 3: " + news3);         System.out.println("Score: " + SentimentAnalyzer.analyze(news3) + " (Neutral)");     } }
+
+[33mcommit 6a64ed555d9ccdcb14bb1b8b86b88ca8886a867c[m
+Merge: 955b545 03440cf
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 01:49:13 2026 +0330
+
+    Merge pull request #9 from zeitounli/zeitounli-patch-9
+    
+    Add Live Dashboard section to README
+
+[33mcommit 03440cf6c7787b169485a4a0633ef6e94369970f[m[33m ([m[1;31morigin/zeitounli-patch-9[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 01:48:47 2026 +0330
+
+    Add Live Dashboard section to README
+    
+    Added a section for the live dashboard link and description.
+
+[33mcommit 955b5452cdfbafb7ebfebfd1cff8820536e0033c[m
+Merge: c4da771 640a687
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 01:36:02 2026 +0330
+
+    Merge pull request #6 from zeitounli/zeitounli-patch-6
+    
+    Add Multiple Strategies feature to README
+
+[33mcommit 640a687a36ca4689e1696641be0c1f9c8f8b50a0[m[33m ([m[1;31morigin/zeitounli-patch-6[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 01:35:40 2026 +0330
+
+    Add Multiple Strategies feature to README
+
+[33mcommit c4da77106f1ece8a532453b721c66a72214ed960[m
+Merge: dbd5989 5efda4b
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 01:34:35 2026 +0330
+
+    Merge pull request #5 from zeitounli/zeitounli-patch-5
+    
+    Implement multiple trading strategies in Main.java
+
+[33mcommit 5efda4b177fb39fc1a30d4a3eb9e901d92c07c3e[m[33m ([m[1;31morigin/zeitounli-patch-5[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 01:33:18 2026 +0330
+
+    Implement multiple trading strategies in Main.java
+    
+    Added multiple trading strategies including Moving Average Crossover and Simple RSI. Updated main program to support strategy selection for backtesting.
+
+[33mcommit dbd5989ad435892429b2c79d28e41201ed245f41[m
+Merge: e9be57d 90480e0
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 01:32:14 2026 +0330
+
+    Merge pull request #4 from zeitounli/zeitounli-patch-4
+    
+    Update trading logic and enhance logging features
+
+[33mcommit 90480e0de8b4650b933de2b088c3f54428dd8a30[m[33m ([m[1;31morigin/zeitounli-patch-4[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 01:30:27 2026 +0330
+
+    Update trading logic and enhance logging features
+    
+    feat: add console logging for trade decisions
+
+[33mcommit e9be57db45e42f60c919847159b5e5a51ea2fb2a[m
+Merge: 2c77988 1ebc634
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 01:29:16 2026 +0330
+
+    Merge pull request #3 from zeitounli/zeitounli-patch-3
+    
+    Add Trade Logging feature to README
+
+[33mcommit 1ebc634a69ed72696c6e35200c888da02e720c87[m[33m ([m[1;31morigin/zeitounli-patch-3[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 01:02:13 2026 +0330
+
+    Add Trade Logging feature to README
+    
+    Added Trade Logging feature description in README.
+
+[33mcommit 2c77988e3a900e33b0aa14d15449a928fe9a3cda[m[33m ([m[1;33mtag: [m[1;33mv4.0.0[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 00:11:42 2026 +0330
+
+    Update README with Smart Stop-Loss feature
+    
+    Added Smart Stop-Loss feature details to README.
+
+[33mcommit a6d25993a1cee61fedaad7a959faf3a86bf0534c[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 00:09:13 2026 +0330
+
+    Refactor sentiment analysis and update UI messages
+
+[33mcommit df10b49ec99f6d82b8f9b1161b04de653af12b6e[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 00:05:39 2026 +0330
+
+    Refactor index.html for updated dashboard layout
+    
+    Updated the title and modified the layout of the dashboard to include new cards for final balance and next price prediction.
+
+[33mcommit 86a5671183dca26d454f77f6de2d382e5c838774[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Mon Dec 7 00:04:32 2026 +0330
+
+    Modify CI workflow for manual execution only
+    
+    Updated workflow to allow manual triggering and removed automatic triggers.
+
+[33mcommit 4ecd6cf9477e788112f6f0c939e9d03b8eb271e0[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:55:15 2026 +0330
+
+    Update dashboard title and add forecast section
+    
+    Updated the title and added a forecast section with price prediction. Enhanced the execution log with sentiment analysis details.
+
+[33mcommit 9c69265e403a02ef46b4e01a6ff22defb3c4446b[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:46:43 2026 +0330
+
+    Update README with price forecasting information
+    
+    Added details about price forecasting feature in v3.1.
+
+[33mcommit a48687ed0aced09749d3f670669b24a89f76ed41[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:45:54 2026 +0330
+
+    Update to version 3.1 with price forecasting feature
+
+[33mcommit 9bc072994c13103de6f9bd892da9f7fb2cb18f93[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:43:57 2026 +0330
+
+    Update README with sentiment analysis feature
+    
+    Added sentiment analysis feature details to README.
+
+[33mcommit b65626afda8883fb6f947fc563b9cf4d5f8970c6[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:41:58 2026 +0330
+
+    Refactor sentiment analysis method for brevity
+
+[33mcommit a3df843840a43a1823774c43114e79627835da5f[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:39:52 2026 +0330
+
+    Integrate sentiment analysis into trading backtest
+    
+    Added sentiment analysis to backtest based on news headlines.
+
+[33mcommit 6277e5c6aa3636b4314d51c334a60be81e65a6d7[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:31:20 2026 +0330
+
+    Add SentimentTest class for sentiment analysis
+
+[33mcommit 704b41e2266d0b8d1e42e634a754d18b2d13ebc2[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:30:34 2026 +0330
+
+    Add SentimentAnalyzer class for sentiment analysis
+    
+    Implement a sentiment analysis method that evaluates news text based on predefined sentiment words.
+
+[33mcommit 1235a651e70a5d2c13ca3a381cda468eea383547[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:28:46 2026 +0330
+
+    Include Maven dependency usage in README
+    
+    Added Maven dependency instructions for Java projects.
+
+[33mcommit 19666d92152d561d55201881ec2eaf6f770e04d2[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:27:29 2026 +0330
+
+    Create pom.xml for Java Trading Backtester
+    
+    Add initial Maven POM configuration for Java project.
+
+[33mcommit d05a4058fec151e67ae5f164055187a216d1daf8[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:17:27 2026 +0330
+
+    Add landing page for Java Trading Backtester
+
+[33mcommit 2476c6f93bb79d7223d4f3962a2a69ee0dd87589[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:14:58 2026 +0330
+
+    Enhance README with project overview and features
+    
+    Added a bilingual introduction and feature list to README.
+
+[33mcommit b8f569800d082ca1219d70b693585fda7a0f4590[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:09:59 2026 +0330
+
+    Create HOW_IT_WORKS.md for backtester explanation
+    
+    Added a document explaining the step-by-step process of the Java Trading Backtester, including data loading details.
+
+[33mcommit 57f65f0b857fafdb049e531572ab9a682a2e2505[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 23:07:56 2026 +0330
+
+    Add license section to README
+
+[33mcommit c00151e773b282f8a5ccab8d78d84671b1a394c3[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 22:58:03 2026 +0330
+
+    Revamp HTML for Java Trading Backtester Dashboard
+    
+    Updated the HTML structure and styles for a professional dashboard layout, including new header and footer sections, and improved styling for the dashboard and statistics display.
+
+[33mcommit 622552261f0792817b20ecd637224a6e9a887883[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 22:56:43 2026 +0330
+
+    Add script to compile and run Java backtest
+
+[33mcommit 2c3089a1f0c671f21d0e9c6bcb1b984ffb4ab156[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 22:53:52 2026 +0330
+
+    Create run_backtest.sh to compile and run backtest
+
+[33mcommit f50dd9cdf8b4bcd3841947445a2a3763b8798e26[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 22:44:29 2026 +0330
+
+    Add initial HTML structure for trading backtester
+
+[33mcommit dad4dc9d0ad161c9b4a06e2aa2500ee35f7fbaac[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 22:42:33 2026 +0330
+
+    Enhance README with bilingual content
+    
+    Added bilingual (English/Farsi) descriptions for features and usage instructions in the README.
+
+[33mcommit d403badb628530cf156fe7067c60f523584fd116[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 22:40:35 2026 +0330
+
+    Add Persian translation to API documentation
+    
+    Translated API documentation to include Persian language.
+
+[33mcommit b913e8ba3c37432e906ec4e34e88c5a527616db5[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 22:38:20 2026 +0330
+
+    Fix constructor declaration for Candle class
+
+[33mcommit db7f960f11ae5ec460ef1b67a982f702ec34efbf[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 22:35:52 2026 +0330
+
+    Add API documentation for Java Trading Backtester
+    
+    Added initial API documentation for the Java Trading Backtester, including the Candle class and its constructor.
+
+[33mcommit cfde49c12bbf8f6171b3bc5b0a05f957d92b5ae7[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 22:20:31 2026 +0330
+
+    Update backtester input for Main.java
+
+[33mcommit b35418d589995b6baf754055e5a2c4a472633e08[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 22:07:09 2026 +0330
+
+    Add Java CI build workflow in GitHub Actions
+
+[33mcommit 35c80928145af463f41ee8d5634268d36d196acd[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 21:58:46 2026 +0330
+
+    Add user interaction for backtesting options
+
+[33mcommit 1724f2222129b90125fc729974cb82df0131ad3d[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 21:49:06 2026 +0330
+
+    Fix formatting issue in TradingGUI.java
+
+[33mcommit fc71fc8368fa7195d4f2b80c498e27cf233bc269[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 21:48:28 2026 +0330
+
+    Create TradingGUI.java
+
+[33mcommit 993dd3c78884bcb28cce810d7978df9b7abde499[m[33m ([m[1;33mtag: [m[1;33mv2.0.0[m[33m)[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 21:40:30 2026 +0330
+
+    Revise README for clarity and feature updates
+    
+    Updated the README to clarify features and improve descriptions.
+
+[33mcommit 4696e30566ca5d19178ea1db4ed3ec385e54b2ef[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 21:39:00 2026 +0330
+
+    Refactor backtest logic with moving average strategy
+
+[33mcommit 2032055af5d42890678cb9bfc65c25a308b8d22f[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 21:13:33 2026 +0330
+
+    Refactor trading logic to read from CSV file
+    
+    Updated the main trading logic to load candle data from a CSV file instead of hardcoded values. Added error handling for empty or missing data files.
+
+[33mcommit 033df14a2b17916008dbafbb294749d46f43daf0[m
+Author: Moniraddin Zeitounli <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 21:12:53 2026 +0330
+
+    Add initial BTC price data to btc_data.csv
+
+[33mcommit de5371739021578011ba5420643654bf4ed8b910[m
+Author: MONIRADDIN ZEITOUNLI <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 02:01:30 2026 +0330
+
+    Update README.md
+
+[33mcommit a1a5499b295b58671dd6785a48802de3be506c35[m
+Author: MONIRADDIN ZEITOUNLI <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 01:56:18 2026 +0330
+
+    Update README.md
+
+[33mcommit c56235593307464896d29e570cc8ce8d7cb1d229[m
+Author: MONIRADDIN ZEITOUNLI <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 01:55:19 2026 +0330
+
+    Update Main.java
+
+[33mcommit 3ccece5f576ace4ae012aed5b7720e102aeb84f5[m
+Author: MONIRADDIN ZEITOUNLI <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 01:39:17 2026 +0330
+
+    Update README.md
+
+[33mcommit 620ca0cc3fa11a473a06c6368d61578d190f4069[m
+Author: MONIRADDIN ZEITOUNLI <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 01:11:33 2026 +0330
+
+    Create Main.java
+
+[33mcommit 1583690af62ca7d116bec6e584eb230ea2455f76[m
+Author: MONIRADDIN ZEITOUNLI <zeitounli@users.noreply.github.com>
+Date:   Sun Dec 6 01:04:38 2026 +0330
+
+    Initial commit
