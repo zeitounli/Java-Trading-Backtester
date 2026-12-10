@@ -674,6 +674,10 @@
             };
         }
 
+        function escapeHtml(value) {
+            return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
         function analyzeStrategy() {
             const input = document.getElementById('strategyInput');
             const result = document.getElementById('analysisResult');
@@ -683,15 +687,65 @@
                 return;
             }
 
+            const normalized = strategy.toLowerCase();
+            const rules = [
+                {
+                    keywords: ['rsi', 'oversold', 'overbought'],
+                    name: 'RSI Reversal',
+                    code: 'if (rsi(14) < 30) { buy(); } else if (rsi(14) > 70) { sell(); }',
+                    confidence: 88
+                },
+                {
+                    keywords: ['macd', 'signal line'],
+                    name: 'MACD Crossover',
+                    code: 'if (macdLine > signalLine) { buy(); }',
+                    confidence: 85
+                },
+                {
+                    keywords: ['breakout', 'resistance', 'support'],
+                    name: 'Breakout Strategy',
+                    code: 'if (price > resistance && volume > avgVol * 1.5) { buy(); }',
+                    confidence: 90
+                },
+                {
+                    keywords: ['grid'],
+                    name: 'Grid Trading',
+                    code: 'for (int i = 0; i < 10; i++) { placeOrder(price * (1 - 0.01 * i), BUY); }',
+                    confidence: 95
+                },
+                {
+                    keywords: ['liquidation'],
+                    name: 'Liquidation Hunt',
+                    code: 'if (liquidations > 5000000) { executeContrarian(); }',
+                    confidence: 89
+                },
+                {
+                    keywords: ['sma', 'moving average', 'crosses'],
+                    name: 'Moving Average Crossover',
+                    code: 'if (fastMA > slowMA) { buy(); }',
+                    confidence: 92
+                }
+            ];
+
+            const match = rules.find((rule) => rule.keywords.some((keyword) => normalized.includes(keyword)));
+            const numbers = [...new Set(strategy.match(/\d+(?:\.\d+)?/g) || [])];
+            const parameters = numbers.length ? `<br>Detected Parameters: ${numbers.join(', ')}` : '';
+
             result.style.display = 'block';
             result.style.color = '#38bdf8';
             result.style.borderColor = '#38bdf8';
             result.innerHTML = '🧬 Reverse engineering logic...';
 
             setTimeout(() => {
-                result.style.color = '#22c55e';
-                result.style.borderColor = '#22c55e';
-                result.innerHTML = '✅ Logic extracted! <br>Detected: Moving Average Crossover <br>Generated Java Snippet: <code>if (fastMA &gt; slowMA) { buy(); }</code> <br>Confidence: 92%';
+                if (match) {
+                    result.style.color = '#22c55e';
+                    result.style.borderColor = '#22c55e';
+                    result.innerHTML = `✅ Logic extracted!<br>Detected: ${match.name}<br>Code Snippet: <code>${escapeHtml(match.code)}</code><br>Confidence: ${match.confidence}%${parameters}`;
+                } else {
+                    result.style.color = '#f59e0b';
+                    result.style.borderColor = '#f59e0b';
+                    result.innerHTML = `⚠️ Could not identify a specific strategy pattern. Try mentioning SMA, RSI, MACD, breakout, grid, or liquidation.${parameters}`;
+                }
             }, 2000);
         }
 
