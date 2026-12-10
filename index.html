@@ -163,7 +163,7 @@
             <div class="card" style="border-left: 4px solid #a0b0d0;">
                 <h3>⚙️ API Settings (Optional)</h3>
                 <p style="font-size: 0.9rem; color: #a0b0d0;">Leave empty to use the local rule-based analyzer.</p>
-                <input type="password" id="apiKeyInput" placeholder="Enter OpenAI/OpenRouter API Key" style="width: 100%; padding: 8px; margin-bottom: 10px; background: #1a2a3a; color: white; border: 1px solid #4a6a9a; border-radius: 5px;">
+                <input type="password" id="apiKeyInput" placeholder="Enter OpenAI/OpenRouter/Groq API Key" style="width: 100%; padding: 8px; margin-bottom: 10px; background: #1a2a3a; color: white; border: 1px solid #4a6a9a; border-radius: 5px;">
                 <button class="btn btn-blue" onclick="saveApiKey()">Save API Key</button>
                 <div id="apiKeyStatus" style="margin-top: 8px; font-size: 0.8rem; color: #94a3b8;"></div>
             </div>
@@ -831,6 +831,13 @@
         }
 
         function detectLlmProvider(apiKey) {
+            if (apiKey.startsWith('gsk_')) {
+                return {
+                    name: 'Groq',
+                    url: 'https://api.groq.com/openai/v1/chat/completions',
+                    model: 'llama3-8b-8192'
+                };
+            }
             if (apiKey.startsWith('sk-or-')) {
                 return {
                     name: 'OpenRouter',
@@ -922,6 +929,9 @@
                     detail = errorPayload?.error?.message || errorPayload?.message || '';
                 } catch (error) {
                     // Some providers return an empty or non-JSON error body.
+                }
+                if (provider.name === 'Groq') {
+                    throw new Error('Check your Groq API key.');
                 }
                 throw new Error(`${provider.name} request failed (HTTP ${response.status})${detail ? `: ${detail}` : ''}`);
             }
@@ -1042,8 +1052,13 @@
                     renderAnalysisSuccess(result, analysis, analysis.provider);
                     return;
                 } catch (error) {
-                    const message = error && error.message ? error.message : 'Unknown LLM error';
-                    result.innerHTML = `⚠️ ${escapeHtml(message)}<br>Falling back to the local rule-based analyzer...`;
+                    let message = error && error.message ? error.message : 'Unknown LLM error';
+                    if (provider.name === 'Groq') {
+                        message = 'Check your Groq API key.';
+                        result.innerHTML = `⚠️ LLM unavailable: ${escapeHtml(message)}<br>Falling back to the local rule-based analyzer...`;
+                    } else {
+                        result.innerHTML = `⚠️ ${escapeHtml(message)}<br>Falling back to the local rule-based analyzer...`;
+                    }
                     analyzeLocally(strategy, result, message);
                     return;
                 }
