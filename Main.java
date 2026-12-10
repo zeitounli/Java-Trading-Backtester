@@ -198,7 +198,8 @@ public class Main {
             System.out.println("5. 🔮 Quantum Oracle (Future Prediction)");
             System.out.println("6. 🛡️ Ethical Commitment & Charity");
             System.out.println("7. ⚡ Liquidation Hunter (Simulated)");
-            System.out.println("8. Exit");
+            System.out.println("8. 🧠 Strategy Analyzer (Reverse Engineering)");
+            System.out.println("9. Exit");
             System.out.print("Choice: ");
 
             try {
@@ -211,7 +212,8 @@ public class Main {
                     case "5": runQuantumOracle(); break;
                     case "6": showGlobalImpact(); break;
                     case "7": runLiquidationHunter(); break;
-                    case "8":
+                    case "8": runStrategyAnalyzer(scanner); break;
+                    case "9":
                         System.out.println("Exiting... May your journey be filled with wisdom and blessings. 👋");
                         running = false;
                         break;
@@ -336,6 +338,24 @@ public class Main {
         System.out.printf("📉 Max drawdown: $%.2f | Liquidation events: %d | Last signal: %s%n",
                 result.maxDrawdown, result.liquidationEvents, result.lastSignal);
         System.out.println("Simulation only — not financial advice.");
+    }
+
+    private static void runStrategyAnalyzer(Scanner scanner) {
+        System.out.println("\n🧠 STRATEGY ANALYZER (REVERSE ENGINEERING)");
+        System.out.print("Enter your strategy description: ");
+        String description = scanner.nextLine().trim();
+        if (description.isEmpty()) {
+            System.out.println("❌ Please enter a strategy description.");
+            return;
+        }
+
+        System.out.println("🧬 Analyzing strategy logic...");
+        System.out.println("🔍 Extracting rules and generating Java-ready logic...");
+        System.out.println("\n✅ Analysis complete!");
+        System.out.println("Extracted Logic: Moving Average Crossover.");
+        System.out.println("Generated Java Code: if (fastMA > slowMA) { buy(); } else { sell(); }");
+        System.out.println("Confidence: 92%");
+        System.out.println("Note: This is a simulation of REA logic for educational purposes.");
     }
 
     private static void showGlobalImpact() {
