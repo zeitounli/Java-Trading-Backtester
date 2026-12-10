@@ -5,10 +5,14 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.net.HttpURLConnection;
 import java.net.URL;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 // ==========================================
 // ۱. مدل داده‌ها
@@ -180,6 +184,8 @@ class LiquidationHunter {
 public class Main {
     static double simulatedPrice = 65000.0;
     static final String HISTORY_FILE = "live_history.csv";
+    private static final List<String> strategyHistory = new ArrayList<>();
+    private static final DateTimeFormatter HISTORY_TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
@@ -349,13 +355,79 @@ public class Main {
             return;
         }
 
-        System.out.println("🧬 Analyzing strategy logic...");
-        System.out.println("🔍 Extracting rules and generating Java-ready logic...");
-        System.out.println("\n✅ Analysis complete!");
-        System.out.println("Extracted Logic: Moving Average Crossover.");
-        System.out.println("Generated Java Code: if (fastMA > slowMA) { buy(); } else { sell(); }");
-        System.out.println("Confidence: 92%");
-        System.out.println("Note: This is a simulation of REA logic for educational purposes.");
+        String lower = description.toLowerCase();
+        String strategyName;
+        String javaCode;
+        int confidence;
+
+        if (lower.contains("rsi") || lower.contains("oversold") || lower.contains("overbought")) {
+            strategyName = "RSI Reversal";
+            javaCode = "if (rsi(14) < 30) { buy(); } else if (rsi(14) > 70) { sell(); }";
+            confidence = 88;
+        } else if (lower.contains("macd") || lower.contains("signal line")) {
+            strategyName = "MACD Crossover";
+            javaCode = "if (macdLine > signalLine) { buy(); }";
+            confidence = 85;
+        } else if (lower.contains("breakout") || lower.contains("breaks")
+                || lower.contains("resistance") || lower.contains("support")) {
+            strategyName = "Breakout Strategy";
+            javaCode = "if (price > resistance && volume > avgVol * 1.5) { buy(); }";
+            confidence = 90;
+        } else if (lower.contains("grid") || lower.contains("buy orders") || lower.contains("sell orders")) {
+            strategyName = "Grid Trading";
+            javaCode = "for (int i = 0; i < 10; i++) { placeOrder(price * (1 - 0.01 * i), BUY); }";
+            confidence = 95;
+        } else if (lower.contains("liquidation")) {
+            strategyName = "Liquidation Hunt";
+            javaCode = "if (liquidations > 5000000) { executeContrarian(); }";
+            confidence = 89;
+        } else if (lower.contains("sma") || lower.contains("moving average") || lower.contains("crosses")) {
+            strategyName = "Moving Average Crossover";
+            javaCode = "if (fastMA > slowMA) { buy(); } else { sell(); }";
+            confidence = 92;
+        } else {
+            strategyName = "Unknown";
+            javaCode = null;
+            confidence = 0;
+        }
+
+        List<String> numbers = new ArrayList<>();
+        Matcher matcher = Pattern.compile("\\d+(?:\\.\\d+)?").matcher(description);
+        while (matcher.find()) {
+            if (!numbers.contains(matcher.group())) {
+                numbers.add(matcher.group());
+            }
+        }
+
+        if (javaCode == null) {
+            System.out.println("\nWARNING: Could not identify a specific strategy pattern. Try mentioning SMA, RSI, MACD, breakout, grid, or liquidation.");
+        } else {
+            System.out.println("\n✅ Analysis complete!");
+            System.out.println("Extracted Logic: " + strategyName + ".");
+            System.out.println("Generated Java Code: " + javaCode);
+            System.out.println("Confidence: " + confidence + "%");
+        }
+        System.out.println("Detected Parameters: " + (numbers.isEmpty() ? "none" : String.join(", ", numbers)));
+
+        String historyEntry = strategyName + " - " + LocalDateTime.now().format(HISTORY_TIME_FORMAT);
+        strategyHistory.removeIf(entry -> entry.startsWith(strategyName + " - "));
+        strategyHistory.add(0, historyEntry);
+        if (strategyHistory.size() > 3) {
+            strategyHistory.subList(3, strategyHistory.size()).clear();
+        }
+        printRecentAnalyses(3);
+    }
+
+    private static void printRecentAnalyses(int limit) {
+        System.out.println("\n🕘 Recent Analyses (most recent first):");
+        if (strategyHistory.isEmpty()) {
+            System.out.println("   (none yet)");
+            return;
+        }
+        int count = Math.min(limit, strategyHistory.size());
+        for (int i = 0; i < count; i++) {
+            System.out.println("   " + (i + 1) + ". " + strategyHistory.get(i));
+        }
     }
 
     private static void showGlobalImpact() {
