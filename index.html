@@ -160,6 +160,14 @@
                 <div id="btcChartStatus" class="status-box" style="display: block;">🟡 Simulated preview — click Fetch Live Price for live CoinGecko data.</div>
             </div>
 
+            <div class="card" style="border-left: 4px solid #a0b0d0;">
+                <h3>⚙️ API Settings (Optional)</h3>
+                <p style="font-size: 0.9rem; color: #a0b0d0;">Leave empty to use the local rule-based analyzer.</p>
+                <input type="password" id="apiKeyInput" placeholder="Enter OpenAI/OpenRouter API Key" style="width: 100%; padding: 8px; margin-bottom: 10px; background: #1a2a3a; color: white; border: 1px solid #4a6a9a; border-radius: 5px;">
+                <button class="btn btn-blue" onclick="saveApiKey()">Save API Key</button>
+                <div id="apiKeyStatus" style="margin-top: 8px; font-size: 0.8rem; color: #94a3b8;"></div>
+            </div>
+
             <div class="card" style="border-left-color: #38bdf8;">
                 <h3>🧠 Strategy Analyzer (Reverse Engineering)</h3>
                 <p style="font-size: 0.85rem; color: #cbd5e1; margin-bottom: 10px;">
@@ -761,18 +769,191 @@
             analyzeStrategy();
         }
 
-        function analyzeStrategy() {
-            const input = document.getElementById('strategyInput');
-            const result = document.getElementById('analysisResult');
-            const strategy = input.value.trim();
-            if (!strategy) {
-                result.style.display = 'block';
-                result.style.color = '#f59e0b';
-                result.style.borderColor = '#f59e0b';
-                result.innerHTML = '⚠️ Please enter a strategy first.';
-                return;
+        const API_KEY_STORAGE_KEY = 'strategyAnalyzerApiKey';
+
+        function loadSavedApiKey() {
+            const input = document.getElementById('apiKeyInput');
+            const status = document.getElementById('apiKeyStatus');
+            if (!input) return;
+            try {
+                const saved = localStorage.getItem(API_KEY_STORAGE_KEY);
+                if (!saved) return;
+                input.value = saved;
+                if (status) {
+                    const provider = detectLlmProvider(saved);
+                    status.textContent = `🔐 ${provider.name} key loaded. LLM mode is available.`;
+                    status.style.color = '#22c55e';
+                }
+            } catch (error) {
+                if (status) {
+                    status.textContent = '⚠️ Could not read the saved API key.';
+                    status.style.color = '#f59e0b';
+                }
+            }
+        }
+
+        function saveApiKey() {
+            const input = document.getElementById('apiKeyInput');
+            const status = document.getElementById('apiKeyStatus');
+            const key = input ? input.value.trim() : '';
+            try {
+                if (!key) {
+                    localStorage.removeItem(API_KEY_STORAGE_KEY);
+                    if (status) {
+                        status.textContent = 'Using the local rule-based analyzer.';
+                        status.style.color = '#94a3b8';
+                    }
+                    return;
+                }
+                localStorage.setItem(API_KEY_STORAGE_KEY, key);
+                const provider = detectLlmProvider(key);
+                if (status) {
+                    status.textContent = `✅ ${provider.name} key saved locally. LLM mode enabled.`;
+                    status.style.color = '#22c55e';
+                }
+            } catch (error) {
+                if (status) {
+                    status.textContent = '⚠️ Could not save the key in this browser.';
+                    status.style.color = '#f59e0b';
+                }
+            }
+        }
+
+        function getApiKey() {
+            const input = document.getElementById('apiKeyInput');
+            const typed = input ? input.value.trim() : '';
+            if (typed) return typed;
+            try {
+                return localStorage.getItem(API_KEY_STORAGE_KEY) || '';
+            } catch (error) {
+                return '';
+            }
+        }
+
+        function detectLlmProvider(apiKey) {
+            if (apiKey.startsWith('sk-or-')) {
+                return {
+                    name: 'OpenRouter',
+                    url: 'https://openrouter.ai/api/v1/chat/completions',
+                    model: 'openai/gpt-4o-mini'
+                };
+            }
+            return {
+                name: 'OpenAI',
+                url: 'https://api.openai.com/v1/chat/completions',
+                model: 'gpt-4o-mini'
+            };
+        }
+
+        function extractLlmJson(content) {
+            if (typeof content !== 'string' || !content.trim()) {
+                throw new Error('The LLM returned an empty response.');
+            }
+            const cleaned = content.replace(/```(?:json)?/gi, '').replace(/```/g, '').trim();
+            const start = cleaned.indexOf('{');
+            const end = cleaned.lastIndexOf('}');
+            if (start === -1 || end === -1 || end <= start) {
+                throw new Error('The LLM response did not contain JSON.');
+            }
+            return JSON.parse(cleaned.slice(start, end + 1));
+        }
+
+        function normalizeLlmResult(payload, strategy) {
+            const name = String(payload.name || payload.strategy || payload.strategyName || '').trim();
+            const code = String(payload.code || payload.javaCode || payload.logic || '').trim();
+            if (!name || !code) {
+                throw new Error('The LLM result is missing a strategy name or code.');
             }
 
+            let confidenceValue = parseFloat(payload.confidence);
+            if (!Number.isFinite(confidenceValue)) confidenceValue = 75;
+            if (confidenceValue > 0 && confidenceValue <= 1) confidenceValue *= 100;
+            const confidence = Math.max(0, Math.min(100, Math.round(confidenceValue)));
+
+            const rawParameters = payload.parameters || payload.params;
+            let parameters = [];
+            if (Array.isArray(rawParameters)) {
+                parameters = rawParameters.map(String);
+            } else if (typeof rawParameters === 'string' && rawParameters.trim()) {
+                parameters = [rawParameters.trim()];
+            }
+            if (!parameters.length) {
+                parameters = [...new Set(strategy.match(/\d+(?:\.\d+)?/g) || [])];
+            }
+
+            return { name, code, confidence, parameters };
+        }
+
+        async function analyzeWithLlm(strategy, apiKey) {
+            const provider = detectLlmProvider(apiKey);
+            const headers = {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${apiKey}`
+            };
+            if (provider.name === 'OpenRouter') {
+                headers['HTTP-Referer'] = window.location.origin;
+                headers['X-Title'] = 'Global Super Trader';
+            }
+
+            const response = await fetch(provider.url, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({
+                    model: provider.model,
+                    temperature: 0.2,
+                    max_tokens: 400,
+                    messages: [
+                        {
+                            role: 'system',
+                            content: 'You are a trading strategy reverse-engineering engine. Return only valid JSON with exactly these keys: name (string), code (string, Java-ready logic), confidence (integer from 0 to 100), parameters (array of strings). Do not wrap the JSON in markdown.'
+                        },
+                        {
+                            role: 'user',
+                            content: `Strategy description:\n${strategy}`
+                        }
+                    ]
+                })
+            });
+
+            if (!response.ok) {
+                let detail = '';
+                try {
+                    const errorPayload = await response.json();
+                    detail = errorPayload?.error?.message || errorPayload?.message || '';
+                } catch (error) {
+                    // Some providers return an empty or non-JSON error body.
+                }
+                throw new Error(`${provider.name} request failed (HTTP ${response.status})${detail ? `: ${detail}` : ''}`);
+            }
+
+            const payload = await response.json();
+            let content = payload?.choices?.[0]?.message?.content;
+            if (Array.isArray(content)) {
+                content = content.map((part) => part && part.text ? part.text : '').join('');
+            }
+            const analysis = normalizeLlmResult(extractLlmJson(content), strategy);
+            return { ...analysis, provider: provider.name };
+        }
+
+        function recordAnalysis(detectedName) {
+            analysisHistory = analysisHistory.filter((item) => item !== detectedName);
+            analysisHistory.unshift(detectedName);
+            analysisHistory = analysisHistory.slice(0, 5);
+            renderAnalysisHistory();
+        }
+
+        function renderAnalysisSuccess(result, analysis, source, note = '') {
+            result.style.display = 'block';
+            result.style.color = '#22c55e';
+            result.style.borderColor = '#22c55e';
+            recordAnalysis(analysis.name);
+            const parameterLine = analysis.parameters.length
+                ? `<br>Detected Parameters: ${escapeHtml(analysis.parameters.join(', '))}`
+                : '';
+            result.innerHTML = `✅ Logic extracted!<br>Detected: ${escapeHtml(analysis.name)}<br>Code Snippet: <code style="white-space: pre-wrap;">${escapeHtml(analysis.code)}</code> <button class="btn btn-sm" onclick="copySnippet(this)">📋 Copy Code</button><br>Confidence: ${analysis.confidence}%${parameterLine}<br><small>Source: ${escapeHtml(source)}</small>${note}`;
+        }
+
+        function analyzeLocally(strategy, result, llmError = '') {
             const normalized = strategy.toLowerCase();
             const rules = [
                 {
@@ -815,30 +996,64 @@
 
             const match = rules.find((rule) => rule.keywords.some((keyword) => normalized.includes(keyword)));
             const numbers = [...new Set(strategy.match(/\d+(?:\.\d+)?/g) || [])];
-            const parameters = numbers.length ? `<br>Detected Parameters: ${numbers.join(', ')}` : '';
+            const note = llmError
+                ? `<br><small style="color: #f59e0b;">LLM unavailable: ${escapeHtml(llmError)}</small>`
+                : '';
+
+            setTimeout(() => {
+                if (match) {
+                    renderAnalysisSuccess(result, {
+                        name: match.name,
+                        code: match.code,
+                        confidence: match.confidence,
+                        parameters: numbers
+                    }, 'Local rules', note);
+                } else {
+                    const parameterLine = numbers.length ? `<br>Detected Parameters: ${numbers.join(', ')}` : '';
+                    result.style.color = '#f59e0b';
+                    result.style.borderColor = '#f59e0b';
+                    result.innerHTML = `⚠️ Could not identify a specific strategy pattern. Try mentioning SMA, RSI, MACD, breakout, grid, or liquidation.${parameterLine}${note}`;
+                }
+            }, 2000);
+        }
+
+        async function analyzeStrategy() {
+            const input = document.getElementById('strategyInput');
+            const result = document.getElementById('analysisResult');
+            const strategy = input.value.trim();
+            if (!strategy) {
+                result.style.display = 'block';
+                result.style.color = '#f59e0b';
+                result.style.borderColor = '#f59e0b';
+                result.innerHTML = '⚠️ Please enter a strategy first.';
+                return;
+            }
 
             result.style.display = 'block';
             result.style.color = '#38bdf8';
             result.style.borderColor = '#38bdf8';
-            result.innerHTML = '🧬 Reverse engineering logic...';
 
-            setTimeout(() => {
-                if (match) {
-                    result.style.color = '#22c55e';
-                    result.style.borderColor = '#22c55e';
-                    const detectedName = match.name;
-                    analysisHistory = analysisHistory.filter((item) => item !== detectedName);
-                    analysisHistory.unshift(detectedName);
-                    analysisHistory = analysisHistory.slice(0, 5);
-                    renderAnalysisHistory();
-                    result.innerHTML = `✅ Logic extracted!<br>Detected: ${detectedName}<br>Code Snippet: <code>${escapeHtml(match.code)}</code> <button class="btn btn-sm" onclick="copySnippet(this)">📋 Copy Code</button><br>Confidence: ${match.confidence}%${parameters}`;
-                } else {
-                    result.style.color = '#f59e0b';
-                    result.style.borderColor = '#f59e0b';
-                    result.innerHTML = `⚠️ Could not identify a specific strategy pattern. Try mentioning SMA, RSI, MACD, breakout, grid, or liquidation.${parameters}`;
+            const apiKey = getApiKey();
+            if (apiKey) {
+                const provider = detectLlmProvider(apiKey);
+                result.innerHTML = `🤖 Contacting ${provider.name}...`;
+                try {
+                    const analysis = await analyzeWithLlm(strategy, apiKey);
+                    renderAnalysisSuccess(result, analysis, analysis.provider);
+                    return;
+                } catch (error) {
+                    const message = error && error.message ? error.message : 'Unknown LLM error';
+                    result.innerHTML = `⚠️ ${escapeHtml(message)}<br>Falling back to the local rule-based analyzer...`;
+                    analyzeLocally(strategy, result, message);
+                    return;
                 }
-            }, 2000);
+            }
+
+            result.innerHTML = '🧬 Reverse engineering logic with local rules...';
+            analyzeLocally(strategy, result);
         }
+
+        loadSavedApiKey();
 
         function runLiveGenetic() {
             const res = document.getElementById('liveGeneticResult');
