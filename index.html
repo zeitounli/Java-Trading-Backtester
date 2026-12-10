@@ -40,9 +40,8 @@
         #strategyInput { width: 100%; min-height: 90px; resize: vertical; background: #1e293b; border: 1px solid #334155; color: #e2e8f0; border-radius: 8px; padding: 10px; font-family: inherit; font-size: 0.9rem; margin-bottom: 10px; box-sizing: border-box; }
         #strategyInput::placeholder { color: #64748b; }
         #analysisResult code { background: #0f172a; padding: 2px 6px; border-radius: 4px; color: #7dd3fc; }
-        .sample-buttons { display: flex; gap: 8px; margin-bottom: 10px; }
-        .btn-sample { flex: 1; padding: 8px 10px; border: 1px solid #334155; border-radius: 8px; background: #1e293b; color: #cbd5e1; font-size: 0.78rem; font-weight: bold; cursor: pointer; transition: 0.3s; }
-        .btn-sample:hover { background: #334155; color: #ffffff; transform: translateY(-1px); }
+        .sample-buttons { display: flex; flex-wrap: wrap; margin-bottom: 10px; }
+        .btn-sm { padding: 5px 10px; font-size: 0.8rem; margin-right: 5px; background: #2a3a5a; color: white; border: 1px solid #4a6a9a; border-radius: 5px; cursor: pointer; width: auto; margin-top: 0; }
         .live-price { font-size: 2rem; font-weight: bold; color: #22c55e; text-align: center; margin: 10px 0; text-shadow: 0 0 10px rgba(34, 197, 94, 0.3); }
 
         .quantum-multiverse { background: #312e81; padding: 15px; border-radius: 12px; border-left: 4px solid #6366f1; margin-bottom: 15px; }
@@ -168,9 +167,10 @@
                 </p>
                 <textarea id="strategyInput" placeholder="e.g., Buy when 50-day SMA crosses above 200-day SMA..."></textarea>
                 <div class="sample-buttons">
-                    <button type="button" class="btn-sample" onclick="loadSample(1)">📈 MA Cross</button>
-                    <button type="button" class="btn-sample" onclick="loadSample(2)">⚡ RSI</button>
-                    <button type="button" class="btn-sample" onclick="loadSample(4)">🔥 Breakout</button>
+                    <button type="button" class="btn btn-sm" onclick="loadSample('ma')">📈 MA Cross</button>
+                    <button type="button" class="btn btn-sm" onclick="loadSample('rsi')">⚡ RSI</button>
+                    <button type="button" class="btn btn-sm" onclick="loadSample('breakout')">🔥 Breakout</button>
+                    <button type="button" class="btn btn-sm" onclick="loadSample('grid')">💥 Grid</button>
                 </div>
                 <button class="btn btn-blue" onclick="analyzeStrategy()">🔍 Analyze Strategy</button>
                 <div id="analysisResult" class="status-box"></div>
@@ -686,22 +686,24 @@
             return value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         }
 
-        function loadSample(n) {
+        function loadSample(type) {
             const samples = {
-                1: 'Buy when the 50-day SMA crosses above the 200-day SMA, and sell when it crosses below.',
-                2: 'Buy when RSI(14) drops below 30 (oversold), and sell when RSI(14) rises above 70 (overbought).',
-                4: 'Buy on a breakout above resistance when volume is greater than 1.5x the average volume.'
+                ma: "Buy when the 50-day SMA crosses above the 200-day SMA (Golden Cross). Sell when the 50-day SMA crosses below the 200-day SMA (Death Cross).",
+                rsi: "Enter a long position when RSI(14) drops below 30 (oversold). Exit when RSI rises above 70 (overbought).",
+                breakout: "Buy when price breaks above the 20-day high with volume > 1.5x average volume. Stop-loss at 2% below entry.",
+                grid: "Place 10 buy orders every 1% below the current price. Place 10 sell orders every 1% above the current price."
             };
             const input = document.getElementById('strategyInput');
             const result = document.getElementById('analysisResult');
-            if (!samples[n]) return;
+            if (!samples[type]) return;
 
-            input.value = samples[n];
+            input.value = samples[type];
             result.innerHTML = '';
             result.style.display = 'none';
             result.style.color = '';
             result.style.borderColor = '';
             input.focus();
+            analyzeStrategy();
         }
 
         function analyzeStrategy() {
@@ -709,7 +711,10 @@
             const result = document.getElementById('analysisResult');
             const strategy = input.value.trim();
             if (!strategy) {
-                alert('Please enter a strategy');
+                result.style.display = 'block';
+                result.style.color = '#f59e0b';
+                result.style.borderColor = '#f59e0b';
+                result.innerHTML = '⚠️ Please enter a strategy first.';
                 return;
             }
 
@@ -728,13 +733,13 @@
                     confidence: 85
                 },
                 {
-                    keywords: ['breakout', 'resistance', 'support'],
+                    keywords: ['breakout', 'breaks', 'resistance', 'support'],
                     name: 'Breakout Strategy',
                     code: 'if (price > resistance && volume > avgVol * 1.5) { buy(); }',
                     confidence: 90
                 },
                 {
-                    keywords: ['grid'],
+                    keywords: ['grid', 'buy orders', 'sell orders'],
                     name: 'Grid Trading',
                     code: 'for (int i = 0; i < 10; i++) { placeOrder(price * (1 - 0.01 * i), BUY); }',
                     confidence: 95
